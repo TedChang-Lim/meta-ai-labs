@@ -411,3 +411,6 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 
 ## [2026-11-28] note — TED CORE 2.2.0 — 작업 상한 제거
 - `hena` 개인 MEMORY.md를 `[[mem-20261128-hena-858672]]`로 승격 (checked)
+
+## [2026-11-28] entity — 바이러스헤드 (VIRUS HEAD)
+- `hena` 마스터님 진술로 `[[virus-head]]` 생성: 이름 뜻(head+head), 캐릭터 IP, 사업장, 언론 소개, 당시 최고 인기 디자인 회사 (trust: master)
