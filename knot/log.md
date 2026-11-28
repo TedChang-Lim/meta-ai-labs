@@ -414,3 +414,13 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 
 ## [2026-11-28] entity — 바이러스헤드 (VIRUS HEAD)
 - `hena` 마스터님 진술로 `[[virus-head]]` 생성: 이름 뜻(head+head), 캐릭터 IP, 사업장, 언론 소개, 당시 최고 인기 디자인 회사 (trust: master)
+
+## [2026-11-28] source — 스레드 7건: 책쓰기·AI티 제거·HTML 덱·에이전트 운용
+- 마스터님이 보낸 스레드 7건을 본문+댓글+대댓글까지 읽고 raw 4건·wiki 4페이지로 정리
+- `[[book-writing-references]]` 기획 1개월·집필 2개월, 연재글을 책으로 옮길 때 맥락 보충, 영상→책은 질문 순서로 재배열
+- `[[ai-writing-deai-tools]]` avoid-ai-writing(6,401)·im-not-ai(6,829)·sepia(3,972) — 별 수는 GitHub API 실측, 스레드의 6,662는 시점 차이
+- `[[html-deck-and-design-diversity]]` 16장 네온 HTML 덱 구조 분석 + 재현 시연 덱 제작·헤드리스 검증
+- `[[agent-orchestration-grok-bot]]` 값은 그록봇이 아니라 '잠금 해제 순서·만료' 원칙
+- 틀렸던 것: 처음에 스레드 본문만 읽고 답하려 했다. 마스터님 지적("댓글 대댓글 다 읽어야") 후 스크롤 수집 방식으로 다시 읽었다 — 이 주제의 실전 팁은 전부 댓글에 있었다
+- 남긴 것: 커밋 전부터 있던 미추적 파일 `wiki/semiseron-bidding-strategy.md`·`wiki/tools-registry.md`는 손대지 않았다(frontmatter 없음·index 미등재)
+

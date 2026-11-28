@@ -4,6 +4,10 @@
 
 ## source
 - [[threads-links-2026-11-21]] — 스레드 링크 5건 정리: 노트북LM 사이트·Flow 도시영상·PPT에 HTML·코드영상·예산지도 (2026-11-21)
+- [[book-writing-references]] — 책 쓰기: 독립출판 자료 허브(노션) + 기획서→목차→원고 순서, 연재글을 책으로 옮길 때 보충 원칙 (2026-11-28)
+- [[ai-writing-deai-tools]] — AI 티 제거: avoid-ai-writing·im-not-ai·sepia. 창작 전이 아니라 최종 검수 자리에 (2026-11-28)
+- [[html-deck-and-design-diversity]] — PPT 탈 쓴 HTML 덱 사례 + design-diversity 팩 90종 (2026-11-28)
+- [[agent-orchestration-grok-bot]] — 프로젝트별 봇 분리·밤샘 위임 + 잠금/만료 규칙 (2026-11-28)
 
 ## entity
 - [[organization-names]] — **조직 명칭 3종(새미새론 / 새미새론AI교육원 / 새미새론AI교육원 협동조합) 구분 규칙**. 셋은 각각 고유 명칭, 섞어 쓰지 않는다 (2026-11-12)
