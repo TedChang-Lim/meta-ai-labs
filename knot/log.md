@@ -405,3 +405,6 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - Gemini 스레드는 지연 렌더 → INFINITE-SCROLLER를 0.8화면씩 훑어 모으고 (날짜,종류) 중복 규칙으로 1일 1건 유지
 - 함정: ego-browser console 출력은 stderr, `task.finish`는 `keep: []`만 허용, HWP 발췌문 lone surrogate는 저장 전 정리
 - 전문 = hermes-ag-shared `2026-11-28_입찰-브리핑-자동운영-해나.md`
+
+## [2026-11-28] note — AI 폭동 2027 집필 프로젝트
+- `hena` 개인 MEMORY.md를 `[[mem-20261128-hena-651497]]`로 승격 (checked)
