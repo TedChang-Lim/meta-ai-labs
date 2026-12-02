@@ -436,3 +436,11 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - 신규 페이지 [[logo-assets]] — 정본 경로 `/Users/tedchanglimchangsik/초보프로젝트/meta-ai-labs/assets/logo/`, 파일 13종(실측 크기·배경·쓰는 자리), 투명 PNG 주의, 비율·색 변경 금지, 팔레트 7색
 - index.md `## entity` 등재
 - 실측 근거: `sips` 픽셀 크기, PIL 코너 알파값(투명/불투명 판별)
+
+## [2026-12-02] maintain — 스킬 183→147개, 기억 한도 15,000자
+- 마스터 지적: "스킬 너무 많아서 초기 세션에서 토큰을 너무 쓴다. 서재를 만든 이유가 그것이다"
+- 실측: 로드 스킬 183개, 인덱스(이름+설명) 42,330자. "345개"에는 `.hermes/skills/.archive` 155개(로드 제외)가 섞여 있었다
+- 조치: 90일(2026-09-03) 이전 수정 35개를 `~/초보프로젝트/skills-archive/`로 이동(삭제 아님), manifest 저장 → 147개·34,601자(18%↓)
+- 설정: `memory.memory_char_limit`·`user_char_limit` 10,000 → 15,000 (`hermes config set`). 다음 세션부터 반영
+- 신규 페이지 [[skills-archive]] — 새 스킬 만들지 말고 서재에 쓴다
+- 남은 것: `.agents`·`.claude` 중복 24개(코코가 `.claude/skills` 사용) — 승인 후 정리
