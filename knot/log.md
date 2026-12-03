@@ -444,3 +444,6 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - 설정: `memory.memory_char_limit`·`user_char_limit` 10,000 → 15,000 (`hermes config set`). 다음 세션부터 반영
 - 신규 페이지 [[skills-archive]] — 새 스킬 만들지 말고 서재에 쓴다
 - 남은 것: `.agents`·`.claude` 중복 24개(코코가 `.claude/skills` 사용) — 승인 후 정리
+
+## [2026-12-03] note — TED CORE 2.3.0 — 입찰관제 외부 링크 연결
+- `hena` 개인 MEMORY.md를 `[[mem-20261203-hena-225330]]`로 승격 (checked)
