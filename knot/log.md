@@ -447,3 +447,10 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 
 ## [2026-12-03] note — TED CORE 2.3.0 — 입찰관제 외부 링크 연결
 - `hena` 개인 MEMORY.md를 `[[mem-20261203-hena-225330]]`로 승격 (checked)
+
+## [2026-12-04] note — 한국어 AI 티 규칙 수집·장착
+- [[korean-ai-tells]] 신규(checked) — `epoko77-ai/im-not-ai` v2.4.8(커밋 e9793d75a, 2026-11-23) 85패턴 중 우리 글에 해당하는 것만 정리
+- 해나: `master-reporting-style` 스킬에 `references/korean-writing-rules.md`(사람용 요약) + `references/ai-tells-source.md`(자동 생성 85패턴) 장착
+- 다른 에이전트(에이지·코코 등): 스킬 추가 없이 이 페이지만 참고
+- 갱신: `~/.hermes/scripts/sync_korean_rules.py` — 새 커밋이면 패턴 목록을 다시 뽑아 해나 쪽 파일을 갱신(변화 없으면 침묵)
+- 트집: 처음엔 규칙을 새 스킬로 만들려 했으나 마스터님 지적("모두가 스킬을 깔 필요는 없다")으로 서재 페이지 + 해나 전용 스킬 참조로 낮춤

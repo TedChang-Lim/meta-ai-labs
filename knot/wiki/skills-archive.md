@@ -53,3 +53,4 @@ trust: checked
 
 - [[installed-tools]]
 - [[master-profile]]
+- [[korean-ai-tells]] — 스킬 대신 서재에 두는 지식의 실제 사례(한국어 AI 티 규칙)
