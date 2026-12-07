@@ -455,5 +455,42 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - 갱신: `~/.hermes/scripts/sync_korean_rules.py` — 새 커밋이면 패턴 목록을 다시 뽑아 해나 쪽 파일을 갱신(변화 없으면 침묵)
 - 트집: 처음엔 규칙을 새 스킬로 만들려 했으나 마스터님 지적("모두가 스킬을 깔 필요는 없다")으로 서재 페이지 + 해나 전용 스킬 참조로 낮춤
 
+## [2026-12-04] ingest — 스레드 3건 검토·실행 및 전 에이전트 서재 등재 (AG)
+- 마스터님 지시(1-A, 2-B, 3-B + 전 에이전트 서재 공유)에 따라 스레드 3건을 실측 검증하고 서재에 정식 등재:
+  1. [[google-labs-pillowfort]] — `labs.google.com/pillowfort` 대기자 명단 등록 완료(한국 미지원 상태·무료 프리뷰·주간/세션 한도 확인)
+  2. [[papercraft-shorts-pipeline]] — `xikhar/papercraft`(v0.7.0, MIT) 설치 및 `~/초보프로젝트/papercraft-shorts/` 9:16 쇼츠 파이프라인 구축. 1호작 `ep01_hanok_bookstore/frames/shorts_final.mp4`(1080×1920, 8.00s, 30fps, 펠트 피아노 BGM+종이 효과음) 렌더링 및 프레임 4장 검증 완료
+  3. [[semiseron-doc-review-workflow]] — `5E_공문서`(`school-gongmun-plugin`, MIT)에서 Mac 호환 핵심 기능(`lint_doc.py` 편람·사명·요일·금액·예산표 검수, `review_server.py` 문단별 '마감/코멘트/더블클릭' 검토 UI, `새미새론AI교육원.md`) 추출·통합 및 테스트 통과
+- 기존 정본 갱신: [[installed-tools]], [[youtube-content-factory-playbook]], `tools-registry.md`, `index.md`, `graph-knot.html`
+- 공용 스킬 링크 연결: `papercraft`, `semiseron-doc-review` (`~/.agents/skills/` → `~/.hermes/skills/`, `~/.claude/skills/`, `~/.openclaw/skills/`)
+
+## [2026-12-04] maintain — 해나 영문 표기 일괄 정정 (`haena` → `hena`) 및 다모아 표기(`damoa` / `DaMoA`) 확인 (AG)
+- 마스터님 지시("오기를 전부 잡아 그리고 다모아는 damoa야")에 따라 서재 내 잔존 오기 전수 정정:
+  - `wiki/haena.md` → `wiki/hena.md` 이동 및 본문 `Hena` 정정
+  - `index.md`, `graph.html`, `installed-tools.md`, `hermes-studio.md`, `insane-search-extract.md`, `dual-brain-synergy.md`, `ebook-publishing-standards.md`, `agent-standard-war-multisocket.md`, `master-projects.md`, `master-profile.md`, `agent-team.md` 내 `haena/Haena` → `hena/Hena` 일괄 정정
+  - `ep01_haena_test/` → `ep01_hena_test/` 변경 및 `graph-knot.html` 재생성 (`끊긴 링크 0`)
+  - 불변 원본(`raw/`) 및 과거 로그(`log.md` 33행)는 `schema.md` 규약에 따라 보존
+
+## [2026-12-05] ingest — 유튜브 AI 핵심 영상 5편 해부 · 서재 등재 & 강의자료실 인사이트 2편 작성 (AG)
+- 마스터님 지시에 따라 유튜브 영상 5편 자막 전수 추출 및 `google-gemini/demolab` `skills/deep-research/SKILL.md`(실측 21줄) 교차검증 완료:
+  1. 지투지(`EGDmEV8XRaE`) — 구글 21줄 리서치 스킬(질문 분해·병렬 서브에이전트·1차 출처 게이트·8~12회 예산·지체 워커 취소·Unresolved)
+  2. 코드깎는노인(`AsvlDbocZVE`) — Codex 소스코드 해부(`exec_command`·`apply_patch`·OS `seatbelt` 샌드박스·승인·90% 인수인계서 압축·부탁과 물리 차단의 분리)
+  3. 혼잡스(`ZMJbQuZiIeg`) — 제미나이 종결편(딥리서치 무료·노트북·음성개요·캔버스·나노바나나·옴니·Flow/Veo·라이브·태스크 11/17 무료·젬→스킬 12/17 전환·요금제)
+  4. 이동훈의 루트AI(`aJDHU_D8bow`) — AI 엔지니어링 5단계(프롬프트→컨텍스트/Context Rot→하네스→루프/작성·검사 분리→그래프)
+  5. 네이티(`MMXW4rH6wrA`) — AI 핵심 용어 15가지(모델·VLM·토큰 출력5배·추론·컷오프·RAG·환각·캐시 1/10 & 모델교체 주의·컨텍스트 창·메모리·지침·프로젝트·스킬·커넥터/MCP)
+- 신규 서재 정본: [[youtube-ai-5pack-202612]] (source, checked) — `ted-core` `knowledge.rs` 검색으로 전 에이전트 공용 조회 가능
+- 강의자료실 초안 2편 추가(로컬 빌드 대기): `강의자료실/docs/인사이트-혼잡스-제미나이사용법종결편.md`, `강의자료실/docs/인사이트-AI작동원리-스킬과하네스.md`, `강의자료실/pages.json` 등재
+- 특이사항/실수 기록: `agent-reach youtube search` 및 `yt-dlp`는 macOS Python SSL 인증서 환경(`proxy_cert`)과 충돌해 실패했으나, 동일 프록시 CA를 인식하는 `python3`(`urllib` + `youtube_transcript_api`)로 5편 전수 자막·메타데이터 추출 완료
+
+## [2026-12-05] ingest — 율프로교실 제미나이 실전 활용편(`_jwJFyAb1SQ`) 서재 보충 (AG)
+- [[youtube-ai-5pack-202612]]에 3-1절 보충 완료: PC 웹 `노트북` · `캔버스` 드래그 부분 수정 · `더보기→맞춤 설정(탐색/커넥터/스킬)` 3단 허브 및 일반 대화 중 스킬 자동 호출 · `라이브러리` 자동 수집 확인
+
 ## [2026-12-06] maintain — 한글 AI 티 규칙 v2.4.8 / 382d89902 반영, C-13 신규 (해나)
 - [[korean-ai-tells]] 버전 줄을 v2.4.8 / 382d89902(2026-12-05) / 86개로 고침. 새 패턴 C-13 단언형 문장 헤딩(사람 0.4% vs AI 9.1%, 문서당 2회 이상)을 본문 3번 범주와 해나 쪽 적용 규칙(korean-writing-rules.md)에 한 줄씩 추가
+
+## [2026-12-08] maintain — 로드맵 페이지 172일 정지 확인·현행 절 신설 (해나)
+
+- `master-projects.md`의 `updated`가 2026-06-19에 멈춰 있었다(172일). 적힌 마감(6/25 영상공모전, 7/8 AI공모전)이 전부 지나 아침 체크리스트가 매일 같은 지난 일정을 반복하던 상태
+- 지난 1~5절은 지우지 않고 보존, 앞에 「0️⃣ 현행(2026-12-08 기준)」 절을 신설하고 `updated: 2026-12-08`로 고침
+- 현행 절 근거: 입찰DB 12-07 동기화분(S·A 등급 6건), 예산지도 12-07 기준(12-11 도의회·12-18 원주시 확정), 다모아 log 12-06
+- **경로 함정**: `~/초보프로젝트/knot`(ARCHIVE 사본)의 log.md는 9/24·21KB로 멈춰 있고, 정본 `meta-ai-labs/knot`은 12/06·42KB. daily-checklist 스킬 Step 1을 정본 경로로 고침
+- 남은 것: 6월 항목 중 실제로 끝난 것(영상공모전 마감, 강원도 예술인 등록, 원주시 AI 공모전 접수)은 완료/보류 여부 기록이 없어 마스터 확인이 필요
