@@ -5,7 +5,7 @@ updated: 2026-07-17
 sources: [raw/2026-06-18-agent-team-profile.md]
 ---
 
-# 해나 (Haena) — Hermes Agent
+# 해나 (Hena) — Hermes Agent
 
 ## 기본 정보
 - **모델:** Meta Muse Spark 1.3 Contributor (`muse-spark-1.3-contributor`, 텍스트+네이티브 비전 직결) / 폴백: DeepSeek V4 Flash

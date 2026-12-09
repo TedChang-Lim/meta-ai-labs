@@ -12,7 +12,7 @@ sources: [raw/2026-06-18-agent-team-profile.md, raw/2026-06-18-key-decisions.md]
 ## 구성
 | 멤버 | 플랫폼 | 역할 | 상태 |
 |:----:|:------|:----|:----:|
-| [[haena]] | Hermes Web UI | 콘텐츠·총괄 | ✅ 활성 |
+| [[hena]] | Hermes Web UI | 콘텐츠·총괄 | ✅ 활성 |
 | [[ag]] | AG IDE | 인프라·아키텍처 | 🟡 할당량 제한 |
 | [[mimo]] | Zed / ACP UI | 코딩·파일작업 | ✅ 활성 |
 | Q | Qwen 3.7 Plus (웹) | 전략·분석 | ⏳ 대기 |

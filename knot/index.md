@@ -8,6 +8,7 @@
 - [[ai-writing-deai-tools]] — AI 티 제거: avoid-ai-writing·im-not-ai·sepia. 창작 전이 아니라 최종 검수 자리에 (2026-11-28)
 - [[html-deck-and-design-diversity]] — PPT 탈 쓴 HTML 덱 사례 + design-diversity 팩 90종 (2026-11-28)
 - [[agent-orchestration-grok-bot]] — 프로젝트별 봇 분리·밤샘 위임 + 잠금/만료 규칙 (2026-11-28)
+- [[youtube-ai-5pack-202612]] — 유튜브 AI 영상 5편 해부(지투지 21줄 스킬·코드깎는노인 Codex·혼잡스 제미나이·이동훈 5단계·네이티 15용어) + demolab 원문 실측 (2026-12-05)
 
 ## entity
 - [[skills-archive]] — **스킬을 늘리지 않고 서재에 쌓는 규칙** + 2026-12-02 정리 실적(183→147개·인덱스 34,601자) (2026-12-02)
@@ -16,7 +17,7 @@
 - [[installed-tools]] — **이 맥에 깔린 도구 대장(공용)**. 문제→도구 표 + 실측 경로. "없다"고 답하기 전에 여기부터 (2026-11-06)
 - [[master-profile]] — 마스터님(임창식/Ted Chang) 통합 프로필 + 대화규칙 (2026-06-23)
 - [[virus-head]] — 바이러스헤드(VIRUS HEAD) 1999~2010: 머리와 머리 사이로 퍼지는 상상력·디자인, 타무·외눈박이 초록 괴물 (2026-11-28)
-- [[haena]] — 해나: Hermes Agent, 콘텐츠·총괄 (2026-06-18)
+- [[hena]] — 해나: Hermes Agent, 콘텐츠·총괄 (2026-06-18)
 - [[mimo]] — 미모: MiMo Code Agent, 코딩·파일작업 (2026-06-18)
 - [[kling-api]] — Kling AI API: 영상 생성 API 키·크레딧·사용법 (2026-06-21)
 - [[ag]] — AG: Antigravity IDE, 인프라·아키텍처 (2026-06-18)
@@ -27,10 +28,14 @@
 - [[hypit-install-and-svml]] — **하이핏 0.3.2 설치·SVML·0원 로컬 렌더 실측**. 링크된 에이전트는 해나·코코·루나뿐 (2026-11-13)
 - [[midcourse-3class-curriculum]] — 중급 3반(글쓰기·비주얼·영상) 8주 커리큘럼과 공모전 미션 (2026-11-13)
 - [[gemini-notebook-interactive-sites]] — **제미나이 노트북 '자료로 사이트 만들기'(2026-11-16 공식)**. 사용법·제약·강의 활용 4안 (2026-11-21)
+- [[google-labs-pillowfort]] — **Google Labs Pillowfort(2026-12-04)**: 무료 AI 2D·3D 게임 제작 도구. 한국 대기자 명단 등록 완료 및 오픈 시 협업 워크플로우 (2026-12-04)
+- [[papercraft-shorts-pipeline]] — **Papercraft 0원 3D 종이 팝업북 · 9:16 쇼츠 파이프라인**: `papercraft-shorts/` 원클릭 1080×1920 MP4 + 펠트 피아노 BGM 렌더링 및 1호작 검증 (2026-12-04)
+- [[semiseron-doc-review-workflow]] — **새미새론 문서 검수 & '마감/코멘트' 검토 UI (`semiseron-doc-review`)**: `5E_공문서` 핵심 기능 추출 + `ieumoffice` 연계 및 편람/요일/금액/예산표 자동 검수 (2026-12-04)
 
 ## entity
 - [[kordoc-4.24-fusion]] — kordoc 4.24.1: 파서가 HWPX 생성까지. 서식 견본 승계·예산 검산 실측, 우리 67개 HWPX와의 융합 판단 (2026-10-24)
 - [[rea-mcp]] — REA MCP: 앱 뜯어서 설계도 뽑는 도구, Hermes 수동 등록·합법선 확정 (2026-10-13)
+- [[artcraft-suite-update]] — **ArtCraft·크래프트 앱 14종 일괄 업데이트 절차**: release_info API + dmg sha256 검증, 2026-12-09 전부 갱신 (2026-12-09)
 
 - [[semiseron-lecture-library]] — semiseron.kr/lecture 비밀번호 잠금 강의자료실 (2026-11-23)
 ## concept

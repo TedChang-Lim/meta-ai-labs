@@ -77,7 +77,7 @@ aliases: [마스터님, Ted Chang, 테드창, 임창식]
 - [줄리아 스피킹](https://tedchang-lim.github.io/juliaspeaking/) — 아내 김소영
 
 ## [[agent-team]] 연관 관계
-- [[haena]] (해나) — Hermes Agent, 콘텐츠 제작
+- [[hena]] (해나) — Hermes Agent, 콘텐츠 제작
 - [[ag]] (AG) — Antigravity IDE, 시스템 기획/인프라
 - [[mimo]] (미모) — MiMo Code Agent, 코딩 전담
 - [[q]] <!-- stub --> (Q/Qwen) — 전략/분석, 객원

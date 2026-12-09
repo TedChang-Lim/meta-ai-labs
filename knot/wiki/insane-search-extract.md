@@ -34,6 +34,6 @@ aliases: [insane-search, insane-extract]
 - 추가 비용: **$0** (오픈소스 무료 라이선스)
 
 ## 관련 문서
-- [[haena]] (entity) — 해나가 최초 설치 및 venv 빌드 수행
+- [[hena]] (entity) — 해나가 최초 설치 및 venv 빌드 수행
 - [[ag]] (entity) — AG가 CLI 래핑 최적화 및 권한 제어
 - [[mimo]] (entity) — 미모가 필요시 CLI 호출하여 작업 예정

@@ -57,4 +57,4 @@ sources: []
 ---
 *   **제정일**: 2026년 6월 28일  
 *   **발행처**: META AI LABS  
-*   **대상 에이전트**: 해나 (Haena), AG (Advantage Guide), 미모 (MiMo)
+*   **대상 에이전트**: 해나 (Hena), AG (Advantage Guide), 미모 (MiMo)

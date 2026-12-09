@@ -55,7 +55,7 @@ MCP(Anthropic), ACP(Zed), A2A(Google), ARD 등 여러 에이전트 통신 표준
 
 ## 관련 페이지
 - [[agent-team]] — 5인 AI 에이전트 협업 체계
-- [[haena]] — 해나: Hermes Agent
+- [[hena]] — 해나: Hermes Agent
 
 ## 전자책 활용 메모
 이 대화는 3종 디지털 상품 시리즈 중 **"AI 에이전트 협업 대화록"** 의 소스로 활용 가능. 마스터님의 통찰력을 보여주는 좋은 사례.

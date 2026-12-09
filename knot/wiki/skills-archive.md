@@ -54,3 +54,4 @@ trust: checked
 - [[installed-tools]]
 - [[master-profile]]
 - [[korean-ai-tells]] — 스킬 대신 서재에 두는 지식의 실제 사례(한국어 AI 티 규칙)
+- [[youtube-ai-5pack-202612]] — 구글 DemoLab 21줄 리서치 스킬 원문 실측 + 유튜브 AI 영상 5편 해부

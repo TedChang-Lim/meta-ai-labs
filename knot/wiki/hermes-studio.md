@@ -4,7 +4,7 @@ name: Hermes Studio (Desktop App)
 created: 2026-06-18
 updated: 2026-07-17
 sources:
-  - haena (direct knowledge)
+  - hena (direct knowledge)
 ---
 
 # Hermes Studio

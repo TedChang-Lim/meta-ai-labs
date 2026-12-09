@@ -32,7 +32,7 @@ aliases: [dual-brain, dual-brain-synergy]
 - **미모 (MiMo Base)**: 오픈 디자인 가이드 연동 실제 웹 서비스 코딩 (구체적 실행)
 
 ## 관련 문서
-- [[haena]] (entity) — 해나 프로필
+- [[hena]] (entity) — 해나 프로필
 - [[ag]] (entity) — AG 프로필
 - [[mimo]] (entity) — 미모 프로필
 - [[model-strategy]] (concept) — 에이전트 모델 구도

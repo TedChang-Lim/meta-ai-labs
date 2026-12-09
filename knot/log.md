@@ -494,3 +494,11 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - 현행 절 근거: 입찰DB 12-07 동기화분(S·A 등급 6건), 예산지도 12-07 기준(12-11 도의회·12-18 원주시 확정), 다모아 log 12-06
 - **경로 함정**: `~/초보프로젝트/knot`(ARCHIVE 사본)의 log.md는 9/24·21KB로 멈춰 있고, 정본 `meta-ai-labs/knot`은 12/06·42KB. daily-checklist 스킬 Step 1을 정본 경로로 고침
 - 남은 것: 6월 항목 중 실제로 끝난 것(영상공모전 마감, 강원도 예술인 등록, 원주시 AI 공모전 접수)은 완료/보류 여부 기록이 없어 마스터 확인이 필요
+
+## [2026-12-09] note — ArtCraft 크래프트 앱 14종 일괄 업데이트
+
+- 계기: 마스터님 "크래프트 시리즈들 다 업데이트 시켜"
+- 방법: `api.storyteller.ai/v1/craft_apps/release_info`에서 최신 버전·dmg URL·sha256을 받아 비교, 검증 후 `/Applications`에 교체
+- 결과: Launcher 0.8.1→0.20.8 포함 14종 전부 성공, `craft-anything-cli` 0.6.1→0.7.0
+- 남은 것: AniCraft·MailCraft·MaterialCraft·SolidCraft·TextureCraft 미설치, `ArtCraft.app`(0.41.1)은 API 목록 밖
+- 절차 정본: [[artcraft-suite-update]]

@@ -1,7 +1,7 @@
 ---
 type: entity
 created: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-04
 sources: []
 aliases: [도구 대장, tool ledger, 설치 도구]
 ---
@@ -42,6 +42,8 @@ aliases: [도구 대장, tool ledger, 설치 도구]
 | 맥↔폰 원격 연결 | **Tailscale** | `tailscale` |
 | 한글 문서 조판·HWPX | **rhwp** | `rhwp` |
 | 오피스 문서 생성 | **officecli** | `officecli` |
+| 공문·제안서 편람 검수 & 마감/코멘트 UI | **semiseron-doc-review** | `python3 ~/초보프로젝트/semiseron-doc-review/lint_doc.py` |
+| 종이 팝업북 3D · 9:16 쇼츠 0원 렌더 | **papercraft-shorts** | `~/초보프로젝트/papercraft-shorts/render_shorts.sh` |
 
 ---
 
@@ -73,6 +75,12 @@ aliases: [도구 대장, tool ledger, 설치 도구]
 - **rhwp** — `~/.local/bin/rhwp`
 - **officecli** — `~/.local/bin/officecli`
 - **kordoc** — PATH에 없다. MCP(`mcp__kordoc__*`)로만 호출
+- **semiseron-doc-review** (2026-12-04 추가) — `~/초보프로젝트/semiseron-doc-review/` (`lint_doc.py`, `review_server.py`, `새미새론AI교육원.md`). 상세: [[semiseron-doc-review-workflow]]
+
+### 영상·3D
+
+- **papercraft-shorts** (2026-12-04 추가) — `~/초보프로젝트/papercraft-shorts/` (`render_shorts.sh`, 1호작 `ep01_hanok_bookstore/frames/shorts_final.mp4`). 스킬 `~/.agents/skills/papercraft/`. 상세: [[papercraft-shorts-pipeline]]
+- **Google Labs Pillowfort** (2026-12-04 대기자 등록 완료) — `https://labs.google.com/pillowfort/`. 상세: [[google-labs-pillowfort]]
 
 ### 런타임
 
@@ -203,4 +211,4 @@ craft-anything-cli rebuild - "회전하는 정육면체 단일 HTML 페이지" \
 ## 관련
 
 - [[scrapling]]
-- [[haena]]
+- [[hena]]

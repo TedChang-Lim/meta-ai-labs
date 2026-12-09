@@ -8,7 +8,7 @@ sources: []
 # 🚨 [긴급 공지] OpenCode Go API 정책 변경 및 개인 API 키 발급 가이드
 
 > **적용 일시:** 2026년 10월 20일  
-> **대상:** 0원 무적 에이전트 정예팀 전원 (AG 제외 전 에이전트가 OpenCode Go API 기반 구동 중)  
+> **대상:** 우주최강 가성비 에이전트 정예팀 전원 (AG 제외 전 에이전트가 OpenCode Go API 기반 구동 중)  
 > **상황:** 기존 서비스 계정 기반 OpenCode Go API 키가 만료(Invalid/Expired)되어 모델 호출 불가 상태 발생.  
 > **원인:** OpenCode Go 플랫폼 정책 개편 (서비스 계정 전용 키 체제 → 개인 API 키 체제로 전환)
 
