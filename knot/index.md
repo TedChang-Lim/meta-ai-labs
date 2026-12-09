@@ -11,6 +11,7 @@
 - [[youtube-ai-5pack-202612]] — 유튜브 AI 영상 5편 해부(지투지 21줄 스킬·코드깎는노인 Codex·혼잡스 제미나이·이동훈 5단계·네이티 15용어) + demolab 원문 실측 (2026-12-05)
 
 ## entity
+- [[pension-site-plan]] 펜션 홈페이지·영상 사전 설계 (2026-12-10)
 - [[good-writing-osmani]] 애디 오스마니 좋은 글쓰기 원칙·우리 적용 (2026-12-10)
 - [[nano-banana-3-usage]] 나노 바나나 3 사용법·스프라이트 실측 (2026-12-10)
 - [[hwpx-tools-comparison]] 한글 HWPX 도구 네 가지 검토·실측 (2026-12-10)
