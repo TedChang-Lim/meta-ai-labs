@@ -502,3 +502,7 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - 결과: Launcher 0.8.1→0.20.8 포함 14종 전부 성공, `craft-anything-cli` 0.6.1→0.7.0
 - 남은 것: AniCraft·MailCraft·MaterialCraft·SolidCraft·TextureCraft 미설치, `ArtCraft.app`(0.41.1)은 API 목록 밖
 - 절차 정본: [[artcraft-suite-update]]
+
+## [2026-12-10] note — 한글 HWPX 도구 네 가지 대조·검증
+- airmang의 python-hwpx 7.3.1 설치(~/.venvs/hwpx), 우리 HWPX 2건 검증 오류 0
+- hwpx-check 도우미 추가, 주력은 kordoc 유지·검증 게이트만 채택
