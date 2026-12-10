@@ -25,7 +25,7 @@
 - [[mimo]] — 미모: MiMo Code Agent, 코딩·파일작업 (2026-06-18)
 - [[kling-api]] — Kling AI API: 영상 생성 API 키·크레딧·사용법 (2026-06-21)
 - [[ag]] — AG: Antigravity IDE, 인프라·아키텍처 (2026-06-18)
-- [[julia]] — 김소영: 메타 AI 랩스 이사장, 영어교육·AI·XR (2026-06-18)
+- [[julia]] — 김소영: 새미새론AI교육원 이사장, 영어교육 23년·저서 13종·AI·XR (2026-12-10)
 - [[meta-ai-labs]] — 메타 AI 랩스 협동조합: AI·XR 융합 교육 (2026-06-18)
 - [[hermes-studio]] — Hermes Studio (Web UI): http://localhost:8648, 헤나 메인 인터페이스 (2026-06-18)
 - [[kacec-capability]] — KACEC 사업 역량 종합 분석: 10대 사업 영역 + 잠재 확장 부문 (2026-07-05)
