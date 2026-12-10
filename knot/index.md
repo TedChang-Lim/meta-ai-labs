@@ -43,6 +43,7 @@
 
 - [[semiseron-lecture-library]] — semiseron.kr/lecture 비밀번호 잠금 강의자료실 (2026-11-23)
 ## concept
+- [[ted-core-session-continuity]] — 작업실 지시가 에이전트 세션을 이어받는다(2.4.0). 엔진별 인자·상태 파일·실패 처리 (2026-12-11)
 - [[korean-ai-tells]] — 한국어 AI 티 85패턴: 번역투·관용구·리듬 규칙과 적용 원칙 (2026-12-04)
 - [[morningsam-c-plan]] — 모닝샘 C안: 9월에 멈춘 카드·키워드를 최근 7일 흐름으로 교체, 49 PASS (2026-11-05)
 - [[agent-standard-war-multisocket]] — 에이전트 표준 전쟁과 멀티 소켓 비유 (2026-06-23)
