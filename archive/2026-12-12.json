@@ -1,0 +1,196 @@
+{
+  "hero_id": 12,
+  "one_line": "성능과 안전 경고가 함께 치솟은 하루였습니다",
+  "ticker": {
+    "badge": "오늘의 AI 핵심",
+    "headline": "오픈AI 'GPT-6.3 아스트라' 전격 출시…사용 한도 3배로",
+    "link": "briefing.html"
+  },
+  "direction": {
+    "fact": "오픈AI가 직전 모델을 내놓은 지 24일 만에 GPT-6.3 아스트라를 공개하며 구독자 사용 한도를 3배로 늘렸고, 같은 날 앤트로픽은 AI 연구 자동화 위험 평가를 '낮음'에서 '불확실'로 수정했습니다. 메타의 AI 에이전트 앱 뮤즈는 국내 출시 첫날 일간 사용자 약 27만명을 모으며 선두 피클을 뒤쫓았습니다.",
+    "view": "모델의 속도와 안전 담론이 서로 다른 방향으로 당겨지는 국면으로 보입니다. 성능을 앞세운 쪽은 한도를 늘려 일상 사용을 유도하고, 안전을 앞세운 쪽은 자기 손으로 더 좋은 모델을 만드는 일의 위험을 더는 낮다고 말할 수 없다고 인정했기 때문입니다.",
+    "us": "수강생에게는 새 모델을 빨리 익히는 일보다 무엇을 맡기고 무엇을 직접 할지 판단하는 힘이 더 중요해졌습니다. 교육원은 도구 소개와 함께 책임 있는 사용 습관을 나란히 가르치는 자리를 계속 마련해야겠습니다."
+  },
+  "glossary": {
+    "term": "다중 AI 에이전트",
+    "easy": "한 사람이 아니라 여러 명이 한 사무실에서 일하는 모습과 비슷합니다. 각자 똑똑해도 복사기 한 대 앞에 우르르 몰리면 일이 꼬이듯, AI들도 역할과 순서를 정해주지 않으면 같은 일을 겹쳐 하거나 서로 발목을 잡습니다."
+  },
+  "focus_news": {
+    "tag": "MODEL & REASONING",
+    "title": "24일 만의 후속 타…오픈AI, '아스트라'로 반격 나섰다",
+    "summary": "오픈AI가 코딩과 전문 업무, 멀티모달 역량을 끌어올리고 최대 24시간까지 스스로 일을 이어가는 플래그십 모델 GPT-6.3 아스트라를 공개했습니다. 전작의 아쉬움을 만회하려는 의도로, 성능과 비용 효율을 함께 손보면서 구독자 사용 한도를 3배로 늘렸습니다. 짧은 주기의 연속 출시는 이제 모델 경쟁이 '가끔 나오는 대형 발표'가 아니라 '빠른 개선의 연속'으로 바뀌었음을 보여줍니다. 알트먼 CEO는 이전 모델에 대한 양해를 구하는 메시지도 함께 남겼습니다.",
+    "so_what": "1) 업무 적용점: 반나절 이상 걸리던 조사·초안·검토 묶음을 한 번에 맡길 수 있어, 실무자는 '작업 위임 설계'에 시간을 써야 합니다. 2) 교육적 가치: 모델이 자주 바뀌므로 기능 암기보다 지시를 구조화하고 결과를 검증하는 훈련이 더 오래갑니다. 3) 향후 전망: 짧은 주기의 버전업이 굳어지면 구독 요금제와 사용 한도 경쟁도 함께 본격화될 것으로 보입니다.",
+    "source_name": "AI타임스",
+    "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218363"
+  },
+  "daily_three": [
+    {
+      "id": 1,
+      "category": "APP & MARKET",
+      "title": "메타 뮤즈, 출시 하루 만에 27만명…국내 AI 앱 지형 흔드나",
+      "one_line": "첫날 일간 사용자 27만·설치 40만으로 선두 피클의 30% 수준까지 따라붙었습니다."
+    },
+    {
+      "id": 2,
+      "category": "POLICY",
+      "title": "미국, 중국산 AI 모델 내려받을 때 신원 확인 의무화 추진",
+      "one_line": "파생 모델까지 규제 대상이 될 수 있어 오픈소스 활용 계획은 출처와 라이선스를 함께 점검해야 합니다."
+    },
+    {
+      "id": 3,
+      "category": "RESEARCH",
+      "title": "똑똑한 AI 여럿이 모이면 왜 실패할까…앤트로픽의 경고",
+      "one_line": "개별 판단이 합리적이어도 공유 자원 고갈과 조율 실패가 생기므로 역할·규칙·감독 설계가 필요합니다."
+    }
+  ],
+  "hero_image": "marks/heroes/hero_hands.webp",
+  "hero_tag": "HANDS",
+  "date": "2026.12.12",
+  "updated_at": "2026-12-12T07:00:05.849073+09:00",
+  "briefs": [
+    {
+      "cat": "연구·기술",
+      "title": "구글 14년차 엔지니어, AI 개발 속도에 항의하며 사임...\"무모한 경쟁\"",
+      "line": "구글에서 14년간 근무한 엔지니어가 회사의 AI 개발 속도와 안전 대응을 비판하며 사임했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218356"
+    },
+    {
+      "cat": "기업·시장",
+      "title": "메타, '뮤즈' 기업용 기능 강화...어도비·허브스팟 연동에 유료 구독도 추진",
+      "line": "메타가 AI 에이전트 '뮤즈(Muse)'에 어도비와 허브스팟 등 외부 기업용 서비스 연동 기능을 추가했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218359"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaint",
+      "line": "SpaceX's Colossus data centers have been the target of lawsuits claiming they're noise nuisances.",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
+      "line": "U.S.",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "Jensen Huang had another bad day in Congress",
+      "line": "\"I don't know if it's criminal activity or just incredible neglience,\" Rep.",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+      "line": "Instinct isn't the only AI agent being pushed off WhatsApp; startups such as Twin are, too.",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "Nvidia’s stock gives back its Huang bump entirely",
+      "line": "Jensen Huang received a hero's welcome on November 23.",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "Google engineer resigns over ‘reckless pace of AI development’",
+      "line": "After 14 years at Google, engineer Jeff Klingner has publicly resigned over the firm's break with its stanc…",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/"
+    }
+  ],
+  "issue_no": 90,
+  "window": {
+    "from": "2026-12-06",
+    "to": "2026-12-11",
+    "count": 24
+  },
+  "cards": [
+    {
+      "num": "01 · FRONTIER MODELS",
+      "cat": "model",
+      "title": "작은 모델과 AI 팀, 전문가 일을 대신하다",
+      "body": "이번 주 흐름은 '더 크게'보다 '더 가볍게'였습니다. 메타는 절반 남짓한 비용으로 최상위권 지능에 닿았다는 뮤즈 엠버 1.1을 내놨고, 오픈AI는 마쓰다 현장에서 16개의 AI 에이전트를 설계와 해석 업무에 투입해 공기저항을 9.3% 줄이는 안을 찾아냈습니다. 구글도 사내 업무에 붙는 제미나이 에이전트를 기업용으로 풀며 이 경쟁에 합류했습니다.",
+      "so_what": "비싼 장비나 오랜 경력이 없어도, 말로 시키면 일을 처리해 주는 도구가 점점 늘고 있다는 뜻입니다.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218296"
+    },
+    {
+      "num": "02 · POLICY",
+      "cat": "policy",
+      "title": "공개 모델의 힘, 통제만으로는 부족하다",
+      "body": "누구나 내려받을 수 있는 공개 모델의 위력이 만만치 않다는 평가가 나왔습니다. 영국 AISI 시험에서 문샷의 키미 K3.1 프로가 사이버 공격 능력 면에서 폐쇄형 최상위 모델과 비슷한 수준을 보이면서, 모델을 감추는 것만으로 위험을 막기 어렵다는 지적이 힘을 얻었습니다. 같은 주 중국에서는 정치적 사건의 여파로 AI 스타트업 두 곳의 상장이 미뤄져, 규제와 정치 변수가 기술기업의 자금줄을 흔드는 모습도 함께 드러났습니다.",
+      "so_what": "AI를 잘 쓰는 것만큼, 어떤 규칙과 위험이 따라오는지 함께 살펴보는 눈이 필요해졌습니다.",
+      "source_name": "지난 7일 브리핑",
+      "source_url": ""
+    },
+    {
+      "num": "03 · CLASSROOM",
+      "cat": "edu",
+      "title": "AI 결과물, 마지막 확인은 사람 몫",
+      "body": "AI가 일을 잘할수록 '사람의 마지막 확인'이 더 중요해진 한 주였습니다. 코딩 에이전트가 내는 오류는 드물지만 한 번 터지면 전체 손실의 큰 몫을 차지한다는 분석이 나왔고, 클로드가 차량 소음만 듣고 베어링 고장을 짚어낸 사례처럼 AI가 사람보다 잘하는 일도 확인됐습니다. 마이크로소프트의 무스타파 술레이먼은 앞으로 1년이 승부처라며 도구 사용법보다 판단력을 기르는 교육을 강조했습니다.",
+      "so_what": "AI에게 맡기더라도 결과를 읽고 고칠 줄 아는 사람이 결국 앞서갑니다.",
+      "source_name": "지난 7일 브리핑",
+      "source_url": ""
+    }
+  ],
+  "keywords": [
+    "# 에이전트",
+    "# 오픈웨이트",
+    "# 뮤즈엠버",
+    "# 엔비디아"
+  ],
+  "easy": {
+    "c1": {
+      "tag": "1면 주간 · 쉽게 읽기",
+      "title": "작은 모델과 AI 팀, 전문가 일을 대신하다",
+      "bullets": [
+        "메타가 값이 덜 드는 뮤즈 엠버 1.1을 내놨어요.",
+        "오픈AI는 마쓰다에서 AI 16명을 함께 일하게 했어요.",
+        "구글은 회사 업무를 돕는 제미나이 에이전트를 출시했어요."
+      ],
+      "so": "<b>나에게는 ·</b> 어려운 프로그램 없이도 AI에게 부탁해 일을 끝내는 시대가 온다는 뜻이에요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218296\">AI타임스 ↗</a>"
+    },
+    "c2": {
+      "tag": "2면 주간 · 쉽게 읽기",
+      "title": "공개 모델의 힘, 통제만으로는 부족하다",
+      "bullets": [
+        "키미 K3.1 프로는 누구나 받을 수 있는 공개 모델이에요.",
+        "영국 시험에서 사이버 공격 능력이 유료 모델과 비슷했어요.",
+        "중국에서는 정치 문제로 AI 회사 두 곳의 상장이 미뤄졌어요."
+      ],
+      "so": "<b>나에게는 ·</b> 편하게 쓸 수 있는 AI일수록 규칙과 위험을 같이 살펴야 한다는 뜻이에요.",
+      "src": "출처: AI타임스"
+    },
+    "c3": {
+      "tag": "3면 주간 · 쉽게 읽기",
+      "title": "AI 결과물, 마지막 확인은 사람 몫",
+      "bullets": [
+        "AI 코딩 도구가 낸 실수는 드물지만 손실이 커요.",
+        "클로드는 차 소리만 듣고 고장 부위를 맞혔어요.",
+        "전문가는 앞으로 1년이 중요하다며 판단력 교육을 강조했어요."
+      ],
+      "so": "<b>나에게는 ·</b> AI가 만든 결과도 한 번 더 읽어 보는 습관이 나를 지켜 줘요.",
+      "src": "출처: AI타임스"
+    },
+    "focus": {
+      "tag": "1면 FOCUS · 쉽게 읽기",
+      "title": "24일 만의 후속 타…오픈AI, '아스트라'로 반격 나섰다",
+      "bullets": [
+        "오픈AI가 코딩과 전문 업무, 멀티모달 역량을 끌어올리고 최대 24시간까지 스스로 일을 이어가는 플래그십 모델 GPT-6.3 아스트라를 공개했습니다",
+        "전작의 아쉬움을 만회하려는 의도로, 성능과 비용 효율을 함께 손보면서 구독자 사용 한도를 3배로 늘렸습니다",
+        "짧은 주기의 연속 출시는 이제 모델 경쟁이 '가끔 나오는 대형 발표'가 아니라 '빠른 개선의 연속'으로 바뀌었음을 보여줍니다",
+        "알트먼 CEO는 이전 모델에 대한 양해를 구하는 메시지도 함께 남겼습니다."
+      ],
+      "so": "<b>새미새론 시사점 ·</b> 1) 업무 적용점: 반나절 이상 걸리던 조사·초안·검토 묶음을 한 번에 맡길 수 있어, 실무자는 '작업 위임 설계'에 시간을 써야 합니다. 2) 교육적 가치: 모델이 자주 바뀌므로 기능 암기보다 지시를 구조화하고 결과를 검증하는 훈련이 더 오래갑니다. 3) 향후 전망: 짧은 주기의 버전업이 굳어지면 구독 요금제와 사용 한도 경쟁도 함께 본격화될 것으로 보입니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218363\" target=\"_blank\" rel=\"noopener\">AI타임스 ↗</a>"
+    }
+  }
+}
