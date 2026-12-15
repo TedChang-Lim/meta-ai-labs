@@ -73,7 +73,7 @@
     .enroll-cta:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); box-shadow: 0 0 16px rgba(199, 154, 81, 0.35); }
 
     /* HERO */
-    .hero { position: relative; padding: 186px 4.5vw 84px; border-bottom: 1px solid var(--line-gold); overflow: hidden; }
+    .hero { position: relative; padding: 138px 4.5vw 56px; border-bottom: 1px solid var(--line-gold); overflow: hidden; }
     /* 3안 — 아주 느린 신경망 (canvas) */
     .hero > .hero-net {
       position: absolute; inset: 0; width: 100%; height: 100%;
@@ -110,7 +110,7 @@
     .hero h1 span { color: var(--gold-light); }
     .hero-desc { color: var(--paper-dim); font-size: clamp(14px, 1.25vw, 17px); max-width: 660px; line-height: 1.9; }
 
-    .stats { display: flex; margin-top: 48px; border-top: 1px solid var(--line-gold); border-bottom: 1px solid var(--line-gold); flex-wrap: wrap; }
+    .stats { display: flex; margin-top: 34px; border-top: 1px solid var(--line-gold); border-bottom: 1px solid var(--line-gold); flex-wrap: wrap; }
     .stat { flex: 1 1 200px; padding: 24px 22px; border-right: 1px solid var(--line); }
     .stat:last-child { border-right: 0; }
     .stat strong { display: block; font-family: var(--font-display); font-size: clamp(21px, 2.3vw, 31px); font-weight: 600; color: var(--gold-light); letter-spacing: 0.01em; line-height: 1.2; }
@@ -153,6 +153,8 @@
     .card-list li { position: relative; padding-left: 14px; font-size: 13px; color: var(--paper-dim); line-height: 1.7; word-break: keep-all; }
     .card-list li::before { content: ''; position: absolute; left: 0; top: 9px; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
 
+    .photos img { cursor: zoom-in; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .photos img:hover { border-color: var(--line-gold); transform: translateY(-2px); }
     .photos .lead img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 3px; }
     .photos .sub-photo { margin-top: 14px; }
     .photos .sub-photo img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 3px; }
@@ -173,17 +175,30 @@
     .slot-cta a { color: var(--gold-light); text-decoration: none; border-bottom: 1px solid var(--line-gold); padding-bottom: 2px; }
     .slot-cta a:hover { color: #fff; border-bottom-color: var(--gold); }
 
-    /* PRESS */
-    .press-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 22px;
-      border: 1px solid var(--line); border-radius: 3px; background: var(--bg-card);
-      padding: 26px 28px; flex-wrap: wrap;
+    /* PROCESS */
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+    .process-card {
+      border: 1px solid var(--line); border-top: 2px solid var(--line-gold); border-radius: 4px;
+      background: var(--bg-card); padding: 28px 26px;
     }
-    .press-row p { color: var(--paper-dim); font-size: 13.5px; }
-    .press-chip {
-      font-family: var(--font-display); font-size: 10px; letter-spacing: 0.2em;
-      color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 5px 12px;
+    .process-step { font-family: var(--font-display); font-size: 10.5px; letter-spacing: 0.22em; color: var(--gold-light); margin-bottom: 10px; }
+    .process-card h3 { font-family: var(--font-serif); font-size: 19px; font-weight: 600; color: var(--paper); margin-bottom: 10px; }
+    .process-card p { color: var(--paper-dim); font-size: 13.5px; line-height: 1.8; word-break: keep-all; }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 999; background: rgba(4, 5, 4, 0.92); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 28px;
     }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(1160px, 94vw); max-height: 82vh; width: auto; height: auto; border: 1px solid var(--line-gold); border-radius: 4px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65); }
+    .lightbox-cap { color: var(--paper-dim); font-size: 13.5px; text-align: center; max-width: 720px; word-break: keep-all; }
+    .lightbox-close {
+      position: fixed; top: 22px; right: 26px; background: rgba(18, 21, 19, 0.9); color: var(--paper);
+      border: 1px solid var(--line-gold); border-radius: 50%; width: 40px; height: 40px; font-size: 18px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .lightbox-close:hover { background: var(--gold); color: var(--bg); }
 
     /* CONTACT */
     .contact { border-top: 1px solid var(--line-gold); background: var(--bg-surface); padding: 76px 4.5vw; text-align: center; }
@@ -207,11 +222,11 @@
       .nav-links { display: none; }
     }
     @media (max-width: 720px) {
-      .hero { padding: 150px 5.5vw 64px; }
+      .hero { padding: 116px 5.5vw 48px; }
       .stats { flex-direction: column; }
       .stat { border-right: 0; border-bottom: 1px solid var(--line); }
       .stat:last-child { border-bottom: 0; }
-      .slots { grid-template-columns: 1fr; }
+      .slots, .process-grid { grid-template-columns: 1fr; }
       .wrap { padding: 68px 5.5vw; }
       .card { padding: 28px 22px; margin-bottom: 24px; }
       .thumbs { gap: 10px; }
@@ -229,8 +244,9 @@
     <ul class="nav-links">
       <li><a href="#partners">협약 기관</a></li>
       <li><a href="#next">다음 자리</a></li>
-      <li><a href="#press">언론 보도</a></li>
+      <li><a href="#process">협약 절차</a></li>
       <li><a href="#contact">협약 문의</a></li>
+      <li><a href="briefing.html">모닝샘</a></li>
     </ul>
     <div class="nav-actions">
       <a href="index.html" class="back-btn">← 메인 홈페이지</a>
@@ -376,16 +392,29 @@
     <p class="slot-cta">다음 협약 기관이 되어 주십시오. <a href="#contact">협약 문의 →</a></p>
   </section>
 
-  <!-- PRESS -->
-  <section class="wrap" id="press" style="padding-top:0;">
+  <!-- PROCESS -->
+  <section class="wrap" id="process" style="padding-top:0;">
     <div class="sec-head">
-      <div class="eyebrow">PRESS</div>
-      <h2>언론 보도</h2>
-      <p>보도와 교육 소식이 나오면 여기에 모아 둡니다.</p>
+      <div class="eyebrow">PROCESS</div>
+      <h2>협약 추진 절차</h2>
+      <p>기관·대학·단체의 여건에 맞춰 실무 협의부터 공식 협약, 현장 교육·연구 실행까지 3단계로 진행합니다.</p>
     </div>
-    <div class="press-row">
-      <p>아직 등록된 보도가 없습니다. 첫 소식을 준비하고 있습니다.</p>
-      <span class="press-chip">준비 중</span>
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="process-step">STEP 01 · 사전 협의</div>
+        <h3>수요 및 목적 논의</h3>
+        <p>기관별 교육 대상과 현장 과제, 공동 사업 방향을 먼저 살피고 상호 협력 가능한 접점을 도출합니다.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-step">STEP 02 · 협력안 설계</div>
+        <h3>커리큘럼·과제 확정</h3>
+        <p>맞춤형 AI·XR 교육 과정, 특강·워크숍, 공동 콘텐츠 연구 등 구체적인 협력 조항과 실행 일정을 조율합니다.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-step">STEP 03 · 협약 및 실행</div>
+        <h3>공식 MOU 체결·운영</h3>
+        <p>공식 업무협약 체결 후 전담 교수진과 연구원을 연계해 지속 가능한 교육·연구 성과를 만들어 갑니다.</p>
+      </div>
     </div>
   </section>
 
@@ -434,6 +463,12 @@
 
     <div class="copy">© 2026 SEMISERON AI Lab (새미새론AI교육원). ALL RIGHTS RESERVED.</div>
   </footer>
+
+  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="협약 사진 확대 보기">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">✕</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
 
   <script>
     /* 3안 — 아주 느린 신경망. 움직임 줄이기를 켠 분에게는 정지 그림 한 장만. */
@@ -492,6 +527,26 @@
         clearTimeout(t);
         t = setTimeout(function () { size(); frame(); }, 300);
       });
+    })();
+
+    (function () {
+      var lb = document.getElementById('photoLightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbCap = document.getElementById('lightboxCap');
+      var lbClose = document.getElementById('lightboxClose');
+      if (!lb || !lbImg) return;
+      function closeLb() { lb.classList.remove('open'); lbImg.src = ''; }
+      document.querySelectorAll('.photos img').forEach(function (img) {
+        img.addEventListener('click', function () {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lbCap.textContent = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      if (lbClose) lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
     })();
   </script>
 </body>

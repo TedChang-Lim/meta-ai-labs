@@ -255,6 +255,10 @@ footer a{color:var(--muted)}
 .copy-prompt-btn:hover{background:var(--teal-light);color:#080908}
 .qa-q{font-family:var(--font-serif);font-size:17px;line-height:1.6;color:var(--gold-light);padding:14px 16px;background:rgba(199,154,81,.07);border-radius:8px;margin:8px 0 16px;word-break:keep-all}
 .qa-a{font-size:14.5px;line-height:1.85;color:var(--paper-dim);word-break:keep-all}
+.mag-jumpbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.mag-jumpbar .mj-label{font-family:var(--font-display);font-size:10.5px;letter-spacing:.24em;color:var(--gold-light);margin-right:4px}
+.mag-jumpbar a{font-size:12.5px;color:var(--paper-dim);text-decoration:none;border:1px solid var(--line);border-radius:100px;padding:5px 14px;transition:all .18s}
+.mag-jumpbar a:hover{border-color:var(--gold);color:var(--gold-light);background:var(--gold-dim)}
 
 @media(max-width:900px){
   .mag-grid,.cartoon-box,.lounge-grid{grid-template-columns:1fr}
@@ -280,8 +284,9 @@ footer a{color:var(--muted)}
   <div class="navlinks">
     <a href="index.html">메인 홈페이지</a>
     <a href="campus.html">온라인 캠퍼스</a>
-    <a href="mouse_interactive/index.html" style="color:var(--teal-light);">⌨️ 타자·마우스 훈련원 ↗</a>
-    <a href="briefing.html" class="hot">모닝샘 ⚡</a>
+    <a href="partners.html">MOU 협약</a>
+    <a href="mouse_interactive/index.html">타자·마우스 훈련원 ↗</a>
+    <a href="briefing.html" class="hot">모닝샘</a>
   </div>
 </div></nav>
 
@@ -324,14 +329,14 @@ footer a{color:var(--muted)}
   </aside>
   </div>
 
-  <nav class="headlines">
-    <div class="t">TODAY'S HEADLINES · 오늘의 헤드라인</div>
-    <ol>
-      <li><span class="no">1면</span><a href="#focus">정부 AI 예산 9.9조 원 시대 — "전 국민 AI 공짜"가 온다</a><span class="seclabel">FOCUS</span></li>
-      <li><span class="no">2면</span><a href="#c1">72시간에 4개 모델 폭포 — Fable 5.1 · Gemini 3.8 · Spark 1.3 · Astra</a><span class="seclabel">MODELS</span></li>
-      <li><span class="no">3면</span><a href="#c2">"국민 모두 AI 공짜로" — 84% 늘어난 9.4조 원</a><span class="seclabel">POLICY</span></li>
-      <li><span class="no">4면</span><a href="#c3">GPU 1만 5,000장 추가 — "무거운 AI"가 가벼워진다</a><span class="seclabel">CLASSROOM</span></li>
-    </ol>
+  <nav class="mag-jumpbar" aria-label="매거진 목차">
+    <span class="mj-label">CONTENTS · 매거진 목차</span>
+    <a href="#coverStory">심층 칼럼</a>
+    <a href="#cartoonSec">1컷 AI 만평</a>
+    <a href="#loungeSec">1분 프롬프트 · Q&amp;A</a>
+    <a href="#briefSec">오늘의 단신</a>
+    <a href="#grid">최근 7일</a>
+    <a href="#dirSec">오늘의 방향</a>
   </nav>
   <div class="kwrow">
     <span class="kwlabel">오늘의 키워드</span>
