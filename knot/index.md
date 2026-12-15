@@ -21,7 +21,7 @@
 - [[installed-tools]] — **이 맥에 깔린 도구 대장(공용)**. 문제→도구 표 + 실측 경로. "없다"고 답하기 전에 여기부터 (2026-11-06)
 - [[master-profile]] — 마스터님(임창식/Ted Chang) 통합 프로필 + 대화규칙 (2026-06-23)
 - [[virus-head]] — 바이러스헤드(VIRUS HEAD) 1999~2010: 머리와 머리 사이로 퍼지는 상상력·디자인, 타무·외눈박이 초록 괴물 (2026-11-28)
-- [[hena]] — 해나: Hermes Agent, 콘텐츠·총괄 (2026-06-18)
+- [[hena]] — 해나: Hermes Agent, DeepSeek V4.1·OpenCode Go (2026-12-15)
 - [[mimo]] — 미모: MiMo Code Agent, 코딩·파일작업 (2026-06-18)
 - [[kling-api]] — Kling AI API: 영상 생성 API 키·크레딧·사용법 (2026-06-21)
 - [[ag]] — AG: Antigravity IDE, 인프라·아키텍처 (2026-06-18)
@@ -50,7 +50,7 @@
 - [[agent-team]] — 5인 AI 에이전트 협업 체계 (2026-06-18)
 - [[content-automation-vision]] — 🔹 **[개인] 마스터님 콘텐츠 자동화 선순환 비전** (2026-06-23)
 - [[master-projects]] — 마스터님 전체 프로젝트 로드맵 (2026-06-18)
-- [[model-strategy]] — 모델 아키텍처: DeepSeek+GLM-4.6V 하이브리드 (2026-06-19)
+- [[model-strategy]] — 모델 전략: 전원 deepseek-v4.1-flash, OpenCode Go 한도·금지 모델 (2026-12-15)
 - [[ai-video-pipeline]] — AI 영상 제작 파이프라인: MCP 기반 5단계 워크플로우 (2026-06-21)
 - [[vast-ai-video-hosting]] — Vast.ai 기반 ComfyUI + Wan 2.2 클라우드 GPU 셀프 호스팅 워크플로우 (2026-06-21)
 - [[karpathy-guidelines]] — Karpathy의 LLM 코딩 가이드라인 (2026-06-22)
@@ -99,7 +99,7 @@
 - [[mem-20261203-hena-225330]] — TED CORE 2.3.0 — 입찰관제 외부 링크 연결 (2026-12-03)
 ## 2026-11-13 보정
 
-- [[agent-mindset]] — (2026-11-13 보정 등재)
+- [[agent-mindset]] — 에이전트 마음가짐 원칙·금기 (2026-12-15 다시 씀)
 - [[api-keys]] — (2026-11-13 보정 등재)
 - [[hena-open-design-guide]] — (2026-11-13 보정 등재)
 - [[hena-whisper-guide]] — (2026-11-13 보정 등재)

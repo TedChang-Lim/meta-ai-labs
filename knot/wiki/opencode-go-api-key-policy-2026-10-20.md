@@ -1,9 +1,11 @@
 ---
 type: note
 created: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-15
 sources: []
 ---
+
+> 낡은 기록(2026-12-15 확인): 2026-10-20 당시 공지다. 지금 키 정책과 다를 수 있다. 현행은 [[model-strategy]].
 
 # 🚨 [긴급 공지] OpenCode Go API 정책 변경 및 개인 API 키 발급 가이드
 

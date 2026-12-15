@@ -1,9 +1,11 @@
 ---
 type: note
 created: 2026-07-18
-updated: 2026-07-18
+updated: 2026-12-15
 sources: []
 ---
+
+> 낡은 기록(2026-12-15 확인): 고정 포트 7456은 이제 없다. Open Design 0.27은 실행마다 포트가 바뀐다.
 
 # 해나의 디자인 혁명 — Open Design 도입기
 

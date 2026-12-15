@@ -1,9 +1,11 @@
 ---
 type: note
 created: 2026-10-24
-updated: 2026-10-24
+updated: 2026-12-15
 sources: []
 ---
+
+> 낡은 기록(2026-12-15 확인): 키 정본은 `~/.hermes/credentials/manifest.json`(목록)과 `~/.local/bin/hermes-key`다. 이 페이지의 일부 경로는 옛 것이다.
 
 # 🔑 API 키 종합 가이드
 
