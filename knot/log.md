@@ -4,6 +4,14 @@
 
 # log
 
+## [2026-12-16] update — 헤나 위스퍼 v1.4: 애플 내장 SpeechAnalyzer로 갈아탐 (해나)
+
+- 갱신: [[hena-whisper-guide]] — 오른쪽 Command 푸시투토크 → macOS 26 내장 SpeechAnalyzer/SpeechTranscriber 온디바이스 전사, 실패 시 Groq(turbo) 폴백
+- 실측(M3 Max, macOS 26.7.3): 15.5초 오디오 0.21초 · 62.5초 0.54초 · 최대 상주 19MB(whisper-cli large-v3-turbo 2.0GB) · 0원·한도 없음
+- 정확도: TTS 문장에서 "강의안→강의원·강요한·강희만", "노바 삼→노가 3", "7시에→7시시에" 오인. whisper turbo는 3/3 정확
+- 백업: `main.swift.bak_v13_groq`·`HenaWhisper.bak_v13_groq`·`Info.plist.bak_v13_groq` (Groq 판 v1.3)
+- 대안 조사: Deepgram Nova-3 $200 크레딧(한국어 WER 최대 27% 개선 발표) · Groq Developer 유료 turbo 시간당 $0.04(RPD 20만)
+
 ## [2026-11-18] extract — ECC(옛 everything-claude-code) 발췌
 
 - 생성: [[ecc-extract]] (note) — ★305,359 MIT. 통째 설치 대신 4개만 발췌

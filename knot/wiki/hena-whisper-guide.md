@@ -1,12 +1,31 @@
 ---
 type: note
 created: 2026-07-18
-updated: 2026-07-18
+updated: 2026-12-16
 sources: []
 ---
 
-# ☀️ 헤나 위스퍼 (Hena Whisper) - v1.0 / v1.1
-> **Groq Whisper API를 활용한 macOS Push-to-Talk 음성 받아쓰기 유틸리티**
+# ☀️ 헤나 위스퍼 (Hena Whisper) - v1.0 ~ v1.4
+> **macOS Push-to-Talk 음성 받아쓰기 유틸리티**
+
+## v1.4 — 애플 내장 엔진 (2026-12-16, 현행)
+
+오른쪽 Command 푸시투토크 → **macOS 26 내장 SpeechAnalyzer / SpeechTranscriber**로 온디바이스 전사 → 붙여넣기. 애플 쪽이 실패하면 Groq API(`whisper-large-v3-turbo`)로 자동 폴백한다.
+
+- 버전: 1.4 (`Info.plist` CFBundleShortVersionString), 정본 `~/초보프로젝트/HenaWhisper/HenaWhisper.app`
+- 설정 `~/.hena_whisper.json`: `"engine": "apple"`(기본) — `"groq"`으로 바꾸면 클라우드 직행
+- 실측 (M3 Max, macOS 26.7.3, TTS 16kHz): 15.5초 오디오 → 0.21초 · 62.5초 → 0.54초 · 프로세스 최대 상주 19MB (whisper-cli large-v3-turbo 2.0GB)
+- 정확도: TTS 문장 3개 중 1개 완전 정확. 오인 — "노바 삼→노가 3", "강의안→강의원·강요한·강희만", "7시에→7시시에". whisper-large-v3-turbo는 3/3 정확
+- 비용·한도: 0원, 한도 없음 (온디바이스, 오디오가 밖으로 안 나감). 첫 실행 때 한국어 음성 자산 자동 다운로드
+- 백업(Groq 판 v1.3): `main.swift.bak_v13_groq`, `HenaWhisper.bak_v13_groq`, `Info.plist.bak_v13_groq`
+- 빌드: `swiftc -O main.swift -o HenaWhisper.app/Contents/MacOS/HenaWhisper -framework Cocoa -framework AVFoundation -framework Speech && codesign --force --deep --sign - HenaWhisper.app` — 재빌드 후 `tccutil reset`(Accessibility·Microphone) + 손쉬운 사용 토글 1회
+- 검증 플래그: `HenaWhisper --transcribe-file <m4a|wav>`
+- 대안 조사: Deepgram Nova-3 — $200 크레딧(카드 불필요, 한국어 WER 최대 27% 개선 발표) · Groq Developer 유료 — turbo 시간당 $0.04, RPD 20만 · Windows는 `Microsoft.Windows.AI.Speech`(실험) / Foundry Local Whisper / Groq Developer
+- 아래 v1.0~v1.3 설명은 Groq 경로(현재는 폴백) 기준이다
+
+---
+
+# ☀️ v1.0 / v1.1 — Groq Whisper API를 활용한 macOS Push-to-Talk 음성 받아쓰기 유틸리티
 
 헤나 위스퍼(Hena Whisper)는 시스템 자원(VRAM)을 소모하지 않고, 오른쪽 커맨드(Right Command) 키 하나만으로 빠르게 고성능 음성 인식을 지원하는 macOS 백그라운드 유틸리티입니다. 이 도구는 MacWhisper 등 로컬 Whisper 모델의 높은 GPU 메모리(VRAM) 점유율 문제를 완벽하게 해결하고, 마스터님의 M1/M2/M3 Mac에 실행 중인 다른 LLM(예: Qwen 35B)과 무리 없이 병행해서 사용할 수 있도록 제작되었습니다.
 

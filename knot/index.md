@@ -102,7 +102,7 @@
 - [[agent-mindset]] — 에이전트 마음가짐 원칙·금기 (2026-12-15 다시 씀)
 - [[api-keys]] — (2026-11-13 보정 등재)
 - [[hena-open-design-guide]] — (2026-11-13 보정 등재)
-- [[hena-whisper-guide]] — (2026-11-13 보정 등재)
+- [[hena-whisper-guide]] — 헤나 위스퍼: macOS 26 애플 내장 온디바이스 받아쓰기 v1.4 (2026-12-16)
 - [[kacec-homepage-upgrade]] — (2026-11-13 보정 등재)
 - [[llm-council-guide]] — (2026-11-13 보정 등재)
 - [[opencode-go-api-key-policy-2026-10-20]] — (2026-11-13 보정 등재)
