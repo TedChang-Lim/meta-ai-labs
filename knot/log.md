@@ -556,3 +556,14 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - `model-strategy` 다시 씀: bigmodel.cn·OmniRoute·Muse Spark 등 죽은 경로 삭제, 현행(deepseek-v4.1-flash·OpenCode Go 한도·금지 모델)만 남김. 옛 계정 정보도 함께 제거
 - `hena` 모델 칸을 DeepSeek V4.1로 고침. `api-keys`·`opencode-go-api-key-policy`·`hena-open-design-guide`·`kacec-campus-card-fix`에는 "낡은 기록" 배너
 - 같은 날 SOUL.md(6월 23일 판)도 12월 15일 판으로 다시 씀 — 낡은 사실 12곳 고치고 판단 문장 3개 손질
+
+## [2026-12-15] maintain — 스킬 낡은 규칙 정리: HWP '능력 없다' 문단 삭제 (해나)
+
+- 마스터님 지적: "스킬 안에 별 이상한 것들 막 만들어 놨다. 머리를 못 쓰게 막아 놓는 것들 찾아봐"
+- `hwp-hwpx-automation`: "HWP 생성 능력 없다, 절대 불가, 설레발 금지, 한계 있음 먼저 말할 것" 문단 삭제. 대신 실측 2026-12-15: rhwp convert로 HWPX→HWP5 가능(81KB→21KB, verify diff 0, kordoc 본문 13,498자 동일, ieumoffice 4쪽 렌더 정상). 한글 프로그램 실물 열림은 미확인으로 표기
+- `ai-model-selection`: 1,394줄(6~9월 모델 탐색 기록) → 59줄 현행판. bigmodel.cn·GLM 5.2·ZCode·OmniRoute·Muse Spark·Hy3 무료 체인 삭제, 지금 규칙만 남김
+- `agent-collaboration`: 8인 체제(큐리·Q·잔) → 6인 현행 표, ZCode 통합 섹션 삭제
+- `multi-agent-orchestration`: 7인 체제·ZCode 검색 섹션·지호=ZCode 표 삭제, 6인 표로 교체
+- `mlops/ai-video-character-consistency`: GLM-5.2+bigmodel 모델 전략 삭제 (model.provider 금지 규칙 포함)
+- `devops/web-search-backends`·`hermes-search-backends`·`aside-mcp-web-crawling`: ZCode·AionUi·OmniRoute 참조 정리
+- 옛 파일 백업: `~/.hermes/backup/skills-20261215/`
