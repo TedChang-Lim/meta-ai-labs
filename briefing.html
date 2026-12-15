@@ -207,12 +207,66 @@ footer a{color:var(--muted)}
 .gloss b{display:block;font-size:15px;color:var(--paper);margin-bottom:4px}
 .gloss p{margin:0;font-size:13.5px;line-height:1.75;color:var(--paper-dim)}
 
+/* ── 2026-12-16 웹 뉴스 매거진 개편: 커버스토리 · 1컷 만평 · 실전 라운지 ── */
+.mag-cover{margin:40px 0 8px;padding:38px 36px;border:1px solid var(--line-gold);border-radius:12px;background:linear-gradient(180deg,rgba(18,21,19,.98),rgba(12,15,13,.96));box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.mag-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mag-kicker{font-family:var(--font-display);font-size:11px;letter-spacing:.26em;color:var(--gold-light)}
+.mag-readtime{font-family:var(--font-display);font-size:11px;letter-spacing:.12em;color:var(--teal-light);border:1px solid rgba(20,184,166,.4);background:rgba(20,184,166,.08);border-radius:100px;padding:3px 12px}
+.mag-cover h2{font-family:var(--font-serif);font-size:clamp(24px,3.2vw,34px);line-height:1.38;font-weight:700;color:var(--paper);margin-bottom:12px;word-break:keep-all}
+.mag-deck{font-size:15.5px;color:var(--paper-dim);line-height:1.8;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:26px;word-break:keep-all}
+.mag-grid{display:grid;grid-template-columns:1.55fr 0.85fr;gap:34px;align-items:start}
+.mag-body{display:flex;flex-direction:column;gap:22px}
+.mag-sec h3{font-family:var(--font-serif);font-size:18px;font-weight:700;color:var(--gold-light);margin-bottom:8px;letter-spacing:-.01em}
+.mag-sec p{font-size:15px;line-height:1.92;color:var(--paper);word-break:keep-all}
+.mag-aside{display:flex;flex-direction:column;gap:18px;position:sticky;top:92px}
+.mag-takeaways{border:1px solid var(--line-gold);border-radius:10px;padding:22px 22px;background:rgba(199,154,81,.06)}
+.mag-takeaways .mt-t{font-family:var(--font-display);font-size:10.5px;letter-spacing:.22em;color:var(--gold-light);margin-bottom:12px}
+.mag-takeaways ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.mag-takeaways li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.75;color:var(--paper);word-break:keep-all}
+.mag-takeaways li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.mag-sources{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg-surface)}
+.mag-sources .ms-t{font-family:var(--font-display);font-size:10.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
+.mag-sources a{display:inline-block;font-size:12.5px;color:var(--gold-light);text-decoration:none;border-bottom:1px solid var(--line-gold);margin:4px 10px 4px 0}
+.mag-sources a:hover{color:#fff}
+
+.cartoon-sec{margin:34px 0 8px}
+.cartoon-box{border:1px solid var(--line-gold);border-radius:12px;background:var(--bg-surface);padding:30px 32px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.cartoon-frame{border:1px solid var(--line-gold);border-radius:8px;overflow:hidden;background:#101311}
+.cartoon-frame img{width:100%;height:auto;display:block}
+.cartoon-quote-card{padding:36px 26px;background:radial-gradient(circle at 20% 20%,rgba(199,154,81,.16),transparent 65%),#101311;text-align:center}
+.cartoon-quote-card .cq-badge{display:inline-block;font-family:var(--font-display);font-size:10px;letter-spacing:.22em;color:var(--gold-light);border:1px solid var(--line-gold);border-radius:100px;padding:4px 12px;margin-bottom:16px}
+.cartoon-quote-card blockquote{font-family:var(--font-serif);font-size:22px;line-height:1.6;color:var(--paper);font-weight:600;word-break:keep-all}
+.cartoon-info .ct-tag{font-family:var(--font-display);font-size:10.5px;letter-spacing:.24em;color:var(--gold-light);margin-bottom:8px}
+.cartoon-info h3{font-family:var(--font-serif);font-size:24px;line-height:1.4;color:var(--paper);margin-bottom:12px;word-break:keep-all}
+.cartoon-caption{font-family:var(--font-serif);font-size:16.5px;color:var(--gold-light);background:rgba(199,154,81,.09);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 6px 6px 0;margin-bottom:14px;word-break:keep-all}
+.cartoon-commentary{font-size:14px;color:var(--paper-dim);line-height:1.8;word-break:keep-all}
+
+.lounge-sec{margin:34px 0 8px}
+.lounge-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:20px}
+.lounge-card{background:var(--bg-card);border:1px solid var(--line);border-top:2px solid var(--line-gold);border-radius:10px;padding:28px 26px;display:flex;flex-direction:column}
+.lounge-card .lc-tag{font-family:var(--font-display);font-size:10.5px;letter-spacing:.24em;color:var(--teal-light);margin-bottom:8px}
+.lounge-card.qa .lc-tag{color:var(--gold-light)}
+.lounge-card h3{font-family:var(--font-serif);font-size:20px;line-height:1.45;color:var(--paper);margin-bottom:8px;word-break:keep-all}
+.lounge-use{font-size:13px;color:var(--muted);margin-bottom:14px;word-break:keep-all}
+.prompt-box{background:rgba(20,184,166,.06);border:1px solid rgba(20,184,166,.3);border-radius:8px;padding:16px 18px;font-size:14px;line-height:1.8;color:var(--paper);white-space:pre-wrap;word-break:keep-all;flex:1}
+.prompt-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.prompt-tip{font-size:12.5px;color:var(--paper-dim);flex:1;min-width:180px;word-break:keep-all}
+.copy-prompt-btn{background:rgba(20,184,166,.14);border:1px solid var(--teal-light);color:var(--teal-light);border-radius:100px;font-family:var(--font-display);font-size:12px;font-weight:600;padding:8px 18px;cursor:pointer;white-space:nowrap;transition:all .18s}
+.copy-prompt-btn:hover{background:var(--teal-light);color:#080908}
+.qa-q{font-family:var(--font-serif);font-size:17px;line-height:1.6;color:var(--gold-light);padding:14px 16px;background:rgba(199,154,81,.07);border-radius:8px;margin:8px 0 16px;word-break:keep-all}
+.qa-a{font-size:14.5px;line-height:1.85;color:var(--paper-dim);word-break:keep-all}
+
+@media(max-width:900px){
+  .mag-grid,.cartoon-box,.lounge-grid{grid-template-columns:1fr}
+  .mag-aside{position:static}
+}
+
 @media(max-width:760px){
   .briefgrid{grid-template-columns:1fr}
   .briefgrid .bitem:nth-child(odd){border-right:0;padding-right:0}
   .briefgrid .bitem:nth-child(even){padding-left:0}
   .oneline .tx{font-size:15.5px}
-  .direction{padding:22px 18px}
+  .direction,.mag-cover,.cartoon-box{padding:22px 18px}
   .drow{flex-direction:column;gap:4px}
   .dlabel{flex:0 0 auto}
 }
@@ -286,6 +340,64 @@ footer a{color:var(--muted)}
     <button data-t="c2"># 전 국민 공짜 AI</button>
     <button data-t="c3"># GPU 1.5만 장</button>
   </div>
+
+  <!-- 매거진 1: 오늘의 심층 해설 (Cover Story Deep-Read) -->
+  <section class="mag-cover" id="coverStory" hidden>
+    <div class="mag-meta-row">
+      <span class="mag-kicker" id="csKicker">COVER STORY · 오늘의 심층 해설</span>
+      <span class="mag-readtime" id="csReadTime">3분 읽기</span>
+    </div>
+    <h2 id="csTitle"></h2>
+    <p class="mag-deck" id="csDeck"></p>
+    <div class="mag-grid">
+      <div class="mag-body" id="csBody"></div>
+      <aside class="mag-aside">
+        <div class="mag-takeaways">
+          <div class="mt-t">KEY TAKEAWAYS · 핵심 3줄 정리</div>
+          <ul id="csTakeaways"></ul>
+        </div>
+        <div class="mag-sources" id="csSourcesWrap" hidden>
+          <div class="ms-t">SOURCES · 교차 확인 출처</div>
+          <div id="csSources"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 매거진 2: 오늘의 1컷 AI 시사만평 -->
+  <section class="cartoon-sec" id="cartoonSec" hidden>
+    <div class="cartoon-box">
+      <div class="cartoon-frame" id="cartoonFrame"></div>
+      <div class="cartoon-info">
+        <div class="ct-tag">EDITORIAL CARTOON · 오늘의 1컷 AI 만평</div>
+        <h3 id="ctTitle"></h3>
+        <div class="cartoon-caption" id="ctCaption"></div>
+        <p class="cartoon-commentary" id="ctCommentary"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 매거진 3: 새미새론 실전 라운지 (1분 프롬프트 · 5060 눈높이 Q&A) -->
+  <section class="lounge-sec" id="loungeSec" hidden>
+    <div class="lounge-grid">
+      <article class="lounge-card">
+        <div class="lc-tag">PRACTICE · 오늘의 1분 프롬프트</div>
+        <h3 id="prTitle"></h3>
+        <p class="lounge-use" id="prUse"></p>
+        <div class="prompt-box" id="prText"></div>
+        <div class="prompt-foot">
+          <span class="prompt-tip" id="prTip"></span>
+          <button type="button" class="copy-prompt-btn" id="prCopyBtn">프롬프트 복사하기</button>
+        </div>
+      </article>
+      <article class="lounge-card qa">
+        <div class="lc-tag">BEGINNER Q&amp;A · 5060·왕초보 눈높이 풀이</div>
+        <h3>오늘 뉴스, 쉽게 풀어드립니다</h3>
+        <div class="qa-q" id="qaQ"></div>
+        <p class="qa-a" id="qaA"></p>
+      </article>
+    </div>
+  </section>
 
   <section class="briefsec" id="briefSec" hidden>
     <div class="sec-title">MORE BRIEFS</div>
@@ -734,6 +846,79 @@ footer a{color:var(--muted)}
           gt.textContent = d.glossary.term;
           ge.textContent = d.glossary.easy;
           gb.hidden = false;
+        }
+      }
+
+      // 5) 웹 매거진 심층 칼럼 (Cover Story)
+      var mag = d.magazine;
+      if (mag && mag.cover_story && mag.cover_story.sections && mag.cover_story.sections.length) {
+        var cs = mag.cover_story;
+        var csSec = document.getElementById('coverStory');
+        if (csSec) {
+          document.getElementById('csKicker').textContent = cs.kicker || 'COVER STORY · 오늘의 심층 해설';
+          document.getElementById('csReadTime').textContent = cs.read_time || '3분 읽기';
+          document.getElementById('csTitle').textContent = cs.title || '';
+          document.getElementById('csDeck').textContent = cs.deck || '';
+          document.getElementById('csBody').innerHTML = cs.sections.map(function(s){
+            return '<div class="mag-sec"><h3>' + esc(s.heading) + '</h3><p>' + esc(s.body) + '</p></div>';
+          }).join('');
+          if (cs.takeaways && cs.takeaways.length) {
+            document.getElementById('csTakeaways').innerHTML = cs.takeaways.map(function(t){
+              return '<li>' + esc(t) + '</li>';
+            }).join('');
+          }
+          if (cs.sources && cs.sources.length) {
+            document.getElementById('csSources').innerHTML = cs.sources.map(function(src){
+              return '<a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.name) + ' ↗</a>';
+            }).join('');
+            document.getElementById('csSourcesWrap').hidden = false;
+          }
+          csSec.hidden = false;
+        }
+      }
+
+      // 6) 오늘의 1컷 AI 시사만평
+      if (mag && mag.cartoon && (mag.cartoon.caption || mag.cartoon.title)) {
+        var ct = mag.cartoon;
+        var ctSec = document.getElementById('cartoonSec');
+        var ctFrame = document.getElementById('cartoonFrame');
+        if (ctSec && ctFrame) {
+          if (ct.image_path) {
+            ctFrame.innerHTML = '<img src="' + esc(ct.image_path) + '?v=' + Date.now() + '" alt="' + esc(ct.title || '오늘의 AI 시사만평') + '" loading="lazy">';
+          } else {
+            ctFrame.innerHTML = '<div class="cartoon-quote-card"><span class="cq-badge">TODAY\'S SATIRE</span><blockquote>“' + esc(ct.caption || '') + '”</blockquote></div>';
+          }
+          document.getElementById('ctTitle').textContent = ct.title || '오늘의 AI 한 컷';
+          document.getElementById('ctCaption').textContent = ct.caption || '';
+          document.getElementById('ctCommentary').textContent = ct.commentary || '';
+          ctSec.hidden = false;
+        }
+      }
+
+      // 7) 새미새론 실전 라운지 (1분 프롬프트 · 5060 눈높이 Q&A)
+      if (mag && (mag.prompt_of_day || mag.qa_5060)) {
+        var lgSec = document.getElementById('loungeSec');
+        var pr = mag.prompt_of_day || {};
+        var qa = mag.qa_5060 || {};
+        if (lgSec) {
+          document.getElementById('prTitle').textContent = pr.title || '오늘의 실전 프롬프트';
+          document.getElementById('prUse').textContent = pr.use_case || '';
+          document.getElementById('prText').textContent = pr.prompt || '';
+          document.getElementById('prTip').textContent = pr.tip ? '💡 팁: ' + pr.tip : '';
+          var copyBtn = document.getElementById('prCopyBtn');
+          if (copyBtn && pr.prompt) {
+            copyBtn.addEventListener('click', function(){
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(pr.prompt).then(function(){
+                  copyBtn.textContent = '복사 완료 ✓';
+                  setTimeout(function(){ copyBtn.textContent = '프롬프트 복사하기'; }, 1800);
+                });
+              }
+            });
+          }
+          document.getElementById('qaQ').textContent = qa.question ? 'Q. ' + qa.question : '';
+          document.getElementById('qaA').textContent = qa.answer || '';
+          lgSec.hidden = false;
         }
       }
     })

@@ -6,7 +6,7 @@
   <link rel="icon" type="image/png" href="assets/logo/symbol_light.png">
   <link rel="apple-touch-icon" href="assets/logo/symbol_light.png">
   <title>협약 기관 · MOU &amp; PARTNERSHIP | 새미새론AI교육원</title>
-  <meta name="description" content="새미새론AI교육원이 함께하기로 한 기관. 원주영상미디어센터, 흥업면 주민자치위원회와 업무협약을 체결했습니다.">
+  <meta name="description" content="새미새론AI교육원이 함께하기로 한 기관. 경복대학교 대학원, 원주영상미디어센터, 흥업면 주민자치위원회와 업무협약을 체결했습니다.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Serif+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -124,20 +124,42 @@
     .sec-head p { color: var(--paper-dim); font-size: 14.5px; max-width: 640px; line-height: 1.9; }
 
     /* MOU CARD */
-    .card { display: grid; grid-template-columns: 0.92fr 1.4fr; gap: 48px; padding: 44px 0; border-top: 1px solid var(--line); align-items: center; }
-    .card:last-of-type { border-bottom: 1px solid var(--line); }
-    .card-no { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.32em; color: var(--gold); margin-bottom: 18px; }
+    .card {
+      display: grid; grid-template-columns: 0.92fr 1.4fr; gap: 48px; align-items: center;
+      background: linear-gradient(180deg, rgba(18, 21, 19, 0.96), rgba(12, 15, 13, 0.92));
+      border: 1px solid var(--line); border-top: 2px solid var(--line-gold); border-radius: 6px;
+      padding: 44px; margin-bottom: 36px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+    }
+    .card:last-of-type { margin-bottom: 0; }
+    .card-no { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.28em; color: var(--gold); margin-bottom: 18px; }
     .card h3 { font-family: var(--font-serif); font-size: clamp(21px, 2.15vw, 30px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.35; margin-bottom: 16px; }
     .card-date {
       display: inline-block; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.16em;
       color: var(--gold-light); border: 1px solid var(--line-gold); background: var(--gold-dim);
       padding: 5px 12px; border-radius: 2px;
     }
-    .card-org { margin-top: 20px; color: var(--paper-dim); font-size: 13.5px; line-height: 1.9; }
+    .card-venue {
+      display: inline-block; font-family: var(--font-sans); font-size: 11.5px; letter-spacing: 0.02em;
+      color: var(--paper-dim); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03);
+      padding: 5px 12px; border-radius: 2px; margin-left: 8px; margin-top: 6px;
+    }
+    .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .card-meta .card-venue { margin-left: 0; margin-top: 0; }
+    .card-org { margin-top: 20px; color: var(--paper-dim); font-size: 13.5px; line-height: 1.9; word-break: keep-all; }
+    .card-list-wrap { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .card-list-title { font-family: var(--font-display); font-size: 10.5px; letter-spacing: 0.2em; color: var(--gold-light); margin-bottom: 10px; }
+    .card-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .card-list li { position: relative; padding-left: 14px; font-size: 13px; color: var(--paper-dim); line-height: 1.7; word-break: keep-all; }
+    .card-list li::before { content: ''; position: absolute; left: 0; top: 9px; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
 
     .photos .lead img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 3px; }
+    .photos .sub-photo { margin-top: 14px; }
+    .photos .sub-photo img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 3px; }
     .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
     .thumbs img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 3px; }
+    .photos.wide-fit .lead img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 54% center; }
+    .photos.wide-fit .thumbs img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 52% center; }
 
     /* SLOTS */
     .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
@@ -191,6 +213,7 @@
       .stat:last-child { border-bottom: 0; }
       .slots { grid-template-columns: 1fr; }
       .wrap { padding: 68px 5.5vw; }
+      .card { padding: 28px 22px; margin-bottom: 24px; }
       .thumbs { gap: 10px; }
     }
   </style>
@@ -221,13 +244,13 @@
     <div class="badge">SEMISERON AI LAB · MOU &amp; PARTNERSHIP</div>
     <h1>함께하기로 한 <span>기관과 단체</span></h1>
     <p class="hero-desc">
-      AI 교육은 한 곳에서 혼자 만들 수 없습니다.<br>
-      원주영상미디어센터와 흥업면 주민자치위원회가 새미새론과 손을 잡았습니다.
+      전 국민 ‘모두의 AI’ 시대, AI 교육은 한 곳에서 혼자 만들 수 없습니다.<br>
+      경복대학교 대학원, 원주영상미디어센터, 흥업면 주민자치위원회가 새미새론과 손을 잡았습니다.
     </p>
     <div class="stats">
-      <div class="stat"><strong>2</strong><span>협약</span></div>
+      <div class="stat"><strong>3</strong><span>협약</span></div>
       <div class="stat"><strong>2026. 9.</strong><span>첫 협약</span></div>
-      <div class="stat"><strong>이틀</strong><span>연속 체결</span></div>
+      <div class="stat"><strong>대학 · 지역</strong><span>산학·공공 확장</span></div>
     </div>
   </header>
 
@@ -241,12 +264,59 @@
 
     <article class="card">
       <div>
-        <div class="card-no">지역 기관</div>
-        <h3>원주영상미디어센터</h3>
-        <div class="card-date">체결 2026. 9. 17. (목)</div>
-        <p class="card-org">2009년 개관한 원주 시민의 미디어 허브로, 미디어 교육과 영화 상영, 장비 대여와 공간 대관을 하고 있습니다.</p>
+        <div class="card-no">01 · 대학 · 산학협력</div>
+        <h3>경복대학교 대학원</h3>
+        <div class="card-meta">
+          <div class="card-date">체결 2026. 12. 11. (금)</div>
+          <div class="card-venue">장소 · 경복대학교 AI융합센터 (AI Convergence Center)</div>
+        </div>
+        <p class="card-org">
+          경복대학교 AI융합센터(AI Convergence Center)에서 경복대학교 대학원 AI기반 XR시뮬레이션콘텐츠과정과 산학협력 업무협약을 체결했습니다.<br>
+          대학원의 첨단 AI·XR 학술 연구 역량과 새미새론의 현장 중심 AI 교육·미디어 제작 노하우를 결합해, 이론과 실무를 잇는 지속 가능한 산학협력 모델을 구축해 나갑니다.
+        </p>
+        <div class="card-list-wrap">
+          <div class="card-list-title">KEY COLLABORATION · 주요 협력 분야</div>
+          <ul class="card-list">
+            <li>AI·XR 융합 시뮬레이션 및 실감형 미디어 콘텐츠 공동 연구·기획</li>
+            <li>대학원 과정 연계 현장 중심 AI 실무 교육·특강 및 워크숍 운영</li>
+            <li>차세대 AI·XR 디지털 미디어 전문 인재 양성 및 산학 멘토링</li>
+            <li>공동 프로젝트·전시·학술 성과 교류 및 산학 네트워크 확장</li>
+          </ul>
+        </div>
       </div>
       <div class="photos">
+        <figure class="lead">
+          <img src="assets/mou/kyungbok_duo.jpg" alt="경복대학교 대학원장 및 새미새론AI교육원 이사장 업무협약 체결 기념사진" loading="lazy">
+        </figure>
+        <figure class="sub-photo">
+          <img src="assets/mou/kyungbok_group.jpg" alt="경복대학교 대학원 AI기반 XR시뮬레이션콘텐츠과정 업무협약 체결 단체 기념사진" loading="lazy">
+        </figure>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="card-no">02 · 지역 기관</div>
+        <h3>원주영상미디어센터</h3>
+        <div class="card-meta">
+          <div class="card-date">체결 2026. 9. 17. (목)</div>
+          <div class="card-venue">장소 · 원주영상미디어센터</div>
+        </div>
+        <p class="card-org">
+          2009년 개관한 원주 시민의 대표 미디어 허브로, 미디어 교육과 독립·다양성 영화 상영, 전문 촬영 장비 대여와 제작 공간 대관을 운영하고 있습니다.<br>
+          양 기관은 인공지능과 영상·미디어의 융합을 통해 새로운 문화 콘텐츠를 창출하고, 지역 시민과 창작자의 AI·미디어 리터러시 역량을 함께 높여 가기로 협약했습니다.
+        </p>
+        <div class="card-list-wrap">
+          <div class="card-list-title">KEY COLLABORATION · 주요 협력 분야</div>
+          <ul class="card-list">
+            <li>AI·영상 융합 콘텐츠 공동 기획·제작 및 공모전·성과상영회 개최</li>
+            <li>시민·소상공인 대상 AI 미디어 리터러시 및 실전 영상 교육 공동 운영</li>
+            <li>지역 기록물의 AI 기반 디지털 아카이빙 및 문화 콘텐츠화 협력</li>
+            <li>스튜디오·촬영 장비·공간 인프라 상호 활용 및 전문 강사·인력 교류</li>
+          </ul>
+        </div>
+      </div>
+      <div class="photos wide-fit">
         <figure class="lead">
           <img src="assets/mou/media_group_a.jpg" alt="원주영상미디어센터 업무협약 체결 기념사진" loading="lazy">
         </figure>
@@ -259,10 +329,25 @@
 
     <article class="card">
       <div>
-        <div class="card-no">주민 자치</div>
+        <div class="card-no">03 · 주민 자치</div>
         <h3>흥업면 주민자치위원회</h3>
-        <div class="card-date">체결 2026. 9. 16. (수)</div>
-        <p class="card-org">흥업면 주민자치센터 운영에 관한 사항을 심의하는 주민 대표 모임입니다.</p>
+        <div class="card-meta">
+          <div class="card-date">체결 2026. 9. 16. (수)</div>
+          <div class="card-venue">장소 · 원주시 흥업면</div>
+        </div>
+        <p class="card-org">
+          흥업면 주민자치센터 운영을 심의하고 마을의 교육·문화를 이끄는 주민 대표 기구입니다. 높아지는 주민들의 AI 학습 수요에 발맞춰, 흥업면 주민을 위한 AI 리터러시 주(主)교육기관으로 새미새론AI교육원과 업무협약을 체결했습니다.<br>
+          특히 전 국민 누구나 인공지능을 누리는 ‘모두의 AI’ 시대가 열리면서, 시니어와 일반 주민 한 분 한 분이 생활 속에서 AI를 자연스럽게 활용할 수 있도록 현장 중심 교육을 함께 펼쳐가고 있습니다.
+        </p>
+        <div class="card-list-wrap">
+          <div class="card-list-title">KEY COLLABORATION · 주요 협력 분야</div>
+          <ul class="card-list">
+            <li>흥업면 주민 대상 생활 밀착형 AI 활용·리터러시 주(主)교육기관 역할 수행</li>
+            <li>‘모두의 AI’ 시대에 맞춘 시니어·중장년 맞춤형 스마트폰·생성형 AI 실전 교육</li>
+            <li>주민자치 프로그램 및 마을 공동체 활동의 AI 콘텐츠 기획·제작 지원</li>
+            <li>세대 간 디지털 격차 해소와 지역사회 상생 발전을 위한 지속적 교육 협력</li>
+          </ul>
+        </div>
       </div>
       <div class="photos">
         <figure class="lead">
@@ -281,11 +366,11 @@
     <div class="sec-head">
       <div class="eyebrow">NEXT</div>
       <h2>다음 자리</h2>
-      <p>앞으로 대학과 공공기관, 기업과도 협약을 넓혀 갑니다. 체결되는 대로 더해집니다.</p>
+      <p>지역 기관과 대학에 이어 공공기관·지자체·기업으로도 협약을 넓혀 갑니다. 체결되는 대로 더해집니다.</p>
     </div>
     <div class="slots">
-      <div class="slot"><strong>대학</strong>다음</div>
       <div class="slot"><strong>공공기관</strong>다음</div>
+      <div class="slot"><strong>지자체</strong>다음</div>
       <div class="slot"><strong>기업</strong>다음</div>
     </div>
     <p class="slot-cta">다음 협약 기관이 되어 주십시오. <a href="#contact">협약 문의 →</a></p>
