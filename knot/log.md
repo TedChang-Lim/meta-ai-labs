@@ -12,6 +12,13 @@
 - 백업: `main.swift.bak_v13_groq`·`HenaWhisper.bak_v13_groq`·`Info.plist.bak_v13_groq` (Groq 판 v1.3)
 - 대안 조사: Deepgram Nova-3 $200 크레딧(한국어 WER 최대 27% 개선 발표) · Groq Developer 유료 turbo 시간당 $0.04(RPD 20만)
 
+## [2026-12-16] update — ArtCraft(Craft) 시리즈 4종 갱신
+
+- 갱신: [[artcraft-suite-update]] — Launcher 0.21.0 · LightCraft 0.23.0 · PhotoCraft 0.24.6 · WordCraft 0.21.0 (나머지 10종 최신 유지)
+- 원본 변경: storyteller.ai API 404 → GitHub `storytold/<repo>` Releases + sha256 검증
+- 스크립트: `~/.hermes/scripts/update_craft.py` (`--apply` 로 적용)
+- CLI 13종도 최신화: `~/.hermes/scripts/update_craft_cli.py --apply`, `~/craft-cli` 4.0GB, `~/.local/bin/designcraft-cli` 0.22.0
+
 ## [2026-11-18] extract — ECC(옛 everything-claude-code) 발췌
 
 - 생성: [[ecc-extract]] (note) — ★305,359 MIT. 통째 설치 대신 4개만 발췌
@@ -575,3 +582,9 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - `mlops/ai-video-character-consistency`: GLM-5.2+bigmodel 모델 전략 삭제 (model.provider 금지 규칙 포함)
 - `devops/web-search-backends`·`hermes-search-backends`·`aside-mcp-web-crawling`: ZCode·AionUi·OmniRoute 참조 정리
 - 옛 파일 백업: `~/.hermes/backup/skills-20261215/`
+
+## [2026-12-16] update — 한국어 AI 티 규칙 v2.5.4 커밋 2b38e63cb 반영 (해나)
+
+- [[korean-ai-tells]] 버전 줄 갱신 — 패턴 86개 그대로, 새 패턴 없음
+- 바뀐 것: C-11 처방 — 연결어미 뒤 쉼표는 1,000자당 4개 이상 몰렸을 때만 절반가량 덜어낸다. 문턱 아래면 필자의 호흡으로 보존
+- 해나 문장 규칙 파일(korean-writing-rules.md)의 연결어미 쉼표 조항과 자체 점검 4번을 같은 내용으로 고침

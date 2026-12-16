@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-16
 sources: [https://github.com/epoko77-ai/im-not-ai, https://www.korean.go.kr/front/etcData/etcDataView.do?etc_seq=699]
 aliases: [AI 티, 번역투, 한국어 문체]
 trust: checked
@@ -80,7 +80,7 @@ AI가 쓴 한글은 내용이 아니라 **문장 습관**에서 걸린다. 마�
 
 ## 버전
 
-- 원본 v2.5.4 / 커밋 06e8c3d63 (2026-12-09) / 패턴 86개
+- 원본 v2.5.4 / 커밋 2b38e63cb (2026-12-15) / 패턴 86개 (C-11 발동 문턱 신설: 1,000자당 4개 이상일 때만 절반 덜어냄, 필자 쉼표 보존)
 
 ## 관련
 
