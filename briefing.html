@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>모닝샘 · 새미새론 AI 교육원 오늘의 AI 브리핑</title>
+<title>모닝샘 TIMES · 새미새론AI교육원 데일리 AI 웹 매거진</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -107,6 +107,8 @@ footer a{color:var(--muted)}
 .masthead h1 .markimg{width:.72em;height:.72em;object-fit:cover;border-radius:18%;vertical-align:-.1em;margin-right:.12em;box-shadow:0 4px 24px rgba(0,0,0,.5)}
 .m-morning{font-weight:300;letter-spacing:.14em;color:var(--paper)}
 .m-saem{font-weight:700;letter-spacing:.04em;background:linear-gradient(135deg,var(--gold-light) 20%,var(--gold) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-times{display:inline-block;font-family:var(--font-display);font-size:.38em;font-weight:700;letter-spacing:.24em;color:var(--gold-light);vertical-align:.18em;margin-left:.28em;padding-left:.32em;border-left:1px solid var(--line-gold)}
+.pb-times{font-family:var(--font-display);font-size:11px;letter-spacing:.18em;color:var(--gold-light);margin-left:3px}
 .masthead h1 a{color:var(--paper);text-decoration:none}
 .masthead .orgline{margin-top:12px;font-size:14px;color:var(--paper-dim)}
 .masthead .orgline b{color:var(--gold-light)}
@@ -286,6 +288,10 @@ footer a{color:var(--muted)}
   .drow{flex-direction:column;gap:4px}
   .dlabel{flex:0 0 auto}
 }
+@media(max-width:520px){
+  .masthead h1{font-size:clamp(38px,11vw,54px)}
+  .m-times{font-size:.34em;margin-left:.2em;padding-left:.22em;letter-spacing:.18em}
+}
 </style>
 </head>
 <body>
@@ -298,18 +304,18 @@ footer a{color:var(--muted)}
     <a href="campus.html">온라인 캠퍼스</a>
     <a href="partners.html">MOU 협약</a>
     <a href="mouse_interactive/index.html">타자·마우스 훈련원 ↗</a>
-    <a href="briefing.html" class="hot">모닝샘</a>
+    <a href="briefing.html" class="hot">모닝샘 TIMES</a>
   </div>
 </div></nav>
 
 <div class="wrap">
   <div class="pressbar">
-    <span><a class="pb-brand" href="briefing.html">모닝<b>샘</b></a> · <span class="issue">제1호</span> · <a class="pb-home" href="index.html">← 새미새론 홈</a></span>
+    <span><a class="pb-brand" href="briefing.html">모닝<b>샘</b><span class="pb-times">TIMES</span></a> · <span class="issue">제1호</span> · <a class="pb-home" href="index.html">← 새미새론 홈</a></span>
     <span class="pb-date"><b>9월 10일 목요일</b><small>매일 아침 7시 발행</small></span>
   </div>
   <header class="masthead">
-    <div class="eyebrow">SEMISERON MORNING BRIEF</div>
-    <h1><a href="briefing.html"><img class="markimg" src="marks/mark_B.webp" alt="모닝샘 마크"><span class="m-morning">모닝</span><span class="m-saem">샘</span></a></h1>
+    <div class="eyebrow">SEMISERON AI DAILY · MORNING SAEM TIMES</div>
+    <h1><a href="briefing.html"><img class="markimg" src="marks/mark_B.webp" alt="모닝샘 TIMES 마크"><span class="m-morning">모닝</span><span class="m-saem">샘</span><span class="m-times">TIMES</span></a></h1>
     <p class="orgline"><b>새미새론AI교육원</b> (SEMISERON AI Lab) · AI 트렌드와 현장을 읽는 데일리 웹 매거진</p>
     <div><button class="saved-pillbtn" id="savedOpen">저장한 소식 <b id="savedCount">0</b>개 보기</button></div>
   </header>
