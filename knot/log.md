@@ -609,6 +609,23 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - 참고 B에 한림대 AIDC 특화인재 양성 4,455만원(12-21 10:00, B50) 추가
 - 같은 내용으로 오늘의 체크리스트 메일 발송([Hermes] Daily Checklist 2026-12-20)
 
+## [2026-12-20] ingest — AI 아스트라 카메라 워킹 81가지 프롬프트 서재화 및 스킬·플레이북 연동 (AG)
+
+- 원본 PDF(`raw/ai-astra-camera-prompts-81.pdf`, 20쪽) 영구 보관, [[ai-video-camera-prompts-81]] 신설 및 `index.md` `## concept` 등재
+- `youtube-content-factory` 스킬·[[youtube-content-factory-playbook]]·[[ai-video-pipeline]]에 카메라 워킹 능동 추천 규칙(한 컷 1무빙, 4요소 공식) 연동
+
+## [2026-12-20] ingest/draft — AI 영상 확장 인사이트 4선 서재화 + 새미새론AI교육원 강의안 마스터 초안 (AG)
+
+- [[ai-video-insights-20261220]] 신설 (`index.md` `## source`): Claude+Blender 회색 상자 프리비즈→MAGI-2, 구글 Flow 스토리보드 공유 도구, 3지선다 인터랙티브 콘티 기획, AI 아스트라 9단계 파이프라인·비용 경고
+- [[semiseron-ai-video-curriculum-master]] 신설 (`index.md` `## entity`): 중급 3반 8주 보강안 · 2시간 원데이 특강안 · 상지대 평생교육원 상급 연계안 + 핵심 카메라 워킹 24선 포켓 카드 + 비포/애프터 라이브 시연 스크립트 2종
+- `youtube-content-factory` 스킬·[[youtube-content-factory-playbook]]·[[ai-video-pipeline]]에 3지선다 콘티 기획·Flow 스토리보드·Blender 프리비즈 옵션 연동
+
+## [2026-12-20] ingest — 스레드 5대 AI 영상 스타일 스와이프 파일 + 2027 모두의 AI 500억 감시 등록 (AG)
+
+- [[ai-video-style-swipe-5pack-20261220]] 신설 (`index.md` `## source`): 무협 2D 원샷(`@bangcyrae_`) · 자개×고흐(`@wonderstory_art`) · 민화·수묵 FPV 원테이크(`@glow.soultree`) · 건축 도면→실사 8단계 변신(`@byhoundai`) · 공책 볼펜 낙서 3색 단편(`@thedonuht`) 누구나 따라하기 가이드 정리
+- [[master-projects]] 감시 목록에 과기정통부 2027 「모두의 AI」 특화 서비스 개발 예산 500억 원 등록 (공식 보도자료 교차 확인 필요 표시)
+- `youtube-content-factory` 스킬·[[youtube-content-factory-playbook]]에 스와이프 파일 연동
+
 ## [2026-12-20] note — 서재 제작방법 지도 페이지 신설 (해나)
 
 - [[production-methods-map]] 신설: 서재(~/초보프로젝트/library) 제작방법론 00~06·99, video-tools 2편, slide-design을 7단계 공정·도구 대응·함정 중심으로 요약
@@ -622,3 +639,11 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - 구성: 좌측 텍스트(02 가상의 동력원 / 증기 기관 / 증기가 피스톤을 밀면 연결봉이 바퀴를 굴립니다) + 보일러(노·리벳 밴드·노란 창) + 단면 실린더(개방 133°, 피스톤 링·크로스헤드·가이드·연결봉·크랭크 웹) + 플라이휠 + 하부 기어 3종 + 배관 3열. '피스톤' 태그 리더선은 피스톤 머리를 매 프레임 추적
 - 실측: 300프레임 렌더 45~75초 → 인코딩 완료. 참고 원본은 Threads @swhan0329_ '증기 기관' 프레임(1276×720)
 - 관련: [[production-methods-map]]
+
+## [2026-12-21] note — 증기 거인 58초 모션그래픽 완성 (해나)
+
+- [[steam-giant]] 신설: 7컷(티저→01 해체→02 증기 기관→03 전동→04 보행→노을 엔딩), 1080p·30fps·58.0초·1,740프레임
+- 결과물 `~/초보프로젝트/outputs/2026-12-21_증기거인-모션그래픽_1080p.mp4` (h264 High·yuv420p·bt709·31MB). 세그먼트 A(로봇 20s)+B(02 10s)+C(레그 18s)+D(노을 10s) concat
+- 소스 `~/초보프로젝트/steam-giant/` (robot.js·robot.html·legs.html·render.js·SHOTLIST.md) — three.js 0.180+puppeteer, 0원
+- vision 검수 반복: 발목 이음·접지(스탠스 다리 하강 보정)·머리/눈 확대·보일러 앞 63° 절개 캐비티·개방 겉판·화로 과노출 완화
+- 남은 것: 사운드 설계(5단계) 미착수, 03 피스톤 실린더 미표현, 보행 무게감
