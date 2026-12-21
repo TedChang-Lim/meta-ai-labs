@@ -626,6 +626,11 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - [[master-projects]] 감시 목록에 과기정통부 2027 「모두의 AI」 특화 서비스 개발 예산 500억 원 등록 (공식 보도자료 교차 확인 필요 표시)
 - `youtube-content-factory` 스킬·[[youtube-content-factory-playbook]]에 스와이프 파일 연동
 
+## [2026-12-21] ingest — 모션그래픽 24개 용어·프롬프트 팩 서재화 및 Living Reference 원칙 반영 (AG)
+
+- [[ai-motion-graphics-terms-24]] 신설 (`index.md` `## concept`, `status: living-reference`): 달비의 작업실 24개 용어(5개 파트) + 핵심 치트키 6선 자체 정리. 모델 발전에 따라 언제든 갱신·축소·폐기한다는 원칙 명시
+- [[ai-video-camera-prompts-81]]에도 `status: living-reference` 메타데이터 및 유연 갱신 원칙 1줄 보강, `youtube-content-factory` 스킬에는 가벼운 참고 포인터 1줄만 연결
+
 ## [2026-12-20] note — 서재 제작방법 지도 페이지 신설 (해나)
 
 - [[production-methods-map]] 신설: 서재(~/초보프로젝트/library) 제작방법론 00~06·99, video-tools 2편, slide-design을 7단계 공정·도구 대응·함정 중심으로 요약
@@ -653,3 +658,20 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - [[master-projects]] 현행 절과 입찰DB 12-20 08:31 동기화분 대조: S·A 6건 값 그대로, 신규 S·A 없음. B등급 AI 관련 3건(서울 매력일자리·강릉영동대 재공고·청주공고)만 새로 잡힘
 - 오늘 마감 2건(홍익대 11:00 A70·덕성여대 14:00 A67), 순천향대 D-1, 숭실대 D-2, 조선이공대 D-3, 분당서울대병원 개찰 D-8(마감일 공고문 확인 필요)
 - 메일 발송 완료([Hermes] Daily Checklist 2026-12-21), 텔레그램은 cron 자동 전달
+
+
+## [2026-12-21] note — 3dmap.kr·강의 아이디어 뱅크·3D 프리비즈 파이프라인 등재 및 그래프 재생성 (AG)
+
+- [[3dmap-kr-public-data-guide]] 신설 (`entity`): 3dmap.kr 공공데이터 3D 지도 기능·펜션/관광지 홈페이지 연동 워크플로우·교육/입찰/GLB 활용 정리
+- [[lecture-ideas-202612-3d-web-nb3]] 신설 (`note`): 공공 3D 지도 · CAD→Blender→NB3 실측 파일럿(신림면 펜션 1·2동) · 스킬텔러 웹 피치덱 6대 기법 · GAYUN AI 패럴랙스 · Tim Fairley 건설 8대 사례
+- [[3d-previs-ai-video-pipeline]] 신설 (`concept`): 머니스웨거/모아AI 3D 프리비즈 + Deno C++/Three.js 네모 박스 프리비즈 + AZTechnology 4대 AI 블렌더 벤치마크 + Happy Wan/Kling 4.5/Seedance 2.6 가격 및 API 게이트웨이 전략
+- `index.md` 3건 등재, 프론트매터 스키마 보정, `lint.py` 및 `build_graph.py`로 `graph-knot.html` 최신화
+
+## [2026-12-21] update — 증기 거인 출품판 (해나)
+
+- 결과물 `~/초보프로젝트/outputs/2026-12-21_증기거인-모션그래픽-출품판_1080p.mp4` (58.0초·1080p·30fps·aac·38MB)
+- 01 가슴 해체 재작성: 화덕 불꽃·동 보일러·증기관 타는 김·피스톤 로드/크랭크 기어/연결봉·압력계 바늘(가슴+배) / 문구 "화덕이 물을 끓여 증기를 만들고, 그 증기가 피스톤을 밉니다."
+- 배경: 지면 텍스처·흙길·소나무·등불 3·들꽃·구름·새·꽃가루, 등 연통 증기 뭉게(8개·걸음 박자), 쿵 발밑 먼지+링+카메라 눌림
+- 리듬: 걷기 8.6초·회전 1.1초·문 1.1초·밀착 2.8초(과거 7.8초)
+- 사운드: ACE Music V1 Flash v2 3/4 왈츠 167BPM F장조 인스트루(시드3), 대안 시드77·303 mp3 / 발소리 쿵 합성(−9dB, A 10·D 9·03 6·04 9발)
+- 대회: 2026 국제창의예술 디자인대전 (CECA) 영상/미디어콘텐츠디자인, 접수 12/1~12/21, 30,000원, ceca2025.com, mp4
