@@ -1,0 +1,254 @@
+{
+  "hero_id": 2,
+  "one_line": "성능은 올리고 가격은 그대로, AI 경쟁은 실전으로",
+  "ticker": {
+    "badge": "오늘의 AI 핵심",
+    "headline": "앤트로픽, 오퍼스·소네트 5.6 공개…성능 올리고 가격 유지",
+    "link": "briefing.html"
+  },
+  "direction": {
+    "fact": "오늘 수집된 기사들은 AI 모델의 성능 경쟁이 가격과 실사용 조건까지 겨루는 단계로 넘어갔음을 보여줍니다. 앤트로픽은 전작과 같은 가격에 성능을 높인 모델을 내놓았고, 오픈AI는 최고 성능 모델을 일반에 풀지 않고 기업과 연구기관에만 제공하는 방식을 택했습니다.",
+    "view": "이제 관건은 '얼마나 똑똑한가'보다 '얼마에, 누구에게, 어떤 조건으로 쓰이게 하는가'로 옮겨가는 듯 보입니다. 도구를 고르는 기준도 화려한 벤치마크 점수에서 실제 업무 비용과 활용 범위로 바뀔 가능성이 커 보입니다.",
+    "us": "수강생께는 새 모델 이름을 외우기보다 내 업무에 어떤 일을 맡길 수 있는지 판단하는 눈이 더 중요해집니다. 교육원은 기능 소개에 그치지 않고, 비용과 책임 범위까지 함께 따져보는 실습을 늘려가겠습니다."
+  },
+  "glossary": {
+    "term": "AI 에이전트",
+    "easy": "AI 에이전트는 질문 하나에 답하고 끝나는 비서가 아니라, 목표를 받으면 스스로 계획을 세워 여러 단계를 처리하는 일꾼에 가깝습니다. 식당으로 치면 주문만 받는 직원이 아니라, 장을 보고 요리하고 설거지까지 알아서 챙기는 주방장 같은 존재입니다."
+  },
+  "focus_news": {
+    "tag": "MODEL & REASONING",
+    "title": "앤트로픽, '오퍼스·소네트 5.6' 공개…성능 높이고 가격은 그대로",
+    "summary": "앤트로픽이 코딩과 과학 연구 역량을 강화한 클로드 오퍼스 5.6과 소네트 5.6을 출시했습니다. 회사는 두 모델이 자사의 최상위 모델이었던 페이블 5.2를 뛰어넘는 성능을 냈다고 설명하며, 가격은 전작과 동일하게 유지했습니다. 특히 중급 모델인 소네트 5.6은 구글의 중급 모델과 견줄 만한 수준이면서 무료로 제공되어, 기업과 개인 사용자를 동시에 겨냥한다는 것이 회사의 설명입니다. 성능을 올리면서도 가격 부담을 늘리지 않은 점이 이번 발표의 핵심으로 보입니다.",
+    "so_what": "1) 업무 적용점: 코딩과 문서 작성 비중이 큰 팀이라면 같은 예산으로 더 어려운 작업까지 맡길 수 있어, 모델 교체만으로 체감 효과를 볼 여지가 있습니다. 2) 교육적 가치: 무료 중급 모델이 쓸 만한 수준이 되면 수강생 누구나 부담 없이 실습할 수 있어, 교육의 문턱이 한층 낮아집니다. 3) 향후 전망: 가격을 유지한 채 성능을 올리는 경쟁이 이어질수록, 기업 도입의 관건은 모델 선택보다 업무 재설계와 품질 관리로 옮겨갈 것으로 보입니다.",
+    "source_name": "AI타임스",
+    "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218726"
+  },
+  "daily_three": [
+    {
+      "id": 1,
+      "category": "HARDWARE",
+      "title": "오픈AI, 기업 전용 'GPT-에이다' 공개…반도체 설계·로봇 제어 겨냥",
+      "one_line": "최고 성능 모델을 일반에 풀지 않고 기업·연구기관에만 제공하는 '보이저' 프로그램이 시작됐습니다."
+    },
+    {
+      "id": 2,
+      "category": "POLICY",
+      "title": "AI 수혜 직업도 20대 후반 고용은 10% 줄었다",
+      "one_line": "AI와 함께 성장할 직군에서도 25~29세 고용은 감소하고 30~34세는 늘어, 경력별 온도차가 뚜렷해졌습니다."
+    },
+    {
+      "id": 3,
+      "category": "EDUCATION",
+      "title": "오픈AI, 수학 7대 난제 'BSD 추측' 핵심 증명 주장",
+      "one_line": "외부 기계 검증까지 통과했다는 발표로, 올해 AI를 활용한 밀레니엄 난제 도전이 벌써 세 번째입니다."
+    }
+  ],
+  "hero_image": "marks/heroes/hero_model.webp",
+  "hero_tag": "MODEL",
+  "date": "2026.12.22",
+  "updated_at": "2026-12-22T07:00:05.800897+09:00",
+  "briefs": [
+    {
+      "cat": "연구·기술",
+      "title": "구글의 수학 AI '코젠틱'은 어떻게 난제를 푸나...실패한 증명도 활용",
+      "line": "구글이 잇따른 수학 난제 해결의 핵심인 멀티 에이전트 시스템 '코젠틱(Cogentic)'의 연구 방식을 소개했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218719"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "행렬 곱셈 없앤 AI 모델 등장...2.5W로 초당 100토큰 생성",
+      "line": "미국 연구진이 AI 모델의 핵심 연산인 행렬 곱셈을 없애고도 기존 모델에 근접한 성능을 구현했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218721"
+    },
+    {
+      "cat": "정책·규제",
+      "title": "공공 AI '모두의 AI'에 맛집 물으니…톡톡박사는 카카오맵, 이음큐브는 다음을 봤다",
+      "line": "정부 무료 AI '모두의 AI'에 맛집을 물으면 톡톡박사는 카카오맵, 이음큐브는 다음 검색 정보를 근거로 답했다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/modu-ai-restaurant-recommendations-kakaomap-daum-sources/?utm_source=rss&utm_medium=rss&utm_campaign=modu-ai-restaurant-recommendations-kakaomap-daum-sources"
+    },
+    {
+      "cat": "기업·시장",
+      "title": "[스타트업 안테나] 달파 470억원 투자 유치…‘빼기’ 매출 100억원 돌파, 엑스엘에이트 일본서 2300개 세션 통역",
+      "line": "제품 가격을 올리면 소비자는 어떤 선택을 할까?",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-startup-antenna-dalpha-raises-47-billion-won/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-startup-antenna-dalpha-raises-47-billion-won"
+    },
+    {
+      "cat": "기업·시장",
+      "title": "MS 보안 패치 뒤에도 재침입 위험…카스퍼스키, 전 세계 1000곳 이상서 공격 시도 포착",
+      "line": "패치 공개 하루도 안 돼 기업 메일·문서 포털 겨냥한 자동화 공격 시작서버 원격 제어하는 웹셸 설치 후 ASP.NET 머신 키...",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-kaspersky-microsoft-security-patch-reinfection-risk/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-kaspersky-microsoft-security-patch-reinfection-risk"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "피클·닷츠·뮤즈가 노리는 ‘고객의 첫 부탁’… AI 에이전트, 2027년 승부처는?",
+      "line": "생성형 AI가 질문에 답하는 도구에서 사용자의 일을 대신 처리하는 에이전트로 진화하면서 경쟁의 성격도 달라졌다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-pickle-dots-muse-ai-agent-battle-2027/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-pickle-dots-muse-ai-agent-battle-2027"
+    },
+    {
+      "cat": "정책·규제",
+      "title": "미 상원, 대중 반도체 수출 통제법 만장일치 통과",
+      "line": "미국 반도체 기업 엔비디아의 젠슨 황 스캔들로 중국의 첨단 인공지능 칩 확보 문제가 도마에 오른 가운데, 미국 상원이 추가 수출 통제 법안을 만장일치로 통과시켰다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/%eb%af%b8-%ec%83%81%ec%9b%90-%eb%8c%80%ec%a4%91-%eb%b0%98%eb%8f%84%ec%b2%b4-%ec%88%98%ec%b6%9c-%ed%86%b5%ec%a0%9c%eb%b2%95-%eb%a7%8c%ec%9e%a5%ec%9d%bc%ec%b9%98-%ed%86%b5%ea%b3%bc/?utm_source=rss&utm_medium=rss&utm_campaign=%25eb%25af%25b8-%25ec%2583%2581%25ec%259b%2590-%25eb%258c%2580%25ec%25a4%2591-%25eb%25b0%2598%25eb%258f%2584%25ec%25b2%25b4-%25ec%2588%2598%25ec%25b6%259c-%25ed%2586%25b5%25ec%25a0%259c%25eb%25b2%2595-%25eb%25a7%258c%25ec%259e%25a5%25ec%259d%25bc%25ec%25b9%2598-%25ed%2586%25b5%25ea%25b3%25bc"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "안전 위한 규제인가, 경쟁사 견제인가? 앤트로픽, 차기 AI 모델 연구 차단 논란",
+      "line": "미국 인공지능 기업 앤트로픽이 차기 주력 모델인 '오퍼스'에서 거대언어모델 사전학습 관련 연구를 차단하기로 발표하며 업계 내 반발이 거세지고 있다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/%ec%95%88%ec%a0%84-%ec%9c%84%ed%95%9c-%ea%b7%9c%ec%a0%9c%ec%9d%b8%ea%b0%80-%ea%b2%bd%ec%9f%81%ec%82%ac-%ea%b2%ac%ec%a0%9c%ec%9d%b8%ea%b0%80-%ec%95%a4%ed%8a%b8%eb%a1%9c%ed%94%bd-%ec%b0%a8%ea%b8%b0-a/?utm_source=rss&utm_medium=rss&utm_campaign=%25ec%2595%2588%25ec%25a0%2584-%25ec%259c%2584%25ed%2595%259c-%25ea%25b7%259c%25ec%25a0%259c%25ec%259d%25b8%25ea%25b0%2580-%25ea%25b2%25bd%25ec%259f%2581%25ec%2582%25ac-%25ea%25b2%25ac%25ec%25a0%259c%25ec%259d%25b8%25ea%25b0%2580-%25ec%2595%25a4%25ed%258a%25b8%25eb%25a1%259c%25ed%2594%25bd-%25ec%25b0%25a8%25ea%25b8%25b0-a"
+    }
+  ],
+  "issue_no": 100,
+  "window": {
+    "from": "2026-12-16",
+    "to": "2026-12-21",
+    "count": 24
+  },
+  "cards": [
+    {
+      "num": "01 · FRONTIER MODELS",
+      "cat": "model",
+      "title": "구글 제미나이, 한 주 만에 성능·대화·보안 카드 다 꺼냈다",
+      "body": "구글 딥마인드가 같은 주에 여러 모델을 쏟아냈습니다. 오퍼스 5.5와 어깨를 나란히 하면서 비용은 3분의 1 수준인 중급 모델 '제미나이 헬륨', 대화 중에 맞장구까지 치는 실시간 음성 모델 '라이브', 취약점 점검부터 패치 작성까지 맡는 보안 특화 모델 '티타늄'이 주인공입니다. 값싸고 말 잘 알아듣는 모델과 현장형 도구를 동시에 내놓으면서 에이전트 시장의 주도권을 쥐려는 움직임으로 보입니다.",
+      "so_what": "똑똑한 AI를 이제는 더 싸고 편하게 고를 수 있게 된다는 뜻입니다.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218629"
+    },
+    {
+      "num": "02 · POLICY",
+      "cat": "policy",
+      "title": "AI를 어떻게 대할 것인가 — 기업의 책임이 도마 위에",
+      "body": "앤트로픽이 AI가 의식을 갖게 될 경우를 가정해 급여나 은행 계좌를 주는 시나리오까지 내부에서 검토한 것으로 전해졌습니다. 같은 주 오픈AI는 연구·안전 통합 조직을 5개월 만에 해체했고, 미국 여러 주 법무장관 소송에서는 전 직원들이 안전 검증이 출시를 위한 형식처럼 흘렀다고 증언했습니다. AI를 만드는 회사가 어떤 존재로 대하고 어떤 책임을 져야 하는지가 새로운 쟁점으로 떠오르고 있습니다.",
+      "so_what": "AI를 도입하는 회사도 안전 확인을 누가 어떻게 했는지 묻는 시대가 됐다는 뜻입니다.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218666"
+    },
+    {
+      "num": "03 · CLASSROOM",
+      "cat": "edu",
+      "title": "말로 쓰고 맡기는 AI — 일과 배움의 문턱이 낮아지다",
+      "body": "챗GPT가 채팅과 업무 에이전트를 하나로 합쳐 복잡한 요청이 들어오면 알아서 추론을 키우는 방식으로 바뀌었고, 클로드는 말로 문서를 쓰고 고치는 기능과 말로 만드는 스마트폰 위젯을 선보였습니다. 견적 문의와 일정 조율을 대신하는 위임형 기능까지 개인 사용자 수준으로 내려오면서, 도구 사용법을 익히기보다 하고 싶은 일을 말로 설명하는 방식이 퍼지고 있습니다.",
+      "so_what": "어려운 사용법을 외우기보다 원하는 것을 또박또박 말하는 힘이 더 중요해진다는 뜻입니다.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218460"
+    }
+  ],
+  "keywords": [
+    "# 제미나이",
+    "# 클로드",
+    "# 앤트로픽",
+    "# 트랜스포머"
+  ],
+  "easy": {
+    "c1": {
+      "tag": "1면 주간 · 쉽게 읽기",
+      "title": "구글 제미나이, 한 주 만에 성능·대화·보안 카드 다 꺼냈다",
+      "bullets": [
+        "구글이 한 주 동안 새 AI 모델을 여러 개 내놨습니다.",
+        "'제미나이 헬륨'은 비싼 모델과 성능이 비슷한데 값은 훨씬 쌉니다.",
+        "대화를 알아듣는 음성 AI, 보안을 돕는 AI도 함께 나왔습니다."
+      ],
+      "so": "<b>나에게는 ·</b> 똑똑한 AI를 이제는 더 싸고 편하게 고를 수 있게 된다는 뜻입니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218629\">AI타임스 ↗</a>"
+    },
+    "c2": {
+      "tag": "2면 주간 · 쉽게 읽기",
+      "title": "AI를 어떻게 대할 것인가 — 기업의 책임이 도마 위에",
+      "bullets": [
+        "AI 회사들이 안전 확인을 제대로 하는지 의문이 커지고 있습니다.",
+        "오픈AI는 안전을 맡던 조직을 합친 지 얼마 안 돼 다시 없앴습니다.",
+        "앤트로픽은 AI에게 월급을 주는 상상까지 진지하게 고민했습니다."
+      ],
+      "so": "<b>나에게는 ·</b> AI를 쓸 때 이 회사가 안전을 신경 쓰는지도 살펴볼 필요가 있다는 뜻입니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218666\">AI타임스 ↗</a>"
+    },
+    "c3": {
+      "tag": "3면 주간 · 쉽게 읽기",
+      "title": "말로 쓰고 맡기는 AI — 일과 배움의 문턱이 낮아지다",
+      "bullets": [
+        "이제 AI에게 말로 시키면 문서도 쓰고 스마트폰 화면도 만들어 줍니다.",
+        "이메일 답장이나 일정 조율처럼 귀찮은 일을 대신 맡기는 기능도 생겼습니다.",
+        "챗GPT는 대화와 업무 기능을 하나로 합쳐 고르는 수고를 덜었습니다."
+      ],
+      "so": "<b>나에게는 ·</b> 어려운 사용법을 외우기보다 하고 싶은 일을 말로 잘 설명하는 게 중요해진다는 뜻입니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218460\">AI타임스 ↗</a>"
+    },
+    "focus": {
+      "tag": "1면 FOCUS · 쉽게 읽기",
+      "title": "앤트로픽, '오퍼스·소네트 5.6' 공개…성능 높이고 가격은 그대로",
+      "bullets": [
+        "앤트로픽이 코딩과 과학 연구 역량을 강화한 클로드 오퍼스 5.6과 소네트 5.6을 출시했습니다",
+        "회사는 두 모델이 자사의 최상위 모델이었던 페이블 5.2를 뛰어넘는 성능을 냈다고 설명하며, 가격은 전작과 동일하게 유지했습니다",
+        "특히 중급 모델인 소네트 5.6은 구글의 중급 모델과 견줄 만한 수준이면서 무료로 제공되어, 기업과 개인 사용자를 동시에 겨냥한다는 것이 회사의 설명입니다",
+        "성능을 올리면서도 가격 부담을 늘리지 않은 점이 이번 발표의 핵심으로 보입니다."
+      ],
+      "so": "<b>새미새론 시사점 ·</b> 1) 업무 적용점: 코딩과 문서 작성 비중이 큰 팀이라면 같은 예산으로 더 어려운 작업까지 맡길 수 있어, 모델 교체만으로 체감 효과를 볼 여지가 있습니다. 2) 교육적 가치: 무료 중급 모델이 쓸 만한 수준이 되면 수강생 누구나 부담 없이 실습할 수 있어, 교육의 문턱이 한층 낮아집니다. 3) 향후 전망: 가격을 유지한 채 성능을 올리는 경쟁이 이어질수록, 기업 도입의 관건은 모델 선택보다 업무 재설계와 품질 관리로 옮겨갈 것으로 보입니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218726\" target=\"_blank\" rel=\"noopener\">AI타임스 ↗</a>"
+    }
+  },
+  "magazine": {
+    "cover_story": {
+      "kicker": "COVER STORY · 깊이 읽기",
+      "title": "가격표는 그대로, 체급만 올렸다…앤트로픽 5.6의 승부수",
+      "deck": "보통 최상위 모델이 바뀌면 가격도 함께 올라간다. 이번엔 달랐다. 회사는 오퍼스와 소네트를 새로 내면서 값은 묶어뒀고, 중급 모델은 무료로 풀었다. 왜 이런 선택을 했을까.",
+      "read_time": "3분 읽기",
+      "sections": [
+        {
+          "heading": "페이블 5.2를 넘어선 오퍼스 5.6, 값은 손대지 않았다",
+          "body": "앤트로픽이 21일(현지시간) 공식 홈페이지에서 클로드 오퍼스 5.6과 클로드 소네트 5.6을 내놨습니다. 회사 설명의 중심은 두 가지입니다. 코딩과 과학 연구에서 쓸 수 있는 힘을 키웠고, 그 결과 자사 최고 자리에 있던 페이블 5.2를 웃도는 성능을 냈다는 것입니다. 더 눈길을 끄는 대목은 값입니다. 전작과 가격을 똑같이 두고 성능만 끌어올렸다고 밝혔습니다. 보통 새 플래그십은 토큰 단가 인상으로 이어지는데, 이번엔 반대 순서로 결론이 났죠."
+        },
+        {
+          "heading": "중급 소네트를 공짜로 푼 계산법",
+          "body": "소네트 5.6은 중급 모델입니다. 회사는 이 모델이 구글의 제미나이 4 네온과 견줄 만한 지능을 갖췄으면서도 무료로 쓸 수 있다고 설명합니다. 값이 오르지 않은 상위 모델과 공짜 중급 모델을 나란히 놓으면 그림이 분명해집니다. 돈을 내는 기업 고객은 오퍼스로 묶고, 무료 사용자에게는 소네트로 입구를 넓히겠다는 겁니다. 고급 모델 대결이 단가 경쟁으로 번진 상황에서 '같은 돈, 더 나은 결과'라는 문구는 구매 담당자에게 꽤 강한 카드입니다."
+        },
+        {
+          "heading": "실무에 붙이려면 이 셋부터 바꾸면 된다",
+          "body": "교육원 수강생이나 중소 기업 담당자라면 거창한 도입 계획보다 작은 교체 실험이 빠릅니다. 첫째, 매주 반복하는 코드 리뷰나 표 정리 업무를 소네트 5.6에 맡겨 결과를 이전 모델과 파일로 비교해 보세요. 둘째, 논문·보고서 요약처럼 기존에 돈이 들어가던 작업은 오퍼스 5.6으로 옮겨 같은 질문을 던져보십시오. 셋째, 답변 형식과 금지 사항을 넣은 사내 프롬프트를 한 벌 만들어 두고 모델만 바꿔 끼우는 방식이 편합니다. 비용은 그대로라 적어도 한 달은 시험 삼아 쓸 만합니다."
+        },
+        {
+          "heading": "무료라는 말 뒤에 남는 질문들",
+          "body": "무료 중급 모델이 반갑다고 해서 모든 업무를 넘기면 곤란합니다. 개인정보나 고객 명단이 입력값에 섞이면 곤란하고, 코드와 문서 초안은 그럴듯하게 틀리는 환각이 여전히 납니다. 무료 플랜은 사용량 한도와 속도 제한이 붙기 쉬워 급한 마감엔 발목이 잡히죠. 유료 상위 모델과의 차이를 뽑아보고, 민감한 자료는 사내 규정부터 확인하는 순서가 안전합니다."
+        }
+      ],
+      "takeaways": [
+        "오퍼스 5.6과 소네트 5.6은 코딩·과학 연구 역량을 키워 페이블 5.2를 넘어섰고, 가격은 전작과 같다.",
+        "중급 소네트 5.6은 제미나이 4 네온과 견줄 수준이라며 무료로 풀어 기업과 개인을 동시에 노렸다.",
+        "도입 전에는 반복 업무 한두 개를 골라 파일로 비교하고, 개인정보·환각·무료 한도를 먼저 점검할 것."
+      ],
+      "sources": [
+        {
+          "name": "AI타임스",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218726"
+        },
+        {
+          "name": "AI타임스 (앤트로픽 사내 에이전트 보도)",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218702"
+        }
+      ]
+    },
+    "cartoon": {
+      "title": "공짜로 푼 중급, 판을 흔들다",
+      "caption": "값표는 얼고 성능만 뛰더니, 옆 가게 손님이 줄을 섰다",
+      "commentary": "가격을 묶어둔 신제품과 무료 중급 모델이 함께 나오면 시장의 기준선이 내려갑니다. 이제 경쟁사가 방어할 것은 성능표가 아니라 가격표입니다.",
+      "image_prompt": "Single-panel Korean editorial newspaper cartoon in warm ink line-art and soft muted watercolor wash on cream paper. Depict a concrete, witty visual metaphor for today's AI news: a calm South Korean office worker holding a paper price tag that is frozen in ice while a bright quality meter arrow climbs behind it; beside the counter, a cheerful small robot clerk hands out a free ticket to a queue of Korean office workers and a grandmother, while a worried rival shopkeeper peers from a neighboring shop window. Korean facial features, natural black hair, modern Korean office and cafe setting, expressive faces, clean composition, strictly NO text, NO letters, NO words, NO speech bubbles inside the image",
+      "image_path": ""
+    },
+    "prompt_of_day": {
+      "title": "기존 보고서를 더 나은 초안으로 바꾸는 교체 프롬프트",
+      "use_case": "기존에 쓰던 초안이나 요약문을 새 모델에 넣어 품질만 올려보고 싶을 때",
+      "prompt": "당신은 [업무 분야] 경력 10년의 실무자입니다. 아래 초안을 읽고 사실은 유지하되 빠진 관점을 보충해 다시 써 주세요. 독자는 [보고 대상]이며, 결과는 [원하는 길이] 안에서 소제목 3개로 정리해 주세요. 원문에 없는 수치나 사례는 절대 만들지 말고, 확인이 필요한 부분은 '확인 필요'라고 따로 표시해 주세요. 초안: [기존 문서 붙여넣기]",
+      "tip": "새 모델일수록 초안을 통째로 맡기기보다 '사실 유지, 없는 수치 금지' 같은 제약을 먼저 걸어야 쓸 만한 결과가 나옵니다."
+    },
+    "qa_5060": {
+      "question": "중급 모델이 무료로 풀리면 우리 집 아이나 제가 쓰기는 더 좋아지는 건가요?",
+      "answer": "네, 문턱은 확실히 낮아졌습니다. 이전엔 돈을 내야 했던 수준의 답변을 이제는 무료 칸에서도 받아볼 수 있다는 뜻이니까요. 다만 무료 칸은 하루 사용량에 한도가 있고, 급할 때 느려질 수 있어요. 중요한 서류나 큰 작업만 유료로 쓰시고, 평소 공부나 검색은 무료로 써보시면 돈은 아끼면서 요령도 자연스럽게 늘어납니다."
+    }
+  }
+}
