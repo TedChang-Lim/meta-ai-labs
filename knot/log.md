@@ -631,6 +631,19 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - [[ai-motion-graphics-terms-24]] 신설 (`index.md` `## concept`, `status: living-reference`): 달비의 작업실 24개 용어(5개 파트) + 핵심 치트키 6선 자체 정리. 모델 발전에 따라 언제든 갱신·축소·폐기한다는 원칙 명시
 - [[ai-video-camera-prompts-81]]에도 `status: living-reference` 메타데이터 및 유연 갱신 원칙 1줄 보강, `youtube-content-factory` 스킬에는 가벼운 참고 포인터 1줄만 연결
 
+## [2026-12-21] evaluate — cinecode(MIT) 내부 해부 + 지호 테스트 실측 + Open Design 점검 (AG)
+
+- `sarpstar/cinecode`(MIT) 클론(`~/초보프로젝트/cinecode-lab/cinecode`) 해부: 58종 스타일 레시피·36개 스크립트(`qc.py`, `master_audio.py`, `beat_grid.py`, `ref_video.py`, `capture.mjs`) 확인
+- 지호(`opencode-go/deepseek-v4.1-flash`) 30초 새미새론AI교육원 테스트는 300초 타임아웃(대형 스타터/스크립트 읽기에 소모) 실측 → 통째 에이전트 루프 대신 핵심 스크립트만 흡수하는 결론 확정
+- 엔진 단독 벤치마크(`make.py draft`): M3 Max Metal 가속으로 8초 영상 6초(0.1분) 렌더 + `-13.2 LUFS` + 자동 QC 플래그 검출 확인
+- Open Design(`nexu-io/open-design`): Apache-2.0(112,936 스타) 확인, 해나(`~/.hermes/config.yaml`)에만 연결되어 있어 AG/지호에서 미활용된 구조 확인
+- [[cinecode-teardown-20261221]] 신설 (`index.md` `## entity`, `status: living-reference`)
+
+## [2026-12-22] ingest — 디자인하는AI 브랜딩 스킬 4종 영구 보관·해부 및 서재화 (AG)
+
+- 원본 4종(`raw/ai-branding-skills/`): `brandbook-ko.skill`(64.9KB, 24파일, Node 18+무설치 14~17쪽 PDF+`brand.md`), `logo-vector-redraw.skill`(42.9KB, 수학적 기준선 재작도), `hf-clothing.skill`(18.6KB, 5블록 3패널 상품 시트), `higgsfield-ugc.skill`(11.9KB, 15/30/45초 비트맵·12블록 UGC 영상 프롬프트)
+- [[ai-branding-commerce-pipeline-20261222]] 신설 (`index.md` `## concept`, `status: living-reference`): 8단계 공정 + 4개 스킬 내부 실측 해부 + 새미새론AI교육원 초저비용 적용안 + `semiseron.kr` 신규 품목안 정리
+
 ## [2026-12-20] note — 서재 제작방법 지도 페이지 신설 (해나)
 
 - [[production-methods-map]] 신설: 서재(~/초보프로젝트/library) 제작방법론 00~06·99, video-tools 2편, slide-design을 7단계 공정·도구 대응·함정 중심으로 요약
@@ -680,3 +693,9 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - 01 문 열림 임팩트: 래치 클릭→압력 히스→문 whoosh→쿵+저역 붐→김 훅(11.0~11.7초) + 가슴 충격 링(스프라이트)·발광 펄스·카메라 펀치인(11.34초)
 - 03·04·앞걷기·노을 발걸음마다 증기 기관차 chuff(밴드패스 노이즈 0.15s) 소량 추가 — 발소리보다 작게
 - 오디오: bgm_v2 시드3 + sfx_steps(-9dB) + sfx_events(-6dB), 출품판 mp4 58s 38.7MB 재출력
+
+## [2026-12-22] note — 오늘의 체크리스트 발송 (해나)
+
+- [[master-projects]] 현행 절을 입찰DB 12-21 13:57 동기화분으로 갱신: 홍익대(12-21 11:00)·덕성여대(12-21 14:00) 마감 지남 처리, 12-21 신규 S(85) 부산보건대 헬스케어 AX 교육 콘텐츠 개발·제작 5,000만원(1-04 15:00, D-13) 추가
+- 오늘 마감 순천향대 10:00(8,000만원, S82, D-0), 숭실대 D-1, 조선이공대 2건 D-2, 분당서울대병원 개찰 D-7
+- 메일 발송 완료([Hermes] Daily Checklist 2026-12-22), 텔레그램은 cron 자동 전달
