@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>강원 AI·교육 예산 지도</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root{
+    --ink:#0b0d0c; --surface:#11150f; --surface2:#161b14; --line:#232a22;
+    --paper:#ecebe3; --muted:#9aa196; --faint:#66706a; --gold:#c79a51;
+    --red:#d64b3c; --orange:#dd8b35; --yellow:#d8bb45; --blue:#4b86c4; --green:#5aa271; --gray:#5c6660;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--paper);
+       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,sans-serif}
+  header{display:flex;align-items:baseline;gap:14px;padding:13px 20px;border-bottom:1px solid var(--line)}
+  .mark{font-size:15px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+  .sub{font-size:11px;color:var(--faint);letter-spacing:.08em}
+  .legend{margin-left:auto;display:flex;gap:12px;font-size:11px;color:var(--muted)}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+  .wrap{display:grid;grid-template-columns:390px minmax(0,1fr);height:calc(100vh - 48px)}
+  .side{border-right:1px solid var(--line);overflow:auto;background:var(--surface)}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:5}
+  .f{border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;
+     padding:3px 9px;border-radius:2px;cursor:pointer}
+  .f.on{border-color:var(--gold);color:var(--gold)}
+  .item{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:9px}
+  .item:hover{background:var(--surface2)}
+  .item.on{background:#1a201a;box-shadow:inset 2px 0 0 var(--gold)}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:0 0 auto}
+  .t{font-size:12.5px;line-height:1.4;margin-bottom:3px}
+  .m{font-size:10.5px;color:var(--faint);font-family:ui-monospace,Menlo,monospace}
+  .amt{color:var(--gold)}
+  #map{height:100%}
+  .detail{position:absolute;right:14px;bottom:14px;width:360px;max-height:46vh;overflow:auto;
+          background:rgba(14,18,14,.97);border:1px solid var(--line);border-radius:4px;padding:14px 16px;
+          display:none;z-index:900;box-shadow:0 18px 48px rgba(0,0,0,.55)}
+  .detail h2{font-size:15px;margin:0 0 8px;line-height:1.35}
+  .detail .row{display:flex;gap:8px;font-size:11.5px;margin:5px 0;color:var(--muted)}
+  .detail .row b{color:var(--faint);font-weight:500;min-width:64px;display:inline-block}
+  .detail .why{margin-top:10px;padding:9px 10px;border-left:2px solid var(--gold);background:#151a14;
+               font-size:11.5px;line-height:1.6;color:#cfd3c8}
+  .detail a{color:var(--gold);font-size:11px;word-break:break-all}
+  .close{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--faint);font-size:16px;cursor:pointer}
+  .gunlabel{background:none;border:0;box-shadow:none;color:#5f6a60;font-size:10px;
+            text-shadow:0 1px 2px #000;pointer-events:none}
+  .gunlabel::before{display:none}
+  .note{padding:9px 12px;font-size:10.5px;color:var(--faint);border-top:1px solid var(--line);line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">강원 AI·교육 예산 지도</div>
+  <div class="sub">기준 2026-12-21 · 새미새론AI교육원 수주 후보</div>
+  <div class="legend">
+    <span><i style="background:#d64b3c"></i>30일 내</span>
+    <span><i style="background:#dd8b35"></i>60일</span>
+    <span><i style="background:#d8bb45"></i>90일</span>
+    <span><i style="background:#4b86c4"></i>180일</span>
+    <span><i style="background:#5aa271"></i>여유</span>
+    <span><i style="background:#3d443e"></i>지남</span>
+    <span><i style="background:#5c6660"></i>기한 미정</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="side">
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+    <div class="note">
+      색 = 지금 움직여야 하는 시점(마감·확정일·사업 종료일 기준).<br>
+      위치는 시군 단위입니다. 사업장 좌표가 공개된 것만 읍면까지 찍었습니다.<br>
+      금액·일정은 공개된 보도·공고 기준입니다. <b>미확인</b> 표시는 에이전트가 찾았지만 출처가 확정되지 않은 값으로, 계약·제안서에 쓰면 안 됩니다.
+    </div>
+  </div>
+  <div style="position:relative">
+    <div id="map"></div>
+    <div class="detail" id="detail"><button class="close" id="closeDetail">×</button><div id="detailBody"></div></div>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  {
+    "id": "edu-ai-dc",
+    "name": "강원교육 AI데이터센터 구축",
+    "org": "강원특별자치도교육청",
+    "kind": "교육청",
+    "amount": 3950000000,
+    "where": "춘천시",
+    "lat": 37.8813,
+    "lng": 127.73,
+    "when": "2027년 예산 (12/11 본회의 확정, 최종 금액 미확인)",
+    "due": "2026-12-11",
+    "why": "12월 도의회 확정 전이 마지막 개입 시점. 서버·플랫폼 납품이 아니라 <b>교육 프로그램·연수</b>가 붙는 사업인지 확인해야 함. 금액 39억5천만원은 교육청 예산안 보도 2건(엔사이드·브릿지경제)에서 교차 확인. 도의회 교육위원회 예비심사(2026-11-24~26)에서 38개 사업 224억2,776만8천원을 감액했으나 <b>이 사업은 감액 명단에 없음</b>(전액 확정은 아님). 도교육청 2027 예산안 3조9,653억3,800만원은 <b>12/11 도의회 본회의에서 수정 가결</b>(재석 43명 중 찬성 38·반대 5)됐고, 220억2,508만9,000원을 42개 사업에서 감액해 내부유보금으로 돌렸다(강원일보 2026-12-11). 보도된 <b>주요 감액 사업에 이 사업은 없음</b> — 다만 42개 전체 명단은 공개되지 않아 <b>이 사업의 감액 여부는 미확인</b>(근거: 강원도민일보 2026-12-10 / 강원일보 2026-12-11)",
+    "src": "https://view.asiae.co.kr/article/2026110917373460037",
+    "check": "확인",
+    "src2": "https://council.gangwon.kr/kr/mediaBBSview.do?uid=AA81B5EB2C9D01D9B526E07A2C0AF50B"
+  },
+  {
+    "id": "edu-interp",
+    "name": "AI 동시통역교실 운영",
+    "org": "강원특별자치도교육청",
+    "kind": "교육청",
+    "amount": 150000000,
+    "where": "도 전역(학교)",
+    "lat": 37.8813,
+    "lng": 127.73,
+    "when": "2027년 예산 (12/11 본회의 확정)",
+    "due": "2026-12-11",
+    "why": "예산 규모는 작지만 <b>학교 현장 연수·교구</b>가 따라붙는 사업. 교육청 담당자 접촉 명분으로 쓰기 좋음. 2027 교육청 예산은 <b>12/11 본회의에서 3조9,653억3,800만원으로 확정</b>됐고 42개 사업 220억2,508만9,000원이 감액됐는데, 보도된 주요 감액 목록(컴퓨터·교단선진화 45억1,115만, 다자녀 22억5,190만, 협력교사제 19억2,375만, 통학차량 17억, 학습코칭 14억2,507만, AI 학습플랫폼 13억 등)에 <b>이 사업은 없음</b>. 전체 명단 미공개라 <b>존치·감액은 미확인</b>",
+    "src": "https://www.viva100.com/article/20261109501264",
+    "check": "확인"
+  },
+  {
+    "id": "gw-aisw",
+    "name": "도민 AI·SW 교육 8개 사업",
+    "org": "강원특별자치도",
+    "kind": "도청",
+    "amount": 27800000000,
+    "where": "도 전역",
+    "lat": 37.8813,
+    "lng": 127.73,
+    "when": "2026년 집행 (1만 3,471명)",
+    "due": "2026-12-31",
+    "why": "올해 집행이 12월에 끝남 → <b>2027년 사업 재편 때 우리가 수행기관으로 들어가는 것</b>이 목표. 담당 부서는 도 AI 담당과",
+    "src": "https://www.news1.kr/local/kangwon/6086744",
+    "check": "확인"
+  },
+  {
+    "id": "medical-ai",
+    "name": "의료 AI 전문인력 양성 (5년)",
+    "org": "강원특별자치도 / 원주시",
+    "kind": "도청",
+    "amount": 35000000000,
+    "where": "원주 혁신도시 H타워",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "2026~2030 (국비 245억+지방비 105억)",
+    "due": null,
+    "why": "<b>원주 안에서 5년간 굴러가는 돈</b>. 1,375명 양성 → 연수 위탁·교재·영상 제작 수요가 계속 나옴",
+    "src": "https://www.viva100.com/article/20260301500180",
+    "check": "확인"
+  },
+  {
+    "id": "wonju-edu-zone",
+    "name": "교육발전특구 (원주)",
+    "org": "원주시",
+    "kind": "시청",
+    "amount": 9000000000,
+    "where": "원주시",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "2024~2026, 연 30억 (교육부 특별교부금)",
+    "due": "2026-12-31",
+    "why": "교육발전특구 3년차 종료 → 2027 후속인 <b>교육혁신선도지역</b> 공모에서 <b>원주는 제외</b>(2026-11-03 교육부 발표, 강원 8곳은 강릉·고성·동해·삼척·철원·태백·횡성·춘천). 원주몫 후속 예산이 끊기므로 특구 사업 자체의 2027년 존치 여부를 원주시에 직접 확인해야 함",
+    "src": "https://www.dongbangilbo.co.kr/news/articleView.html?idxno=61398",
+    "check": "확인"
+  },
+  {
+    "id": "ai-health-hub",
+    "name": "디지털헬스케어 기반 AI 융합혁신 교육허브",
+    "org": "과학기술정보통신부 / 원주시",
+    "kind": "정부",
+    "amount": 35000000000,
+    "where": "원주시",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "2026년 1차년도 국비 35억 반영",
+    "due": null,
+    "why": "총 350억 규모. <b>교육허브</b>라는 이름 그대로 교육 프로그램 발주가 나올 사업. 2026-09-17 실행 교육거점인 <b>AI융합혁신교육원</b>(H타워 8~9층, 원주미래산업진흥원 총괄 주관)이 개소함 — 이제 강사·과정 발주 창구가 실제로 열린 상태. 원주시 과학기술과·정보통신과 라인 원주시 2027년 본예산안에도 '디지털헬스케어 기반 AI 융합혁신 허브 조성' <b>15억원</b>이 편성됨(원주시 보도자료 2026-11-18)",
+    "src": "https://www.naewoeilbo.com/news/articleView.html?idxno=2258409",
+    "check": "확인",
+    "src2": "https://www.wonju.go.kr/www/selectBbsNttView.do?bbsNo=145&key=222&nttNo=496113"
+  },
+  {
+    "id": "ai-digital-baeumteo",
+    "name": "AI디지털배움터 (강원)",
+    "org": "강원특별자치도 / 강릉과학산업진흥원",
+    "kind": "도청",
+    "amount": null,
+    "where": "강릉시 외",
+    "lat": 37.7519,
+    "lng": 128.8761,
+    "when": "2026년 사업 (5/28 착수)",
+    "due": "2026-12-31",
+    "why": "도민 대상 디지털 역량교육. <b>지역자율사업으로 전환</b>됐다니 2027년에는 시군 단위 위탁이 열림 — 원주 몫을 노릴 자리",
+    "src": "https://www.kwnews.co.kr/article/20260528501421",
+    "check": "부분확인"
+  },
+  {
+    "id": "ai-lounge",
+    "name": "AI라운지 거점운영 (강원권)",
+    "org": "강릉과학산업진흥원",
+    "kind": "기관",
+    "amount": 800000000,
+    "where": "강릉시",
+    "lat": 37.7519,
+    "lng": 128.8761,
+    "when": "~2026-12-15 종료 예정",
+    "due": "2026-12-15",
+    "why": "국비 8억. <b>12월 15일 종료</b> → 후속 사업 공고가 곧 나옴. 운영 인력·프로그램 재공모를 감시할 것",
+    "src": "https://kwtimes.tistory.com/45415",
+    "check": "확인"
+  },
+  {
+    "id": "gw-ai-challenge",
+    "name": "정부 AI 공모 선정 사업 (2027까지)",
+    "org": "강원특별자치도",
+    "kind": "도청",
+    "amount": 9800000000,
+    "where": "도 전역",
+    "lat": 37.8813,
+    "lng": 127.73,
+    "when": "~2027 (국비 59억 + 지방비)",
+    "due": null,
+    "why": "전국 10개 과제 중 3개만 선정된 사업. <b>2027년까지 집행</b> → 중간에 교육·확산 프로그램 발주가 붙음",
+    "src": "https://view.asiae.co.kr/article/2026070411241182298",
+    "check": "확인"
+  },
+  {
+    "id": "g2b-ai-training",
+    "name": "2026년 AI활용 역량강화 교육 (입찰)",
+    "org": "정보화정책과 (기관 확인 중)",
+    "kind": "공고",
+    "amount": null,
+    "where": "춘천시(추정)",
+    "lat": 37.8813,
+    "lng": 127.73,
+    "when": "착수~2026.12.31 (제안요청서 2026.2 작성)",
+    "due": null,
+    "why": "나라장터에 실제 <b>제안요청서</b>가 올라온 건(사업기간 착수~2026.12.31 확인). 다만 제안요청서가 2026년 2월 작성본이라 <b>입찰은 이미 지난 건으로 보임</b> — 기존에 적혀 있던 마감 11-30은 근거를 찾지 못해 뺐음. 발주기관·금액·실제 마감은 미확인 → <b>사람이 나라장터 원문 확인 필요</b>",
+    "src": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01346759&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03",
+    "check": "부분확인"
+  },
+  {
+    "id": "aidt-2026",
+    "name": "AI디지털배움터 교육 운영 용역 (2026)",
+    "org": "강원특별자치도 빅데이터산업과",
+    "kind": "도청",
+    "amount": 2714281450,
+    "where": "도 전역(강릉 거점)",
+    "lat": 37.7519,
+    "lng": 128.8761,
+    "when": "2026년 (공고 4/3, 개찰 4/24 — 마감)",
+    "due": null,
+    "why": "사업 실재와 금액을 나라장터 공고 <b>R26BK01441829</b> 개찰결과로 확인: 예산 27억1,428만원, 추정가 24억5,292만원, <b>낙찰 26억910만원 → 주식회사 에스엘아이평생교육원</b>(2위 KTcs, 5위 춘천교대 산학협력단, 7개사 참여). 다만 원문 나라장터 화면이 아니라 조달청 OpenAPI 기반 민간 서비스에서 확인했으므로 <b>부분확인</b>으로 둠. 수행기관 재선정·하위 강사 발주 때 우리가 들어갈 자리",
+    "src": "https://g2b.dima.tools/list/R26BK01441829",
+    "check": "부분확인"
+  },
+  {
+    "id": "aidt-2027",
+    "name": "AI디지털배움터 운영 (2027 예산안)",
+    "org": "강원특별자치도",
+    "kind": "도청",
+    "amount": 2960000000,
+    "where": "도 전역",
+    "lat": 37.8813,
+    "lng": 127.73,
+    "when": "2027~2030 (4년 위탁, 2027-01 시작)",
+    "due": "2026-12-11",
+    "why": "2026-10 도의회에서 <b>운영 사무를 강원테크노파크에 위탁</b>하는 동의안이 통과(10/19 상임위 원안가결 → <b>10/16 본회의 재석 51명 전원 찬성</b>, 보고 조건부). 위탁기간 2027-01~2030-12(4년), 동의안 예산 <b>29억6,000만원</b>, 국비 약 80%. → 4년간 직접 수탁 진입은 막혔고 <b>강사·프로그램 하위 발주</b>로 접근해야 함. 금액은 회의록을 인용한 2차 자료 기준이고 위탁 동의안 원문은 열람하지 못해 <b>부분확인</b>. 도 본예산안은 9조753억원으로 <b>12/11 본회의에서 수정 가결</b>(22개 사업 68억3,133만6,000원 감액, 재석 42명 찬성 26·반대 15·기권 1). 상임위별 감액 총액만 공개돼 <b>이 사업 29억6,000만원의 감액 여부는 미확인</b>(근거: 강원도민일보 2026-12-14 / 강원일보 2026-12-11)",
+    "src": "https://jalhana.com/gangwon/issues/gangwon-ai-digital-learning-center-outsourcing",
+    "check": "부분확인"
+  },
+  {
+    "id": "ai-class-visit",
+    "name": "찾아가는 AI교실 위탁 운영",
+    "org": "강원특별자치도교육청 미래학력담당관",
+    "kind": "교육청",
+    "amount": null,
+    "where": "도내 학교(원주 포함)",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "매년 운영 (2026년 6월경)",
+    "due": null,
+    "why": "AI 교육 소외지역 학교를 찾아가는 사업 — <b>강사 파견 형태라 우리에게 가장 맞는 일</b>. 금액·위탁 방식 확인 필요",
+    "src": "http://www.gwbiz.kr/81093",
+    "check": "부분확인"
+  },
+  {
+    "id": "sw-future",
+    "name": "SW미래채움 강원 거점 교육 운영",
+    "org": "강릉과학산업진흥원 SW미래채움센터",
+    "kind": "기관",
+    "amount": null,
+    "where": "원주·춘천·강릉",
+    "lat": 37.7519,
+    "lng": 128.8761,
+    "when": "연중 (2026 계속)",
+    "due": null,
+    "why": "과학기술정보통신부 사업으로 <b>원주에도 거점이 있음</b>. 강사·보조강사 인력풀 등록이 현실적인 첫 진입로",
+    "src": "https://www.gsipa.or.kr",
+    "check": "부분확인"
+  },
+  {
+    "id": "wonju-future-edu",
+    "name": "원주 미래성장교육관 디지털·생성형 AI 교육",
+    "org": "강원특별자치도경제진흥원",
+    "kind": "기관",
+    "amount": null,
+    "where": "원주시",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "2026년 상시",
+    "due": null,
+    "why": "원주 안에서 <b>생성형 AI 교육을 계속 돌리는 곳</b>. 강사 수요가 반복되는 자리라 관계를 먼저 만들어야 함",
+    "src": "https://www.gwep.or.kr",
+    "check": "미확인"
+  },
+  {
+    "id": "medical-device-ai",
+    "name": "의료기기산업 맞춤형 AI실무인재 양성과정",
+    "org": "원주시 / 강원의료기기산업협회",
+    "kind": "시청",
+    "amount": null,
+    "where": "원주시 지정면",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "2026년 8~9월 (4주) — 종료",
+    "due": "2026-08-05",
+    "why": "올해는 마감이 지났지만 <b>매년 반복되는 형태</b>. 내년 공고 시점을 달력에 넣어두면 됨",
+    "src": "https://www.wonju.go.kr",
+    "check": "확인"
+  },
+  {
+    "id": "wonju-ai-edu-center",
+    "name": "원주 AI융합혁신교육원 (개소·운영)",
+    "org": "원주시 / 원주미래산업진흥원 (과기정통부·NIPA 공동)",
+    "kind": "기관",
+    "amount": null,
+    "where": "원주시 혁신로 19 H타워 8~9층",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "2026-09-17 개소, 상시 운영",
+    "due": null,
+    "why": "디지털헬스케어 AI융합혁신 허브 사업의 <b>실행 교육거점</b>. GPU 학습서버·교육장 보유, 총괄 주관은 원주미래산업진흥원. 조성비는 위 허브 사업(350억)에 포함된 것으로 보이나 <b>교육원 자체 운영예산은 미확인</b> — 강사·과정 위탁 발주가 나올 1순위 창구",
+    "src": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2471870",
+    "check": "확인"
+  },
+  {
+    "id": "gw-ai-daejeonhwan",
+    "name": "지역 주도형 AI 대전환 (강원 AI 사업단)",
+    "org": "강원특별자치도 / 중소벤처기업부 (11개 기관 참여)",
+    "kind": "도청",
+    "amount": 23600000000,
+    "where": "도 전역 (공공 GPU센터·원주미래산업진흥원 참여)",
+    "lat": 37.8813,
+    "lng": 127.73,
+    "when": "2026~2027 (국비 140억 포함 총 236억)",
+    "due": null,
+    "why": "4대 분야에 <b>AI 전문인력 양성</b>이 포함됨. 엔비디아형 교육센터·대학 부트캠프와 연계 예정이라 강사·과정 수요가 계속 나옴. 원주시 2027년 본예산안에 '지역 주도형 AI 대전환' <b>20억5,000만원</b>이 별도 사업으로 편성된 것을 확인(원주시 보도자료 2026-11-18). 12/18 시의회 본회의에서 원주시 2027 예산이 1조9,478억원으로 확정되며 이 20억5,000만원도 최종 반영됐다(연합뉴스·강원도민일보 2026-12-18). 다만 <b>이 20.5억이 위 236억의 시비 몫인지는 미확인</b>(중복 계산 주의)",
+    "src": "https://www.wonju.go.kr/www/selectBbsNttView.do?bbsNo=145&key=222&nttNo=496113",
+    "check": "부분확인",
+    "src2": "https://www.dongbangilbo.co.kr/news/articleView.html?idxno=93659",
+    "src3": "https://www.yna.co.kr/view/AKR20261218103300062"
+  },
+  {
+    "id": "aid-college",
+    "name": "AID(AI+Digital) 전환 중점 전문대학 지원",
+    "org": "교육부 / 한국연구재단 (강원도립대·한림성심대 포함)",
+    "kind": "정부",
+    "amount": 1000000000,
+    "where": "춘천(한림성심대) 등 강원권 전문대",
+    "lat": 37.8813,
+    "lng": 127.73,
+    "when": "2026~2028.2 (사업단별 10억, 전국 24개 사업단 240억)",
+    "due": "2028-02-28",
+    "why": "재학생뿐 아니라 <b>지역주민·재직자까지 AI 교육</b>을 여는 사업. 강원은 충청·강원권 5개 사업단에 포함. 다만 <b>강원 2개교의 배분액·단독/연합형 구분은 미확인</b> — 대학별 예산서로 확인 필요",
+    "src": "https://www.news1.kr/society/education/6160949",
+    "check": "부분확인"
+  },
+  {
+    "id": "edu-ai-admin-helper",
+    "name": "AI 행정도우미 시범운영 (2027 전 기관 확대)",
+    "org": "강원특별자치도교육청",
+    "kind": "교육청",
+    "amount": null,
+    "where": "춘천 ICT융합캠퍼스 외",
+    "lat": 37.8813,
+    "lng": 127.73,
+    "when": "2026년 TF·시범운영 → 2027년 전 기관 확대",
+    "due": null,
+    "why": "교직원 약 2만 명 대상 클라우드 AI 플랫폼 + <b>강원교육 특화 지식DB</b> 구축 계획. 시스템 납품은 우리 영역이 아니지만 <b>교원 연수·활용 콘텐츠</b>가 뒤따름. 예산 규모는 미확인",
+    "src": "https://news.mtn.co.kr/article/2026111810013337141",
+    "check": "확인"
+  },
+  {
+    "id": "wonju-simin-it-dec",
+    "name": "12월 시민정보화교육 (생성형 AI·캡컷)",
+    "org": "원주시 (일산동 시민정보화교육장)",
+    "kind": "시청",
+    "amount": null,
+    "where": "원주시 일산동",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "2026-12-01~12-24 (4개 과정, 11-16부터 선착순 접수)",
+    "due": null,
+    "why": "원주시가 직접 돌리는 <b>생성형 AI 활용·캡컷 영상편집</b> 과정. 우리 커리큘럼과 정면으로 겹치는 자리라 강사·위탁 진입 여부를 확인할 것. 모집 마감일·사업예산은 미확인",
+    "src": "https://www.yna.co.kr/view/AKR20261118044800062",
+    "check": "확인"
+  },
+  {
+    "id": "ai-semi-edu-center",
+    "name": "한국AI·반도체교육원 운영 (강원TP 위탁)",
+    "org": "원주시 / 강원특별자치도 → (재)강원테크노파크",
+    "kind": "시청",
+    "amount": 2400000000,
+    "where": "원주시 학성동(원일로 240, 옛 원주역 앞)",
+    "lat": 37.3435,
+    "lng": 127.9332,
+    "when": "2026-12 준공 → 2027-01 정식 운영 (위탁 2027-01-01~12-31)",
+    "due": "2027-01-01",
+    "why": "총사업비 445억으로 짓는 반도체 실습 교육원. 원주시의회가 2026-10-23 <b>교육 운영 사무를 강원테크노파크에 위탁</b>하는 동의안을 원안가결. 2027년 소요예산 <b>24억(도비 12억+시비 12억)</b> 가운데 <b>강사료 5,650만원</b>(AI 45만×10일, 설계 65만×16일×2명, 공정 65만×20일, 분석 50만×12일, XR 50만×10일 등), <b>교재개발비 1,000만원(10과목)</b>, 교재 인쇄 800만원, 교육생 600명 규모 — 위탁기관(강원TP)의 하위 용역·강사 발주가 실제로 나오는 자리",
+    "src": "https://council.wonju.go.kr/download_1.html?column=userfile&table=tbl_bill&thid=4628",
+    "src2": "https://www.wonjutoday.co.kr/news/articleView.html?idxno=213662",
+    "check": "확인"
+  },
+  {
+    "id": "airo-training-2026h2",
+    "name": "강원아이로(AI-ro)·AIEP 교원 연수 위탁 용역 (2026 하반기)",
+    "org": "강원특별자치도교육청",
+    "kind": "교육청",
+    "amount": 160500000,
+    "where": "도 전역 6개 권역 + 제주(2박3일)",
+    "lat": 37.8813,
+    "lng": 127.73,
+    "when": "공고 2026-11-03 → 마감 2026-11-16 (마감됨)",
+    "due": "2026-11-16",
+    "why": "우리 사업 형태(연수 기획·강사 구성·실습환경·연수생 관리 일괄 위탁)와 거의 같은 구조. 사업예산 <b>1억6,050만원</b>(추정가 1억4,590만원), 제한경쟁·협상에의한계약, <b>지역제한 강원특별자치도</b>, 공동수급 불허. 올해는 마감이 지났지만 상반기·하반기 반복 형태라 내년 공고 시점을 달력에 넣어둘 것",
+    "src": "https://narais.com/b/servc/R26BK01802851/000",
+    "check": "확인"
+  },
+  {
+    "id": "wonju-ai-semi-staff",
+    "name": "의료 AI반도체 전문인력 양성센터 구축",
+    "org": "원주시",
+    "kind": "시청",
+    "amount": 1350000000,
+    "where": "원주시",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "2027년 본예산 확정 (12/18 시의회 본회의) — 센터 구축 13억5,000만원 존치",
+    "due": "2026-12-18",
+    "why": "원주시 2027년 본예산안 미래성장엔진 분야에 <b>13억5,000만원</b> 편성(원주시 보도자료 2026-11-18 원문 확인). 센터 <b>구축</b> 사업이라 당장 교육 발주는 아니지만, 인력양성 센터가 서면 교육과정·교재 수요가 따라붙음. 운영주체·세부내역은 미확인. 12/18 시의회 제270회 제2차 정례회 제4차 본회의에서 <b>2027 본예산 1조9,478억원</b>(일반 1조6,774억·특별 2,704억, 2026 대비 2,066억·11.87% 증) 수정 의결. 예결위 삭감 4억700만원 가운데 문막스크린파크골프장 냉·난방기 설치 4,500만원이 본회의에서 곽희운 의원 수정안으로 전액 부활해 <b>최종 감액은 3억6,200만원</b>. 예결위 삭감 11개 항목(시의회 디지털 지방의정 표준플랫폼 1억5,500만 등) 합계가 4억700만원으로 맞고 <b>이 사업은 목록에 없어 13억5,000만원은 감액 없이 존치 확인</b>(근거: 강원도민일보 2026-12-13·12-18 / 연합뉴스 2026-12-18)",
+    "src": "https://www.wonju.go.kr/www/selectBbsNttView.do?bbsNo=145&key=222&nttNo=496113",
+    "src2": "https://www.kado.net/news/articleView.html?idxno=2092461",
+    "check": "확인"
+  },
+  {
+    "id": "wonju-midlife-ai",
+    "name": "중장년 재취업 성공아카데미 (AI 활용)",
+    "org": "원주시 (일자리경제과)",
+    "kind": "시청",
+    "amount": null,
+    "where": "원주시청 다목적홀",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "2026-11-30 13시 (모집 11-24 마감)",
+    "due": "2026-11-24",
+    "why": "중장년 퇴직자·구직자 40명 대상, 스마트폰을 AI 비서로 쓰는 취업 실습 + 취업사기 예방. 강사는 한국중장년미래연구소 대표. 1회성 특강이지만 <b>원주시가 직접 AI 교육을 사서 돌린다</b>는 신호 — 내년 예산·위탁 여부 확인 대상. 사업예산은 미확인",
+    "src": "https://www.yna.co.kr/view/AKR20261123102700062",
+    "check": "확인"
+  },
+  {
+    "id": "gwtedu-bootcamp-ai",
+    "name": "강원대 청년도약 부트캠프 AI 과정 (원주)",
+    "org": "강원대학교 청년도약 인재양성 부트캠프사업단 / 원주시 복지정책과",
+    "kind": "기관",
+    "amount": null,
+    "where": "원주시 (강원대 연계)",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "초급 90시간(모집 ~12-06), 고급 120시간(모집 ~11-30)",
+    "due": "2026-12-06",
+    "why": "미취업 청년(19~34세) 대상 <b>AI 입문 90시간·AI 웹앱 개발 120시간</b> 무료 과정. 우리 커리큘럼과 겹치는 자리이고, 원주에서 장시간 AI 교육을 대학이 가져간 사례라 <b>강사·콘텐츠 협력 또는 경쟁 관계</b>를 판단해야 함. 사업예산은 미확인",
+    "src": "https://www.wonju.go.kr/wjyouth/selectBbsNttView.do?bbsNo=1190&key=5882&nttNo=495661",
+    "check": "확인"
+  },
+  {
+    "id": "donghae-ai-instructor",
+    "name": "AI 교육 강사 양성(기초) 과정 (동해시)",
+    "org": "동해시 평생학습과 (평생학습관)",
+    "kind": "시청",
+    "amount": null,
+    "where": "동해시 평생학습관",
+    "lat": 37.5247,
+    "lng": 129.1143,
+    "when": "신청 11-26~12-08 24:00 (추첨 12-09) → 교육 12-11~12-18, 6회 24시간",
+    "due": "2026-12-08",
+    "why": "동해시가 <b>시민을 AI 강사로 직접 양성</b>하는 과정(동해시민 16명, 70% 미만이면 미개설). 공고문에 '수료만으로는 안 되고 강사 활동이 가능한 능력이 인정돼야 <b>보조강사로 연계</b>'된다고 명시 — 시가 강사 인력풀을 만드는 중이라는 뜻. 우리 강사진이 보조강사로 들어갈 통로이자, 같은 형태의 지자체 강사양성 사업을 수탁할 근거. 교육비 무료, 자격증 응시료 7만원 개인부담. <b>사업예산은 미확인</b>",
+    "src": "https://www.dh.go.kr/lifelong/selectBbsNttView.do?key=1098&bbsNo=19&nttNo=206630",
+    "src2": "https://www.kwnews.co.kr/article/20261201500812",
+    "check": "확인"
+  },
+  {
+    "id": "wonju-lifelong-lecturer-2027",
+    "name": "2027년 원주시 학습관 정규강좌 강사 공개모집 (39명)",
+    "org": "원주시 평생교육원 학습관",
+    "kind": "시청",
+    "amount": null,
+    "where": "원주시 학습관 (원일로 139)",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "접수 2026-12-14~12-24 (토·일·공휴일 제외 09:00~18:00) → 2027 상반기 3/2~6/29, 하반기 8/2~11/30",
+    "due": "2026-12-24",
+    "why": "원주시가 직접 뽑는 <b>2027 정규강좌 강사 39명</b>(주간 24·야간 9·실버 6, 공고 제2026-11호). 강사수당 <b>최초 1시간 8만원, 초과 매시간 4만원</b> — 공고문 HWPX 원문에서 확인. 단 모집분야 7개(외국어·조리·양재·<b>문화·예술·과학</b>·뷰티·운동·건강·<b>인문·교양·사회</b>)에 <b>AI·디지털이 따로 명시돼 있지 않아</b>, AI 강좌를 '문화·예술·과학' 또는 '인문·교양·사회' 범주로 낼 수 있는지 담당(033-737-4389)에게 먼저 확인해야 함. 접수는 방문 제출, 사업예산은 미확인",
+    "src": "https://www.wonju.go.kr/culture/selectBbsNttView.do?bbsNo=5&key=5355&nttNo=497924",
+    "check": "확인"
+  },
+  {
+    "id": "wonju-dongbu-lecturer-2027",
+    "name": "2027년 동부복합생활지원센터 정규강좌 강사 공개모집 (15명)",
+    "org": "원주시 동부복합생활지원센터 (학습관 반곡분관)",
+    "kind": "시청",
+    "amount": null,
+    "where": "원주시 건강로 73",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "접수 2026-12-14~12-24 (09:00~18:00) → 2027 상반기 3/2~6/29, 하반기 8/2~11/30",
+    "due": "2026-12-24",
+    "why": "총 <b>15강좌·강사 15명</b>(주간 13·야간 2, 공고 제2026-23호). 수당은 학습관과 같음(1시간 8만원, 초과 매시간 4만원). 모집분야 7개에 AI·디지털 명시 없음 — AI 강좌 제안 가능 범주는 학습관과 동일하게 확인 필요. <b>방문 접수만</b> 되고 우편·온라인·대리 접수 불가",
+    "src": "https://www.wonju.go.kr/culture/selectBbsNttView.do?bbsNo=5&key=5355&nttNo=497920",
+    "check": "확인"
+  },
+  {
+    "id": "gangneung-lifelong-lecturer-2027",
+    "name": "2027년 강릉시 평생학습관 강사 공개모집 (AI·디지털 포함 112명)",
+    "org": "강릉시 평생학습관",
+    "kind": "시청",
+    "amount": null,
+    "where": "강릉시 강릉대로 454",
+    "lat": 37.7519,
+    "lng": 128.8761,
+    "when": "접수 2026-12-07 09:00 ~ 12-18 18:00 (이메일만)",
+    "due": "2026-12-18",
+    "why": "<b>112명</b> 모집(16주 80강좌 + 8주 32강좌), 1인 1강좌 원칙에 2강좌까지 지원 가능. 모집분야 6개 가운데 <b>'AI·디지털'이 첫 분야</b>로 명시돼 있어 강원에서 AI 강좌를 정식으로 받는 드문 창구. 접수는 이메일(lifelong3348@korea.kr)만, 문의 033-660-3348. 12/01 <b>수정 공고</b>가 최신이므로 원문 확인 필수. 강사료·사업예산은 미확인",
+    "src": "https://www.gn.go.kr/gnlll/selectBbsNttView.do?key=2265&bbsNo=348&nttNo=244644",
+    "check": "확인"
+  },
+  {
+    "id": "edu-ai-platform-cut-2027",
+    "name": "AI 학습플랫폼 운영 지원 (2027, 13억원 감액)",
+    "org": "강원특별자치도교육청",
+    "kind": "교육청",
+    "amount": null,
+    "where": "도 전역",
+    "lat": 37.8813,
+    "lng": 127.73,
+    "when": "2027 예산 (12/11 본회의 확정, 13억원 감액)",
+    "due": null,
+    "why": "교육청 예산안의 '인공지능(AI) 학습 플랫폼 운영 지원'이 <b>13억원 감액</b>됐다(12/9 예결특위 계수조정). 감액 사유는 <b>기존 AI 사업과 중복</b> 검토. 사업 총액과 전액/부분 감액 여부는 <b>미확인</b>. 강원아이로(AI-ro) 계열 플랫폼 예산으로 보이나 원문 대조 전이라 단정하지 않음 — 교원 연수·콘텐츠 발주가 줄어드는 신호인지 확인 필요",
+    "src": "https://www.kado.net/news/articleView.html?idxno=2090476",
+    "src2": "https://www.reporternside.com/news/articleView.html?idxno=438726",
+    "check": "확인"
+  },
+  {
+    "id": "gangneung-ai-science-high",
+    "name": "가칭 강원 AI과학고 설립 (강릉, 2031년 개교 목표)",
+    "org": "강원특별자치도교육청 · 강릉시",
+    "kind": "교육청",
+    "amount": null,
+    "where": "강릉시",
+    "lat": 37.7519,
+    "lng": 128.8761,
+    "when": "2026-12-17 업무협약(MOU) → 2031년 개교 목표",
+    "due": null,
+    "why": "AI·데이터·첨단과학 분야를 강화한 융합형 교육과정을 운영할 <b>강원 제2과학고</b>. 도교육청과 강릉시가 12/17 강릉시청에서 MOU를 체결했다(부지 확보·교육환경 조성·행정 지원·재원 확보·AI·과학·수학 특화 교육과정 개발, 지역 대학·연구기관·기업 협력). <b>설립 예산·구체 일정은 미확인</b> — 앞으로 교육과정·산학연 프로그램을 사는 발주가 나올 자리",
+    "src": "https://news.mtn.co.kr/article/2026121715413311688",
+    "src2": "https://www.asiatoday.co.kr/kn/view.php?key=20261218010007643",
+    "check": "확인"
+  },
+  {
+    "id": "wonju-official-ai-training-2026",
+    "name": "원주시 6급 이상 공무원 'AI 활용 역량 강화 교육'",
+    "org": "원주시 정보통신과 (상지대학교 AID사업단 지원)",
+    "kind": "시청",
+    "amount": null,
+    "where": "원주시",
+    "lat": 37.3422,
+    "lng": 127.9202,
+    "when": "2026-12-22~12-23 (6급 이상 91명, 일반사무·미디어 콘텐츠 2개 과정)",
+    "due": "2026-12-22",
+    "why": "원주시가 팀장급 이상 <b>6급 이상 공무원 91명</b>을 대상으로 생성형 AI 보고서·기획안, 엑셀 데이터 분석·업무 자동화, 프롬프트·스토리보드·영상 콘텐츠 제작을 교육한다. 이번 회차는 <b>상지대학교 AID사업단 지원</b>으로 진행돼 외부 강사 발주는 확인되지 않음. <b>사업예산은 미확인</b> — 시가 반복할 자리라 내년 위탁·강사 발주 여부를 정보통신과에 확인할 것",
+    "src": "https://www.koreatimenews.com/news/article.html?no=1353583",
+    "src2": "https://www.hksisaeconomy.com/news/article.html?no=1327808",
+    "check": "확인"
+  }
+];
+
+const TODAY = new Date('2026-12-21T00:00:00+09:00');
+const COLORS = {red:'#d64b3c', orange:'#dd8b35', yellow:'#d8bb45', blue:'#4b86c4', green:'#5aa271', gray:'#5c6660', past:'#3d443e'};
+const LABEL = {red:'30일 내', orange:'60일', yellow:'90일', blue:'180일', green:'여유', gray:'기한 미정', past:'마감 지남'};
+
+function daysLeft(due){
+  if (!due) return null;
+  return Math.round((new Date(due + 'T00:00:00+09:00') - TODAY) / 86400000);
+}
+function bucket(due){
+  const d = daysLeft(due);
+  if (d === null) return 'gray';
+  if (d < 0) return 'past';
+  if (d <= 30) return 'red';
+  if (d <= 60) return 'orange';
+  if (d <= 90) return 'yellow';
+  if (d <= 180) return 'blue';
+  return 'green';
+}
+function money(n){
+  if (!n) return '미확인';
+  if (n >= 100000000) return (n/100000000).toFixed(n % 100000000 ? 1 : 0) + '억';
+  if (n >= 10000) return Math.round(n/10000).toLocaleString() + '만';
+  return n.toLocaleString() + '원';
+}
+
+const map = L.map('map', {zoomControl:true, attributionControl:false}).setView([37.7, 128.1], 9);
+map.createPane('bounds');
+map.getPane('bounds').style.zIndex = 350;   // 마커(400)보다 아래에 깔리게
+fetch('./gangwon.geo.json').then(r=>r.json()).then(gj=>{
+  const layer = L.geoJSON(gj, {
+    pane:'bounds',
+    style:{ color:'#39433a', weight:1, fillColor:'#151a15', fillOpacity:1 },
+    onEachFeature:(f, l)=>{
+      l.bindTooltip(f.properties.name, {permanent:true, direction:'center', className:'gunlabel'});
+    }
+  }).addTo(map);
+  map.fitBounds(layer.getBounds(), {padding:[18,18]});
+});
+
+let activeFilter = '전체';
+let current = null;
+
+function renderFilters(){
+  const kinds = ['전체', ...new Set(DATA.map(d=>d.kind))];
+  document.getElementById('filters').innerHTML = kinds.map(k=>
+    `<button class="f ${k===activeFilter?'on':''}" data-k="${k}">${k}</button>`).join('');
+  document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{ activeFilter=b.dataset.k; renderFilters(); renderList(); });
+}
+
+function renderList(){
+  const rows = DATA
+    .filter(d => activeFilter === '전체' || d.kind === activeFilter)
+    .sort((a,b)=>{
+      const rank = d => { const n = daysLeft(d.due); return n === null ? 1e6 : (n < 0 ? 2e6 + Math.abs(n) : n); };
+      return rank(a) - rank(b);
+    });
+  document.getElementById('list').innerHTML = rows.map(d=>{
+    const b = bucket(d.due);
+    const dl = daysLeft(d.due);
+    return `<div class="item" data-id="${d.id}">
+      <span class="dot" style="background:${COLORS[b]}"></span>
+      <div style="min-width:0">
+        <div class="t">${d.name}</div>
+        <div class="m">${d.org} · ${money(d.amount)} · ${dl===null?'기한 미정':(dl<0?('D+'+(-dl)):('D-'+dl))}</div>
+      </div></div>`;
+  }).join('');
+  document.querySelectorAll('.item').forEach(el=>el.onclick=()=>show(el.dataset.id));
+}
+
+const markers = {};
+// 같은 시군에 여러 사업이 있으면 겹치므로 조금씩 흩어 놓는다
+const seenAt = {};
+DATA.forEach(d=>{
+  const key = d.lat.toFixed(3) + ',' + d.lng.toFixed(3);
+  const n = seenAt[key] = (seenAt[key] || 0) + 1;
+  if (n > 1){
+    const ring = Math.ceil((n - 1) / 6);
+    const ang = ((n - 1) % 6) * (Math.PI / 3);
+    d.lat += Math.cos(ang) * 0.035 * ring;
+    d.lng += Math.sin(ang) * 0.045 * ring;
+  }
+});
+DATA.forEach(d=>{
+  const b = bucket(d.due);
+  markers[d.id] = L.circleMarker([d.lat, d.lng], {
+    radius: 11, color:'#f4f1e6', weight:2, fillColor: COLORS[b], fillOpacity:1
+  }).addTo(map).bringToFront().bindTooltip(`${d.name} · ${money(d.amount)}`, {direction:'top'});
+  markers[d.id].on('click', ()=>show(d.id));
+});
+
+function show(id){
+  const d = DATA.find(x=>x.id===id);
+  if (!d) return;
+  document.querySelectorAll('.item').forEach(e=>e.classList.toggle('on', e.dataset.id===id));
+  const b = bucket(d.due);
+  const dl = daysLeft(d.due);
+  document.getElementById('detailBody').innerHTML = `
+    <h2>${d.name}</h2>
+    <div class="row"><b>기관</b><span>${d.org}</span></div>
+    <div class="row"><b>금액</b><span class="amt">${money(d.amount)}</span></div>
+    <div class="row"><b>위치</b><span>${d.where}</span></div>
+    <div class="row"><b>시기</b><span>${d.when}</span></div>
+    <div class="row"><b>기한</b><span>${d.due ? d.due + (dl!==null ? (dl<0 ? ` (D+${-dl})` : ` (D-${dl})`) : '') : '미정'}</span>
+      <span style="color:${COLORS[b]}">● ${LABEL[b]}</span></div>
+    <div class="row"><b>확인</b><span>${d.check}</span></div>
+    <div class="why">${d.why}</div>
+    <div class="row" style="margin-top:9px"><b>근거</b><a href="${d.src}" target="_blank">${d.src.slice(0,64)}…</a></div>
+    ${[d.src2, d.src3].filter(Boolean).map(u=>`<div class="row"><b></b><a href="${u}" target="_blank">${u.slice(0,64)}…</a></div>`).join('')}`;
+  document.getElementById('detail').style.display = 'block';
+  map.setView([d.lat, d.lng], 9, {animate:true});
+  current = id;
+}
+document.getElementById('closeDetail').onclick = ()=> document.getElementById('detail').style.display='none';
+
+renderFilters(); renderList();
+</script>
+</body>
+</html>

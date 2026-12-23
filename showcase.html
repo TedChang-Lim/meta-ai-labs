@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/logo/symbol_light.png">
+  <link rel="apple-touch-icon" href="assets/logo/symbol_light.png">
+  <title>SHOWCASE | 새미새론AI교육원</title>
+  <meta name="description" content="AI를 도구로 활용해 보세요. 생활과 업무가 확장됩니다. 새미새론AI교육원 SHOWCASE.">
+  <meta property="og:title" content="SHOWCASE | 새미새론AI교육원">
+  <meta property="og:description" content="AI를 도구로 활용해 보세요. 생활과 업무가 확장됩니다.">
+  <meta property="og:image" content="assets/showcase/thumbs/cheongnok-40s.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080908;
+      --surface: #0f1210;
+      --card: #131614;
+      --paper: #ece8df;
+      --dim: #bebaaF;
+      --muted: #8c9088;
+      --gold: #c79a51;
+      --gold-l: #e5b974;
+      --teal: #14b8a6;
+      --line: rgba(236, 232, 223, 0.1);
+      --line-g: rgba(199, 154, 81, 0.34);
+      --serif: "Noto Serif KR", "Batang", serif;
+      --sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      --disp: "Outfit", "Inter", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--paper); }
+    body {
+      font-family: var(--sans);
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--paper);
+      overflow-x: hidden;
+    }
+
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .container { max-width: 1240px; width: 100%; margin: 0 auto; min-width: 0; }
+
+    /* NAV */
+    nav.top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 4.5vw;
+      background: rgba(8, 9, 8, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .brand img { height: 34px; width: auto; display: block; }
+    .brand-badge {
+      font-family: var(--disp); font-size: 9px; letter-spacing: 0.16em; font-weight: 600;
+      color: var(--gold-l); border: 1px solid var(--line-g); padding: 2px 7px; border-radius: 3px;
+    }
+    .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
+    .nav-links a {
+      font-family: var(--disp); font-size: 11px; letter-spacing: 0.14em; white-space: nowrap;
+      color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-l); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-btn {
+      font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap;
+      padding: 7px 13px; border-radius: 4px;
+      color: var(--paper); border: 1px solid var(--line); transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--gold); color: var(--gold-l); }
+    .nav-btn.primary { background: var(--gold); color: #080908; border-color: var(--gold); font-weight: 700; }
+    .nav-btn.primary:hover { background: var(--gold-l); }
+
+    /* HERO: Title + 2-line copy + 1 large featured visual */
+    .hero {
+      padding: 96px 4.5vw 36px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(199, 154, 81, 0.11) 0%, transparent 62%);
+    }
+    .hero-head { max-width: 760px; margin-bottom: 22px; }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(27px, 4.3vw, 48px);
+      font-weight: 700; line-height: 1.28; color: #fff;
+      word-break: keep-all; letter-spacing: -0.01em;
+    }
+    .hero-title span { color: var(--gold-l); }
+
+    .featured-hero {
+      position: relative; display: block; width: 100%;
+      aspect-ratio: 16 / 9; max-height: 520px;
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--line-g); background: #050605;
+      cursor: pointer; text-align: left;
+    }
+    .featured-hero img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.55s ease;
+    }
+    .featured-hero:hover img { transform: scale(1.03); }
+    .featured-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,9,8,0.88) 0%, rgba(8,9,8,0.18) 46%, transparent 78%);
+    }
+    .featured-overlay {
+      position: absolute; left: 22px; right: 22px; bottom: 20px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    }
+    .featured-kicker {
+      font-family: var(--disp); font-size: 10.5px; letter-spacing: 0.16em;
+      color: var(--gold-l); text-transform: uppercase; margin-bottom: 4px;
+    }
+    .featured-title {
+      font-family: var(--serif); font-size: clamp(19px, 2.6vw, 30px);
+      font-weight: 700; color: #fff; line-height: 1.25; word-break: keep-all;
+    }
+    .featured-sub {
+      font-size: 13px; color: var(--dim); margin-top: 4px;
+    }
+    .featured-play {
+      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+      background: var(--gold); color: #080908; font-size: 18px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.55);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .featured-hero:hover .featured-play { transform: scale(1.08); background: var(--gold-l); }
+
+    /* STICKY FILTER BAR (4 categories + search) */
+    .filter-wrap {
+      position: sticky; top: 61px; z-index: 80;
+      padding: 12px 4.5vw;
+      background: rgba(8, 9, 8, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .filter-bar {
+      max-width: 1240px; width: 100%; margin: 0 auto; min-width: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tabs {
+      display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch; padding-bottom: 1px;
+      min-width: 0; max-width: 100%;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      background: transparent; border: 1px solid var(--line); color: var(--dim);
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; font-family: var(--sans); transition: all 0.18s;
+    }
+    .tab:hover { border-color: var(--gold); color: #fff; }
+    .tab.active { background: var(--gold); border-color: var(--gold); color: #080908; font-weight: 700; }
+    .tab .cnt { font-family: var(--disp); font-size: 11px; opacity: 0.72; margin-left: 3px; }
+    .search-box { position: relative; width: 210px; flex-shrink: 0; }
+    .search-box input {
+      width: 100%; background: var(--surface); border: 1px solid var(--line);
+      color: #fff; padding: 7px 12px 7px 30px; border-radius: 999px;
+      font-size: 12.5px; font-family: var(--sans); outline: none;
+    }
+    .search-box input:focus { border-color: var(--gold); }
+    .search-box::before {
+      content: "⌕"; position: absolute; left: 11px; top: 50%; transform: translateY(-54%);
+      color: var(--muted); font-size: 14px; pointer-events: none;
+    }
+
+    /* GALLERY */
+    main.gallery { padding: 28px 4.5vw 56px; }
+    .grid {
+      display: grid; width: 100%; min-width: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 10px; overflow: hidden; cursor: pointer;
+      display: flex; flex-direction: column; min-width: 0; max-width: 100%;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card-body { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .thumb {
+      position: relative; aspect-ratio: 16 / 10; background: #060706; overflow: hidden;
+    }
+    .thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s ease;
+    }
+    .thumb.logo img {
+      object-fit: contain; padding: 26px;
+      background: radial-gradient(circle, rgba(199,154,81,0.18), #0a0c0b 70%);
+    }
+    .card:hover .thumb img { transform: scale(1.04); }
+    .type-dot {
+      position: absolute; right: 10px; bottom: 10px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(8, 9, 8, 0.8); color: var(--gold-l);
+      border: 1px solid var(--line-g);
+      display: flex; align-items: center; justify-content: center; font-size: 12px;
+    }
+    .card-desc {
+      font-size: 12.5px; color: var(--dim); line-height: 1.45;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .card-title {
+      font-size: 15.5px; font-weight: 700; color: #fff; line-height: 1.32;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .card-tag {
+      align-self: flex-start; margin-top: 3px;
+      font-size: 11px; color: var(--gold-l);
+      background: rgba(199, 154, 81, 0.09); border: 1px solid rgba(199, 154, 81, 0.24);
+      padding: 2px 8px; border-radius: 4px;
+    }
+
+    /* INLINE EDU BANNER (after first 12 items) */
+    .inline-cta {
+      grid-column: 1 / -1;
+      margin: 6px 0;
+      padding: 18px 22px;
+      background: linear-gradient(90deg, rgba(199,154,81,0.12), rgba(15,18,16,0.96));
+      border: 1px solid var(--line-g); border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .inline-cta p {
+      font-family: var(--serif); font-size: 16.5px; color: #fff; word-break: keep-all;
+    }
+    .btn-gold {
+      background: var(--gold); color: #080908; text-decoration: none; border: none;
+      padding: 10px 18px; border-radius: 6px; font-size: 13px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-gold:hover { background: var(--gold-l); }
+    .btn-outline {
+      background: transparent; color: var(--paper); text-decoration: none;
+      padding: 10px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--line-g); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-outline:hover { border-color: var(--gold-l); color: var(--gold-l); }
+
+    /* LOAD MORE */
+    .more-wrap { text-align: center; margin-top: 28px; }
+    .more-btn {
+      background: transparent; color: var(--paper);
+      border: 1px solid var(--line-g); border-radius: 999px;
+      padding: 11px 30px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; font-family: var(--sans); transition: all 0.2s;
+    }
+    .more-btn:hover { background: rgba(199,154,81,0.12); color: var(--gold-l); }
+
+    /* NEXT HORIZON (compact 2-col) */
+    .horizon {
+      margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line);
+    }
+    .horizon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .h-col { border-left: 1px solid var(--line-g); padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .h-col.teal { border-left-color: var(--teal); }
+    .h-title { font-family: var(--serif); font-size: 18px; color: #fff; font-weight: 700; word-break: keep-all; }
+    .h-desc { font-size: 13px; color: var(--dim); line-height: 1.65; word-break: keep-all; }
+    .h-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .h-tags span {
+      font-size: 11px; color: var(--paper); border: 1px solid var(--line);
+      padding: 2px 9px; border-radius: 999px;
+    }
+
+    /* FINAL CTA (1 sentence + 2 buttons) */
+    .final-cta {
+      margin-top: 40px; padding: 28px 24px;
+      border-radius: 12px; border: 1px solid var(--line-g);
+      background: linear-gradient(135deg, rgba(199,154,81,0.11), rgba(15,18,16,0.96));
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .final-cta p {
+      font-family: var(--serif); font-size: clamp(16px, 2vw, 20px); color: #fff; word-break: keep-all;
+    }
+    .final-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 900;
+      background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 960px; max-height: 92vh;
+      background: var(--surface); border: 1px solid var(--line-g);
+      border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .modal-head {
+      padding: 13px 18px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: #0a0c0b; font-size: 12px; color: var(--dim);
+    }
+    .modal-head-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .m-badge {
+      background: var(--gold-l); color: #080908; font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px;
+    }
+    .modal-x {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: #fff;
+      width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; cursor: pointer;
+    }
+    .modal-scroll { overflow-y: auto; padding: 18px; }
+    .stage {
+      background: #050605; border: 1px solid var(--line); border-radius: 8px;
+      overflow: hidden; margin-bottom: 18px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .stage video { width: 100%; max-height: 58vh; background: #000; display: block; }
+    .stage img.main-img { width: 100%; max-height: 64vh; object-fit: contain; display: block; background: #050605; }
+    .stage iframe { width: 100%; height: 60vh; border: none; background: #0c0e11; }
+    .audio-stage {
+      width: 100%; padding: 34px 20px; text-align: center;
+      background: radial-gradient(circle, rgba(199,154,81,0.18), #090b0a 72%);
+    }
+    .audio-stage audio { width: 100%; max-width: 520px; margin-top: 16px; }
+    .g-strip { display: flex; gap: 8px; padding: 10px; background: #0a0c0b; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .g-strip img { width: 76px; height: 52px; object-fit: cover; border-radius: 4px; border: 2px solid transparent; opacity: 0.6; cursor: pointer; }
+    .g-strip img.active { border-color: var(--gold-l); opacity: 1; }
+    .g-cap { padding: 8px 12px 10px; font-size: 12px; color: var(--gold-l); text-align: center; }
+
+    /* Before/After */
+    .ba-wrap { position: relative; width: 100%; max-width: 780px; aspect-ratio: 4/3; overflow: hidden; background: #050605; touch-action: none; }
+    .ba-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba-after { clip-path: inset(0 0 0 50%); }
+    .ba-div { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: var(--gold-l); transform: translateX(-50%); pointer-events: none; }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 36px; height: 36px; border-radius: 50%; background: var(--gold-l); color: #080908;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; pointer-events: none;
+    }
+    .ba-lbl { position: absolute; top: 12px; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; pointer-events: none; }
+    .ba-lbl.b { left: 12px; background: rgba(8,9,8,0.82); color: #ece8df; }
+    .ba-lbl.a { right: 12px; background: var(--gold-l); color: #080908; }
+    .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 4; }
+
+    .m-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    .m-title { font-family: var(--serif); font-size: 22px; color: #fff; margin-bottom: 5px; word-break: keep-all; }
+    .m-sub { font-size: 13px; color: var(--gold-l); margin-bottom: 10px; }
+    .m-desc { font-size: 13.5px; color: var(--dim); line-height: 1.75; word-break: keep-all; }
+    .m-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .m-tools span { font-size: 11px; color: var(--paper); border: 1px solid var(--line); padding: 2px 8px; border-radius: 4px; }
+    .m-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .recipe { background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 12.5px; color: var(--dim); line-height: 1.7; }
+    .recipe h4 { font-family: var(--disp); font-size: 10.5px; letter-spacing: 0.14em; color: var(--gold-l); margin-bottom: 7px; text-transform: uppercase; }
+    .recipe .r-meta { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 26px 4.5vw;
+      font-size: 12px; color: var(--muted); background: #060706;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: var(--dim); text-decoration: none; }
+    footer a:hover { color: var(--gold-l); }
+
+    /* TABLET & MOBILE */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .m-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .brand img { height: 28px; }
+      .brand-badge { display: none; }
+      .nav-btn:not(.primary) { display: none; }
+      .hero { padding: 80px 4vw 24px; }
+      .featured-hero { aspect-ratio: 4 / 3; }
+      .featured-overlay { left: 14px; right: 14px; bottom: 14px; }
+      .featured-sub { display: none; }
+      .featured-play { width: 42px; height: 42px; font-size: 14px; }
+      .filter-wrap { top: 55px; padding: 10px 4vw; }
+      .filter-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+      .search-box { width: 100%; }
+      main.gallery { padding: 20px 4vw 42px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+      .featured-hero { width: 100%; max-width: 100%; }
+      .nav-actions .nav-btn.primary { padding: 6px 10px; font-size: 11px; }
+      nav.top-nav { padding: 11px 4vw; }
+      .card-body { padding: 10px; gap: 3px; }
+      .card-title { font-size: 13px; }
+      .card-desc { font-size: 11px; }
+      .card-title {
+      font-size: 15.5px; font-weight: 700; color: #fff; line-height: 1.32;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .card-tag { font-size: 10px; padding: 1px 6px; }
+      .type-dot { width: 26px; height: 26px; font-size: 10px; right: 6px; bottom: 6px; }
+      .inline-cta { padding: 14px; flex-direction: column; align-items: flex-start; }
+      .horizon-grid { grid-template-columns: 1fr; gap: 20px; }
+      .final-cta { padding: 20px 16px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <a class="brand" href="index.html" aria-label="새미새론AI교육원">
+      <img src="assets/logo/wordmark_dark.png" alt="새미새론AI교육원">
+      <span class="brand-badge">SHOWCASE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">ABOUT</a></li>
+      <li><a href="index.html#education">EDUCATION</a></li>
+      <li><a href="showcase.html" class="active">SHOWCASE</a></li>
+      <li><a href="song.html">CM송</a></li>
+      <li><a href="campus.html">CAMPUS</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="index.html" class="nav-btn">메인 홈 ↗</a>
+      <a href="index.html#future" class="nav-btn primary">교육 문의</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-head">
+        <h1 class="hero-title">
+          AI를 도구로 활용해 보세요.<br>
+          <span>생활과 업무</span>가 확장됩니다.
+        </h1>
+      </div>
+
+      <button type="button" class="featured-hero" id="featuredHeroBtn" aria-label="대표 작품 보기">
+        <img id="featuredImg" src="assets/showcase/thumbs/cheongnok-40s.jpg" alt="청록화 · 깨어난 눈동자">
+        <div class="featured-scrim"></div>
+        <div class="featured-overlay">
+          <div>
+            <div class="featured-kicker">FEATURED · 대표 작업</div>
+            <div class="featured-title" id="featuredTitle">청록화 · 깨어난 눈동자 (40초)</div>
+            <div class="featured-sub" id="featuredSub">붓끝에서 깨어난 한지 속 비천과 선비의 시네마</div>
+          </div>
+          <span class="featured-play" aria-hidden="true">▶</span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- STICKY 4-GROUP FILTER + SEARCH -->
+  <div class="filter-wrap">
+    <div class="filter-bar">
+      <div class="tabs" id="filterTabs"></div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="작품·도구 검색">
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <main class="gallery">
+    <div class="container">
+      <div class="grid" id="cardsGrid"></div>
+      <div class="more-wrap" id="moreWrap" style="display:none;">
+        <button type="button" class="more-btn" id="moreBtn">더 보기</button>
+      </div>
+
+      <!-- NEXT HORIZON (compact) -->
+      <section class="horizon" aria-label="계속 열어가는 배움">
+        <div class="horizon-grid">
+          <div class="h-col">
+            <h2 class="h-title">법률 · 회계 · 언어 · 사회 · 철학</h2>
+            <p class="h-desc">어렵다고 미뤄두었던 분야도 AI와 묻고 대화하며 내 것으로 만듭니다.<br>내가 배우고 싶은 모든 것의 문턱을 낮춥니다.</p>
+            <div class="h-tags">
+              <span>법률·회계</span><span>언어·통번역</span><span>사회·철학</span>
+            </div>
+          </div>
+          <div class="h-col teal">
+            <h2 class="h-title">스마트 안경 · 웨어러블 AI</h2>
+            <p class="h-desc">MemoMind One 스마트 안경 실증과 미래 AI 인문학 강의를 준비합니다.<br>수령·개발 이후 이곳에 차례로 공개합니다.</p>
+            <div class="h-tags">
+              <span>MemoMind One</span><span>웨어러블 AI</span><span>미래 인문학</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="final-cta">
+        <p>더 나은 일, 더 여유롭고 행복한 하루. 다음 주인공은 여러분입니다.</p>
+        <div class="final-btns">
+          <a href="index.html#education" class="btn-outline">5대 교육 트랙 보기</a>
+          <a href="index.html#future" class="btn-gold">내 일·내 삶에 AI 더하기 ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2026 새미새론AI교육원. ALL RIGHTS RESERVED.</div>
+    <div style="display:flex; gap:14px;">
+      <a href="index.html">메인 홈</a>
+      <a href="song.html">CM송 &amp; 악보</a>
+      <a href="campus.html">온라인 캠퍼스</a>
+    </div>
+  </footer>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-bg" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <span class="m-badge" id="mVer"></span>
+          <span id="mCat"></span>
+          <span id="mDate"></span>
+        </div>
+        <button type="button" class="modal-x" id="mClose" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-scroll">
+        <div class="stage" id="mStage"></div>
+        <div class="m-grid">
+          <div>
+            <h2 class="m-title" id="mTitle"></h2>
+            <div class="m-sub" id="mSub"></div>
+            <p class="m-desc" id="mDesc"></p>
+            <div class="m-tools" id="mTools"></div>
+            <div class="m-actions" id="mActions"></div>
+          </div>
+          <div class="recipe">
+            <h4>제작 레시피</h4>
+            <div id="mRecipe"></div>
+            <div class="r-meta">
+              <div><strong>비용/방식:</strong> <span id="mCost"></span></div>
+              <div style="margin-top:4px;"><strong>선별 기준:</strong> <span id="mExcl"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GROUPS = [
+      { id: "all", label: "전체", cats: null },
+      { id: "video_ad", label: "영상·광고", cats: ["motion", "3d", "ad", "hybrid"] },
+      { id: "slides_doc", label: "슬라이드·문서", cats: ["slides", "data"] },
+      { id: "app_tool", label: "앱·도구", cats: ["dev"] },
+      { id: "music_book", label: "음악·출판", cats: ["music", "design"] }
+    ];
+
+    const PAGE_SIZE = 12;
+    let items = [];
+    let activeGroup = "all";
+    let searchTerm = "";
+    let visibleCount = PAGE_SIZE;
+
+    const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const shortLine = s => {
+      const t = String(s || "").trim();
+      return t.length > 30 ? t.slice(0, 29) + "…" : t;
+    };
+    const typeSym = t => t === "video" ? "▶" : t === "audio" ? "♪" : t === "compare" ? "⇄" : t === "interactive" ? "◈" : t === "gallery" ? "⊞" : "⤢";
+    const groupOf = it => (GROUPS.find(g => g.cats && g.cats.includes(it.category)) || { label: it.categoryLabel }).label;
+
+    const FEATURED_ORDER = [
+      "steam-giant", "keyboard-spring", "hybrid-hotteok", "hybrid-jeonbyeong",
+      "korea-climate-v5", "slide-html-deck", "slide-nb3-pptx", "dev-ted-core",
+      "dev-whisper-series", "semiseron-cm-ace", "wonju-love", "ai-riot-2027"
+    ];
+
+    function getFiltered() {
+      const g = GROUPS.find(x => x.id === activeGroup);
+      const q = searchTerm.trim().toLowerCase();
+      const base = items.filter(it => {
+        if (activeGroup === "all" && !q && items[0] && it.id === items[0].id) return false;
+        if (g && g.cats && !g.cats.includes(it.category)) return false;
+        if (!q) return true;
+        return [it.title, it.subtitle, it.categoryLabel, ...(it.tools || [])].join(" ").toLowerCase().includes(q);
+      });
+      if (activeGroup === "all" && !q) {
+        const rank = id => { const i = FEATURED_ORDER.indexOf(id); return i === -1 ? 999 : i; };
+        return [...base].sort((a, b) => rank(a.id) - rank(b.id));
+      }
+      return base;
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById("filterTabs");
+      wrap.innerHTML = GROUPS.map(g => {
+        const n = g.cats ? items.filter(it => g.cats.includes(it.category)).length : items.length;
+        return `<button type="button" class="tab ${activeGroup === g.id ? "active" : ""}" data-g="${g.id}">${esc(g.label)}<span class="cnt">${n}</span></button>`;
+      }).join("");
+      wrap.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeGroup = btn.dataset.g;
+          visibleCount = PAGE_SIZE;
+          renderTabs();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const list = getFiltered();
+      const shown = list.slice(0, visibleCount);
+      const grid = document.getElementById("cardsGrid");
+
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:48px 16px; color:var(--muted); border:1px dashed var(--line); border-radius:10px;">검색 결과가 없습니다.</div>`;
+        document.getElementById("moreWrap").style.display = "none";
+        return;
+      }
+
+      const cards = shown.map((it, idx) => {
+        const isLogo = it.thumb && it.thumb.includes("wordmark_dark");
+        const toolOne = (it.tools && it.tools[0]) ? it.tools[0] : groupOf(it);
+        const cardHtml = `
+          <article class="card" data-id="${esc(it.id)}" tabindex="0" role="button" aria-label="${esc(it.title)}">
+            <div class="thumb ${isLogo ? "logo" : ""}">
+              <img src="${esc(it.thumb)}" alt="${esc(it.title)}" loading="lazy">
+              <span class="type-dot" aria-hidden="true">${typeSym(it.type)}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${esc(it.title)}</h3>
+              <p class="card-desc">${esc(shortLine(it.subtitle))}</p>
+              <span class="card-tag">${esc(toolOne)}</span>
+            </div>
+          </article>`;
+        if (idx === 11) {
+          return cardHtml + `
+            <div class="inline-cta">
+              <p>이 작업들, 배우면 직접 만들 수 있습니다.</p>
+              <a href="index.html#future" class="btn-gold">교육 문의 ↗</a>
+            </div>`;
+        }
+        return cardHtml;
+      }).join("");
+
+      grid.innerHTML = cards;
+      grid.querySelectorAll(".card").forEach(c => {
+        const open = () => openById(c.dataset.id);
+        c.addEventListener("click", open);
+        c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      });
+
+      const remain = list.length - shown.length;
+      const moreWrap = document.getElementById("moreWrap");
+      if (remain > 0) {
+        moreWrap.style.display = "block";
+        document.getElementById("moreBtn").textContent = `더 보기 (${remain}편 남음)`;
+      } else {
+        moreWrap.style.display = "none";
+      }
+    }
+
+    function openById(id) {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+
+      document.getElementById("mVer").textContent = it.versionBadge || groupOf(it);
+      document.getElementById("mCat").textContent = it.categoryLabel || "";
+      document.getElementById("mDate").textContent = it.finalDate || "";
+      document.getElementById("mTitle").textContent = it.title;
+      document.getElementById("mSub").textContent = it.subtitle;
+      document.getElementById("mDesc").textContent = it.description;
+      document.getElementById("mRecipe").textContent = it.recipe;
+      document.getElementById("mCost").textContent = it.costBadge || "";
+      document.getElementById("mExcl").textContent = it.excludedVersions || "최신 최종본";
+      document.getElementById("mTools").innerHTML = (it.tools || []).map(t => `<span>${esc(t)}</span>`).join("");
+
+      const stage = document.getElementById("mStage");
+      stage.innerHTML = "";
+      if (it.type === "video") {
+        stage.innerHTML = `<video controls autoplay playsinline poster="${esc(it.thumb)}"><source src="${esc(it.src)}" type="video/mp4"></video>`;
+      } else if (it.type === "audio") {
+        stage.innerHTML = `<div class="audio-stage">
+          <div style="font-size:40px; color:var(--gold-l);">♪</div>
+          <div style="font-size:17px; font-weight:700; color:#fff; margin-top:6px;">${esc(it.title)}</div>
+          <div style="font-size:12.5px; color:var(--gold-l); margin-top:4px;">${esc(it.duration)} · ${esc(it.costBadge)}</div>
+          <audio controls autoplay src="${esc(it.src)}"></audio>
+        </div>`;
+      } else if (it.type === "compare") {
+        stage.innerHTML = `<div class="ba-wrap">
+          <img src="${esc(it.beforeSrc)}" alt="실사 원본">
+          <img class="ba-after" id="baAfter" src="${esc(it.afterSrc)}" alt="AI 접목 후">
+          <div class="ba-div" id="baDiv"></div>
+          <div class="ba-handle" id="baHandle">⇄</div>
+          <span class="ba-lbl b">폰카 실사</span>
+          <span class="ba-lbl a">+AI 접목</span>
+          <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="비교 슬라이더">
+        </div><div class="g-cap">← 막대를 좌우로 움직여 비교해 보세요 →</div>`;
+        const rng = stage.querySelector("#baRange");
+        rng.addEventListener("input", () => {
+          const v = rng.value;
+          stage.querySelector("#baAfter").style.clipPath = `inset(0 0 0 ${v}%)`;
+          stage.querySelector("#baDiv").style.left = v + "%";
+          stage.querySelector("#baHandle").style.left = v + "%";
+        });
+      } else if (it.type === "interactive") {
+        stage.innerHTML = `<iframe src="${esc(it.src)}" title="${esc(it.title)}"></iframe>`;
+      } else if (it.type === "gallery" && Array.isArray(it.gallery) && it.gallery.length) {
+        stage.innerHTML = `<img class="main-img" id="gMain" src="${esc(it.gallery[0].src)}" alt="${esc(it.gallery[0].caption)}">
+          <div class="g-cap" id="gCap">${esc(it.gallery[0].caption)}</div>
+          <div class="g-strip">${it.gallery.map((g, i) => `<img src="${esc(g.src)}" data-i="${i}" class="${i===0?"active":""}" alt="${esc(g.caption)}">`).join("")}</div>`;
+        stage.querySelectorAll(".g-strip img").forEach(th => {
+          th.addEventListener("click", () => {
+            const g = it.gallery[Number(th.dataset.i)];
+            stage.querySelector("#gMain").src = g.src;
+            stage.querySelector("#gCap").textContent = g.caption;
+            stage.querySelectorAll(".g-strip img").forEach(x => x.classList.remove("active"));
+            th.classList.add("active");
+          });
+        });
+      } else {
+        stage.innerHTML = `<img class="main-img" src="${esc(it.src)}" alt="${esc(it.title)}">`;
+      }
+
+      const actions = document.getElementById("mActions");
+      let act = `<a href="${esc(it.courseLink || "index.html#future")}" class="btn-gold">${esc(it.courseLabel || "교육 문의 ↗")}</a>`;
+      if (it.id === "semiseron-cm-ace") {
+        act = `<a href="song.html" class="btn-gold">가사·악보 보기 ↗</a><a href="index.html#future" class="btn-outline">교육 문의</a>`;
+      } else if (it.type === "interactive" || it.type === "image") {
+        act += `<a href="${esc(it.src)}" target="_blank" rel="noopener" class="btn-outline">원본 새 창 ↗</a>`;
+      }
+      actions.innerHTML = act;
+
+      document.getElementById("detailModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      const stage = document.getElementById("mStage");
+      stage.querySelectorAll("video, audio").forEach(m => { try { m.pause(); } catch(e) {} });
+      stage.innerHTML = "";
+      document.getElementById("detailModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("mClose").addEventListener("click", closeModal);
+    document.getElementById("detailModal").addEventListener("click", e => { if (e.target.id === "detailModal") closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    document.getElementById("searchInput").addEventListener("input", e => { searchTerm = e.target.value; visibleCount = PAGE_SIZE; renderGrid(); });
+    document.getElementById("moreBtn").addEventListener("click", () => { visibleCount += PAGE_SIZE; renderGrid(); });
+
+    fetch("assets/showcase/catalog.json")
+      .then(r => r.json())
+      .then(data => {
+        items = data.items || [];
+        const feat = items[0];
+        if (feat) {
+          document.getElementById("featuredImg").src = feat.thumb;
+          document.getElementById("featuredImg").alt = feat.title;
+          document.getElementById("featuredTitle").textContent = feat.title;
+          document.getElementById("featuredSub").textContent = shortLine(feat.subtitle);
+          document.getElementById("featuredHeroBtn").onclick = () => openById(feat.id);
+        }
+        renderTabs();
+        renderGrid();
+        const params = new URLSearchParams(window.location.search);
+        const item = params.get("item");
+        if (item) openById(item);
+      });
+  </script>
+</body>
+</html>
