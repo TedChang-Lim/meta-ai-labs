@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "note": "동일 시리즈의 수정본 중 가장 마지막 날짜·시간의 최종본만 선별해 수록했습니다.",
   "categories": [
     {
@@ -67,6 +67,33 @@
       "description": "2026년 12월 22일 아침 완성한 최신 실험 시네마입니다. 한지 위 붓질로 그린 눈동자에서 붉은 불꽃이 피어오르고, 모란과 비천 선녀의 궤적을 지나 선비와 마주하는 4컷을 하나의 호흡으로 이었습니다.",
       "recipe": "컷1(눈동자·붓질) → 컷2(한지 비천·모란) → 컷3·4(선비와 한복 요정 조우) 마지막 프레임 연결 생성 → 오디오 믹싱(38.9초)",
       "excludedVersions": "단일 테스트 클립(test2_korean_mural_apsara_360p) 제외, 통합 40초 최종본 수록",
+      "courseLink": "index.html#education",
+      "courseLabel": "AI 영상·스토리텔링 과정 보기"
+    },
+    {
+      "id": "twiggy-60s-kpop-50s",
+      "featured": false,
+      "category": "motion",
+      "categoryLabel": "모션 & 시네마",
+      "title": "트위기 60s · 비비드 K-POP (50초)",
+      "subtitle": "1960년대 모즈 패션 숏컷 캐릭터와 허스키 K-POP 보컬이 만난 5컷 통일 댄스 MV",
+      "type": "video",
+      "src": "assets/showcase/videos/twiggy-60s-kpop-50s.mp4",
+      "thumb": "assets/showcase/thumbs/twiggy-60s-kpop-50s.jpg",
+      "aspect": "16/9",
+      "duration": "00:50",
+      "finalDate": "2026-12-24 20:07",
+      "versionBadge": "최신작 (12/24)",
+      "costBadge": "Flow 0원·구독 크레딧 5컷",
+      "tools": [
+        "Google Flow",
+        "Flow Music (Lyria 4)",
+        "Nano Banana 3",
+        "FFmpeg"
+      ],
+      "description": "추가 유료 API 비용 없이 Google Flow 구독 자원만으로 음악(50초 · 48kHz 스테레오 한국어 보컬), 4면 캐릭터 시트, 비비드 팝아트 무대, 5컷 댄스 영상까지 전 과정을 통일 제작한 쇼케이스입니다. 캐릭터 시트 1장과 무대 배경 1장을 전 컷 소재로 고정해 얼굴·의상·무대 일관성을 끝까지 유지했습니다.",
+      "recipe": "Flow Music 50초 보컬 곡(Sixty Vibes, 128 BPM) → Nano Banana 3 캐릭터 4면 시트 & 팝아트 무대(2K·0크레딧) → Omni 1.2 Flash 720p 5컷(소재 2장 고정) → FFmpeg 비트 싱크 합본(50초·5.7MB 웹 최적화)",
+      "excludedVersions": "배경/소재 인덱스 불일치 테스트 컷 제외, 전 컷 동일 무대·화풍 통일 최종본 수록",
       "courseLink": "index.html#education",
       "courseLabel": "AI 영상·스토리텔링 과정 보기"
     },
