@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/logo/symbol_light.png">
+  <link rel="apple-touch-icon" href="assets/logo/symbol_light.png">
+  <title>AI 영상·스토리텔링 과정 | 새미새론AI교육원</title>
+  <meta name="description" content="0원으로 시작해, 81가지 카메라 문법으로 퀄리티를 3배 올리고, 프리비즈로 감독처럼 연출을 통제하는 새미새론AI교육원 AI 영상·스토리텔링 과정.">
+  <meta property="og:title" content="AI 영상·스토리텔링 과정 | 새미새론AI교육원">
+  <meta property="og:description" content="원데이 특강(2시간) · 중급 3반(8주, 공모전 응모) · 상급 프리비즈 과정 커리큘럼 안내.">
+  <meta property="og:image" content="assets/showcase/thumbs/twiggy-60s-kpop-50s.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080908;
+      --surface: #0f1210;
+      --card: #131614;
+      --paper: #ece8df;
+      --dim: #bebaaf;
+      --muted: #8c9088;
+      --gold: #c79a51;
+      --gold-l: #e5b974;
+      --teal: #14b8a6;
+      --line: rgba(236, 232, 223, 0.1);
+      --line-g: rgba(199, 154, 81, 0.34);
+      --serif: "Noto Serif KR", "Batang", serif;
+      --sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      --disp: "Outfit", "Inter", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--paper); }
+    body {
+      font-family: var(--sans);
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--paper);
+      overflow-x: hidden;
+    }
+    .container { max-width: 1180px; width: 100%; margin: 0 auto; }
+
+    /* NAV (matches showcase.html) */
+    nav.top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 4.5vw;
+      background: rgba(8, 9, 8, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .brand img { height: 34px; width: auto; display: block; }
+    .brand-badge {
+      font-family: var(--disp); font-size: 9px; letter-spacing: 0.16em; font-weight: 600;
+      color: var(--gold-l); border: 1px solid var(--line-g); padding: 2px 7px; border-radius: 3px;
+    }
+    .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
+    .nav-links a {
+      font-family: var(--disp); font-size: 11px; letter-spacing: 0.14em; white-space: nowrap;
+      color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-l); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-btn {
+      font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap;
+      padding: 7px 13px; border-radius: 4px;
+      color: var(--paper); border: 1px solid var(--line); transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--gold); color: var(--gold-l); }
+    .nav-btn.primary { background: var(--gold); color: #080908; border-color: var(--gold); font-weight: 700; }
+    .nav-btn.primary:hover { background: var(--gold-l); }
+
+    /* HERO */
+    header.hero {
+      padding: 108px 4.5vw 48px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(199, 154, 81, 0.14) 0%, transparent 62%);
+      border-bottom: 1px solid var(--line);
+    }
+    .crumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--muted); margin-bottom: 16px;
+    }
+    .crumb a { color: var(--gold-l); text-decoration: none; }
+    .crumb a:hover { text-decoration: underline; }
+    .eyebrow {
+      font-family: var(--disp); font-size: 11px; letter-spacing: 0.2em;
+      color: var(--gold-l); text-transform: uppercase; margin-bottom: 10px;
+    }
+    h1.hero-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4.4vw, 48px);
+      font-weight: 700; line-height: 1.28; color: #fff;
+      word-break: keep-all; margin-bottom: 16px;
+    }
+    h1.hero-title span { color: var(--gold-l); }
+    .hero-sub {
+      font-size: clamp(14.5px, 1.8vw, 17px); color: var(--dim);
+      max-width: 780px; word-break: keep-all; margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-gold {
+      background: var(--gold); color: #080908; text-decoration: none; border: none;
+      padding: 11px 22px; border-radius: 6px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.2s;
+    }
+    .btn-gold:hover { background: var(--gold-l); }
+    .btn-outline {
+      background: transparent; color: var(--paper); text-decoration: none;
+      padding: 11px 20px; border-radius: 6px; font-size: 13.5px; font-weight: 600;
+      border: 1px solid var(--line-g); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold-l); color: var(--gold-l); }
+
+    /* SECTIONS */
+    section.sec { padding: 52px 4.5vw; border-bottom: 1px solid var(--line); }
+    .sec-head { margin-bottom: 26px; }
+    .sec-title {
+      font-family: var(--serif); font-size: clamp(22px, 2.8vw, 30px);
+      color: #fff; font-weight: 700; word-break: keep-all; margin-bottom: 6px;
+    }
+    .sec-desc { font-size: 14px; color: var(--dim); word-break: keep-all; }
+
+    /* 3 PILLARS */
+    .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .pillar {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .pillar .num { font-family: var(--disp); font-size: 11px; letter-spacing: 0.16em; color: var(--gold-l); }
+    .pillar h3 { font-size: 17px; color: #fff; font-weight: 700; word-break: keep-all; }
+    .pillar p { font-size: 13.5px; color: var(--dim); word-break: keep-all; }
+    .pillar .gain {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
+      font-size: 12px; color: var(--gold-l); font-weight: 600;
+    }
+
+    /* TRACK TABS */
+    .track-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .t-tab {
+      background: transparent; border: 1px solid var(--line); color: var(--dim);
+      padding: 9px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; font-family: var(--sans); transition: all 0.18s;
+    }
+    .t-tab:hover { border-color: var(--gold); color: #fff; }
+    .t-tab.active { background: var(--gold); border-color: var(--gold); color: #080908; font-weight: 700; }
+
+    .track-panel { display: none; }
+    .track-panel.active { display: block; }
+    .track-meta {
+      background: rgba(199, 154, 81, 0.08); border: 1px solid var(--line-g);
+      border-radius: 10px; padding: 14px 18px; margin-bottom: 18px;
+      font-size: 13.5px; color: var(--paper); word-break: keep-all;
+    }
+    .track-meta strong { color: var(--gold-l); }
+
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+    table.curr { width: 100%; border-collapse: collapse; min-width: 680px; }
+    table.curr th, table.curr td {
+      padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--line);
+      font-size: 13px; vertical-align: top; word-break: keep-all;
+    }
+    table.curr th {
+      background: #0a0c0b; color: var(--gold-l); font-size: 11.5px;
+      letter-spacing: 0.08em; font-weight: 700; white-space: nowrap;
+    }
+    table.curr tr:last-child td { border-bottom: none; }
+    table.curr td.wk { color: var(--gold-l); font-weight: 700; white-space: nowrap; }
+    table.curr td.subj { color: #fff; font-weight: 600; white-space: nowrap; }
+    table.curr td.out { color: var(--teal); font-weight: 600; }
+
+    /* RESULT SHOWCASE CARDS */
+    .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .r-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .r-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .r-thumb { aspect-ratio: 16 / 9; background: #050605; overflow: hidden; position: relative; }
+    .r-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .r-play {
+      position: absolute; right: 10px; bottom: 10px; width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(8,9,8,0.82); color: var(--gold-l); border: 1px solid var(--line-g);
+      display: flex; align-items: center; justify-content: center; font-size: 12px;
+    }
+    .r-body { padding: 14px; }
+    .r-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .r-sub { font-size: 12.5px; color: var(--dim); }
+
+    /* POCKET CAMERA CARDS */
+    .cam-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .cam-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 14px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .cam-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cam-id { font-family: var(--disp); font-size: 11px; color: var(--gold-l); font-weight: 700; }
+    .cam-copy {
+      background: transparent; border: 1px solid var(--line-g); color: var(--gold-l);
+      border-radius: 4px; font-size: 11px; padding: 2px 8px; cursor: pointer; font-family: var(--sans);
+    }
+    .cam-copy:hover { background: var(--gold); color: #080908; font-weight: 700; }
+    .cam-name { font-size: 14px; color: #fff; font-weight: 700; }
+    .cam-use { font-size: 12px; color: var(--dim); line-height: 1.5; }
+    .cam-code {
+      margin-top: auto; background: #0a0c0b; border: 1px solid var(--line); border-radius: 6px;
+      padding: 8px 9px; font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px; color: #d6d3cb; line-height: 1.45;
+    }
+
+    /* FINAL CTA */
+    .cta-box {
+      padding: 28px 26px; border-radius: 12px; border: 1px solid var(--line-g);
+      background: linear-gradient(135deg, rgba(199,154,81,0.12), rgba(15,18,16,0.96));
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    .cta-box h3 { font-family: var(--serif); font-size: clamp(18px, 2.3vw, 24px); color: #fff; margin-bottom: 6px; }
+    .cta-box p { font-size: 13.5px; color: var(--dim); }
+
+    footer {
+      padding: 26px 4.5vw; font-size: 12px; color: var(--muted); background: #060706;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: var(--dim); text-decoration: none; }
+    footer a:hover { color: var(--gold-l); }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .pillars, .result-grid, .cam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .brand img { height: 28px; }
+      .brand-badge, .nav-btn:not(.primary) { display: none; }
+      header.hero { padding: 86px 4vw 34px; }
+      section.sec { padding: 36px 4vw; }
+      .pillars, .result-grid, .cam-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a class="brand" href="index.html" aria-label="새미새론AI교육원">
+      <img src="assets/logo/wordmark_dark.png" alt="새미새론AI교육원">
+      <span class="brand-badge">CURRICULUM</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">ABOUT</a></li>
+      <li><a href="index.html#education">EDUCATION</a></li>
+      <li><a href="showcase.html" class="active">SHOWCASE</a></li>
+      <li><a href="song.html">CM송</a></li>
+      <li><a href="campus.html">CAMPUS</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="showcase.html" class="nav-btn">← 쇼케이스</a>
+      <a href="index.html#future" class="nav-btn primary">수강·출강 문의</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="crumb">
+        <a href="showcase.html">SHOWCASE</a><span>/</span><span>AI 영상·스토리텔링 과정</span>
+      </div>
+      <div class="eyebrow">AI VIDEO &amp; STORYTELLING TRACK · TRACK 02</div>
+      <h1 class="hero-title">
+        0원으로 시작해,<br>
+        <span>카메라 문법으로 퀄리티를 3배</span> 올립니다.
+      </h1>
+      <p class="hero-sub">
+        툴 버튼만 누르는 강의가 아닙니다. <strong>30년 사진·영상 감독 임창식 원장</strong>의 실전 연출 공식에
+        <strong>Google Flow(0원 선검증) · 81가지 카메라 문법 · Blender 프리비즈</strong>를 결합해,
+        수업이 끝나면 실제로 상영·출품할 수 있는 나만의 AI 영상이 남습니다.
+      </p>
+      <div class="hero-actions">
+        <a href="#curriculum" class="btn-gold">커리큘럼 보기 ↓</a>
+        <a href="showcase.html" class="btn-outline">실제 결과물 쇼케이스 ↗</a>
+        <a href="index.html#future" class="btn-outline">기관·기업 출강 문의</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">새미새론AI교육원만의 3대 차별화 축</h2>
+        <p class="sec-desc">무작정 유료 결제부터 유도하지 않습니다. 기획과 연출을 먼저 고정하고, 꼭 필요한 컷에만 비용을 씁니다.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="num">PILLAR 01 · ZERO-COST START</div>
+          <h3>0원 진입 &amp; 선검증</h3>
+          <p>구글 Flow 스토리보드(무료·구독 크레딧)와 <strong>3지선다 인터랙티브 콘티</strong>로 기획과 초안을 먼저 검증해 크레딧 낭비를 원천 차단합니다.</p>
+          <div class="gain">→ 비용 부담 없이 첫 15~30초 영상 즉시 완성</div>
+        </article>
+        <article class="pillar">
+          <div class="num">PILLAR 02 · CAMERA GRAMMAR</div>
+          <h3>카메라 문법 81선 &amp; 4대 공식</h3>
+          <p>"영화처럼 멋지게" 같은 막연한 표현 대신 <strong>무브먼트 · 스피드 · 프레이밍 · 엔드</strong> 4요소 공식과 검증된 워킹 이름으로 연출을 설계합니다.</p>
+          <div class="gain">→ 같은 도구를 써도 컷 완성도 3배 상승</div>
+        </article>
+        <article class="pillar">
+          <div class="num">PILLAR 03 · DIRECTOR CONTROL</div>
+          <h3>시트 고정 &amp; 프리비즈 통제</h3>
+          <p>캐릭터·무대 소재 고정으로 일관성을 잡고, 상급 과정에서는 <strong>Blender 회색 상자 프리비즈</strong>로 동선과 타이밍을 100% 감독처럼 통제합니다.</p>
+          <div class="gain">→ 랜덤 뽑기가 아닌 의도대로 나오는 제작</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="curriculum">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">단계별 교육 커리큘럼</h2>
+        <p class="sec-desc">왕초보 2시간 원데이 특강부터 공모전 실제 응모까지 이어지는 8주 중급반, 감독급 상급 과정까지 구성되어 있습니다.</p>
+      </div>
+
+      <div class="track-tabs" role="tablist">
+        <button type="button" class="t-tab active" data-target="t-8week">중급 3반 (8주 · 공모전)</button>
+        <button type="button" class="t-tab" data-target="t-oneday">원데이 특강 (2시간 · 0원)</button>
+        <button type="button" class="t-tab" data-target="t-adv">상급 과정 (프리비즈 · 사업화)</button>
+      </div>
+
+      <div class="track-panel active" id="t-8week">
+        <div class="track-meta">
+          <strong>운영 기준:</strong> 8주 · 주 1회 2시간 · 월 10만 원(2개월 20만 원 완납, 도구 구독 별도) &nbsp;|&nbsp;
+          <strong>공통 미션:</strong> 8주차 실제 공모전 응모 완료 화면 확인
+        </div>
+        <div class="tbl-wrap">
+          <table class="curr">
+            <thead>
+              <tr><th>주차</th><th>주제</th><th>핵심 내용 · 실습</th><th>활용 도구·자료</th><th>주차 결과물</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="wk">1주차</td><td class="subj">막막함 탈출 &amp; 첫 3초 훅</td><td>AI 영상 실패 원인, 3지선다 콘티 기획, 비용 폭탄 방어 원칙</td><td>3지선다 프롬프트</td><td class="out">15~30초 아이디어 콘티</td></tr>
+              <tr><td class="wk">2주차</td><td class="subj">0원 원스톱 스토리보드</td><td>원고 자동 분리(장면·대사·행동), 캐릭터·배경·소품 에셋 고정</td><td>Google Flow 스토리보드</td><td class="out">고정 에셋 + 컷 이미지</td></tr>
+              <tr><td class="wk">3주차</td><td class="subj">카메라 문법 I (샷·앵글)</td><td>샷 사이즈 9종(#01~#09), 앵글 7종(#10~#16), 감정선·스케일 설계</td><td>81 사전 · 포켓 카드 24선</td><td class="out">6~8컷 샷리스트 표</td></tr>
+              <tr><td class="wk">4주차</td><td class="subj">카메라 문법 II (무빙·4공식)</td><td>이동·회전·줌(#17~#43), 한 컷 1무빙, 지시문 분리·엔드 명시</td><td>81 사전 · 비포/애프터</td><td class="out">컷별 영문 프롬프트 세트</td></tr>
+              <tr><td class="wk">5주차</td><td class="subj">영상 생성 실전 (I2V)</td><td>소재 고정 다중 컷 생성, 컷 길이 설계, 불량 컷 재생성 판단</td><td>Google Flow · Kling</td><td class="out">원본 클립 6~9개 확보</td></tr>
+              <tr><td class="wk">6주차</td><td class="subj">렌즈·임팩트 &amp; 일관성 보정</td><td>렌즈 화각·효과(#44~#60), 액션 기법(#61~#81), 인물·배경 톤 통일</td><td>81 사전 · 다각도 시트</td><td class="out">보정 완료 핵심 컷 교체본</td></tr>
+              <tr><td class="wk">7주차</td><td class="subj">오디오 일관성 &amp; 리듬 편집</td><td>Flow Music/Suno 비트 설계, 보이스·효과음 톤 고정, 컷 편집·자막</td><td>Flow Music · FFmpeg · CapCut</td><td class="out">45초~1분 출품작 최종본</td></tr>
+              <tr><td class="wk">8주차</td><td class="subj">시사회 &amp; 공모전 실제 응모</td><td>팀별 3분 상영·피드백, 제출 규격 점검, 실제 공모전 접수</td><td>공모전 접수 페이지</td><td class="out">공모전 응모 완료 증빙</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="track-panel" id="t-oneday">
+        <div class="track-meta">
+          <strong>기관·지자체·입문 홍보용:</strong> 120분 만에 왕초보가 추가 결제 없이 <strong>나만의 15초 AI 영상 1편</strong>을 완성해 가져가는 실습형 특강
+        </div>
+        <div class="tbl-wrap">
+          <table class="curr">
+            <thead>
+              <tr><th>시간</th><th>단계</th><th>진행 내용</th><th>강의 포인트</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="wk">00~15분</td><td class="subj">오프닝 &amp; 인식 전환</td><td>비포/애프터 시연(정보 0개 vs 4대 공식), 가성비 로드맵 안내</td><td class="out">5분 만에 퀄리티 차이 체감</td></tr>
+              <tr><td class="wk">15~35분</td><td class="subj">3지선다 콘티 기획</td><td>질문 3번 답해 첫 장면·카메라·마지막 컷 확정</td><td class="out">기획 막막함 완전 제거</td></tr>
+              <tr><td class="wk">35~65분</td><td class="subj">Flow 스토리보드 실습</td><td>원고 분리 → 캐릭터·배경·소품 생성 → 미디어 관리</td><td class="out">무료 툴 원스톱 체험</td></tr>
+              <tr><td class="wk">65~75분</td><td class="subj">휴식 · 점검</td><td>질의응답 및 계정·프로젝트 상태 점검</td><td class="out">낙오자 0명 유지</td></tr>
+              <tr><td class="wk">75~100분</td><td class="subj">카메라 4공식 &amp; 영상화</td><td>포켓 카드 24선 중 3개 골라 한 컷 1무빙 클립 3개 생성</td><td class="out">체감 퀄리티 점프 구간</td></tr>
+              <tr><td class="wk">100~120분</td><td class="subj">미니 시사회 &amp; 마무리</td><td>15초 조립 상영, 포켓 카드 배포, 8주 중급반 안내</td><td class="out">첫 완성 성취감 확보</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="track-panel" id="t-adv">
+        <div class="track-meta">
+          <strong>상지대 평생교육원 연계 · 실전 제작자:</strong> 공모전 수상작·지자체 홍보 영상·브랜드 필름을 수주·제작하는 <strong>감독급 연출 통제 파이프라인</strong>
+        </div>
+        <div class="tbl-wrap">
+          <table class="curr">
+            <thead>
+              <tr><th>모듈</th><th>핵심 주제</th><th>실습 · 파이프라인</th><th>최종 산출물</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="wk">모듈 1</td><td class="subj">프리비즈 연출 설계</td><td>Blender 회색 상자 콘티 제작, 카메라 동선·2~4초 컷 타이밍 사전 검증</td><td class="out">30초 11컷 프리비즈 영상</td></tr>
+              <tr><td class="wk">모듈 2</td><td class="subj">고화질 하이브리드 출력</td><td>기준 이미지 + 프리비즈 → HappyWan / Kling 4.5 / MAGI-2 핵심 컷 투입</td><td class="out">1080p 시네마틱 홍보 영상</td></tr>
+              <tr><td class="wk">모듈 3</td><td class="subj">편집 · 사운드 · 저작권</td><td>오디오 일관성, 색보정, 자막·로고·AI 생성 표시 및 라이선스 점검</td><td class="out">공모전·납품 마스터본</td></tr>
+              <tr><td class="wk">모듈 4</td><td class="subj">수익화 · 포트폴리오 확장</td><td>지자체 홍보 MV·전자책 연계, 쇼츠 선검증 후 롱폼 확장 전략</td><td class="out">출품·제안 포트폴리오 팩</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">실제 제작 결과물 예시</h2>
+        <p class="sec-desc">카드를 클릭하면 쇼케이스에서 바로 영상을 재생하고 제작 레시피를 확인하실 수 있습니다.</p>
+      </div>
+      <div class="result-grid">
+        <a class="r-card" href="showcase.html?item=twiggy-60s-kpop-50s">
+          <div class="r-thumb">
+            <img src="assets/showcase/thumbs/twiggy-60s-kpop-50s.jpg" alt="트위기 60s 비비드 K-POP">
+            <span class="r-play">▶</span>
+          </div>
+          <div class="r-body">
+            <div class="r-title">트위기 60s · 비비드 K-POP (50초)</div>
+            <div class="r-sub"><strong>제작 레시피:</strong> Flow Music 50초 보컬 → Nano Banana 3 4면 시트 &amp; 팝아트 무대(0크레딧) → Omni 1.2 720p 5컷(소재 2장 고정) → FFmpeg 비트 합본</div>
+          </div>
+        </a>
+        <a class="r-card" href="showcase.html?item=cheongnok-40s">
+          <div class="r-thumb">
+            <img src="assets/showcase/thumbs/cheongnok-40s.jpg" alt="청록화 깨어난 눈동자">
+            <span class="r-play">▶</span>
+          </div>
+          <div class="r-body">
+            <div class="r-title">청록화 · 깨어난 눈동자 (40초)</div>
+            <div class="r-sub"><strong>제작 레시피:</strong> 컷1(눈동자·붓질) → 컷2(한지 비천·모란) → 컷3·4(선비와 한복 요정) 마지막 프레임 연결 생성 → 오디오 믹싱(38.9초)</div>
+          </div>
+        </a>
+        <a class="r-card" href="showcase.html?item=cel-anime-90s">
+          <div class="r-thumb">
+            <img src="assets/showcase/thumbs/cel-anime-90s.jpg" alt="90년대 셀 애니메이션 테스트">
+            <span class="r-play">▶</span>
+          </div>
+          <div class="r-body">
+            <div class="r-title">90년대 셀 애니메이션 테스트 (10초)</div>
+            <div class="r-sub"><strong>제작 레시피:</strong> Google Flow 90년대 셀 애니 화풍 고정 → 붉은 보름달·대관람차 옥상 러닝 단일 컷 스타일 실험</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pocket">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">수업 핵심 미리보기 · 카메라 워킹 포켓 카드 (대표 9선)</h2>
+        <p class="sec-desc">실제 81가지 카메라 문법 사전 중 가장 자주 쓰는 대표 기법입니다. 버튼을 눌러 바로 복사해 테스트해 보세요.</p>
+      </div>
+      <div class="cam-grid" id="camGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="border-bottom:none;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h3>내 사업 · 내 기관 · 내 이야기에 AI 영상을 더해 보세요.</h3>
+          <p>정규 8주 과정 수강 신청 및 지자체·학교·기업 맞춤 2시간 원데이 특강 문의: <strong>contact@semiseron.kr</strong></p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="showcase.html" class="btn-outline">전체 쇼케이스 보기</a>
+          <a href="index.html#future" class="btn-gold">수강 · 출강 상담 신청 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 새미새론AI교육원. ALL RIGHTS RESERVED.</div>
+    <div style="display:flex; gap:14px;">
+      <a href="index.html">메인 홈</a>
+      <a href="showcase.html">SHOWCASE</a>
+      <a href="campus.html">온라인 캠퍼스</a>
+    </div>
+  </footer>
+
+  <script>
+    // Track tabs
+    document.querySelectorAll('.t-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.t-tab').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.track-panel').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+
+    // Pocket camera prompt cards (exact excerpts from ai-video-camera-prompts-81)
+    const CAMS = [
+      { id: '#01', name: '익스트림 롱샷 (ELS)', use: '장소와 거대한 스케일을 첫 컷에서 제시할 때', p: 'Extreme long shot: the subject is a tiny figure in a vast environment, the location dominates the frame and establishes scale.' },
+      { id: '#09', name: '익스트림 클로즈업 (ECU)', use: '눈·입술·핑거스냅 등 핵심 디테일에 강하게 집중할 때', p: 'Extreme close-up: a single detail such as the eyes or lips fills the entire frame.' },
+      { id: '#21', name: '풀백 리빌', use: '디테일에서 뒤로 빠지며 전체 반전 상황을 공개하는 훅', p: 'Pull-back reveal: starting tight on a detail, the camera pulls back to reveal the larger, surprising context.' },
+      { id: '#18', name: '달리 인', use: '줌이 아닌 카메라 물리 전진으로 몰입감을 높일 때', p: 'Dolly in: the camera physically glides forward on a track toward the subject, smooth and steady, perspective shifts naturally (not a zoom).' },
+      { id: '#34', name: '아크샷', use: '주인공 중심으로 반원 회전하며 코러스·하이라이트 강조', p: 'Arc shot: the camera circles around the subject in a smooth half-orbit, keeping them centered as the background rotates behind.' },
+      { id: '#32', name: '휩 팬', use: '빠른 모션블러 회전으로 다음 장면으로 경쾌하게 전환', p: 'Whip pan: the camera snaps sideways extremely fast, the frame smears into motion blur, then lands on the new subject.' },
+      { id: '#54', name: '틸트 시프트', use: '실제 풍경을 아기자기한 미니어처 디오라마처럼 표현', p: 'Tilt-shift lens: a thin, angled plane of focus with blurred top and bottom, the real scene looks like a miniature model.' },
+      { id: '#48', name: '85mm 인물 렌즈', use: '예쁜 얼굴 비율과 크리미한 배경 흐림(보케)을 만들 때', p: 'Shot on an 85mm portrait lens: flattering facial proportions, shallow depth of field with creamy bokeh.' },
+      { id: '#61', name: '히어로 랜딩', use: '위에서 떨어져 로우 앵글 착지 + 먼지 폭발 임팩트', p: 'Hero landing: the character drops from above and lands in a crouch toward camera, low angle, dust and debris burst on impact.' }
+    ];
+
+    const grid = document.getElementById('camGrid');
+    grid.innerHTML = CAMS.map((c, idx) => `
+      <article class="cam-card">
+        <div class="cam-top">
+          <span class="cam-id">${c.id}</span>
+          <button type="button" class="cam-copy" data-i="${idx}">복사</button>
+        </div>
+        <div class="cam-name">${c.name}</div>
+        <div class="cam-use">${c.use}</div>
+        <div class="cam-code">${c.p}</div>
+      </article>
+    `).join('');
+
+    grid.querySelectorAll('.cam-copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = CAMS[Number(btn.dataset.i)].p;
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = '복사됨 ✓';
+          setTimeout(() => btn.textContent = orig, 1400);
+        } catch {
+          btn.textContent = '선택 복사';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -67,7 +67,7 @@
       "description": "2026년 12월 22일 아침 완성한 최신 실험 시네마입니다. 한지 위 붓질로 그린 눈동자에서 붉은 불꽃이 피어오르고, 모란과 비천 선녀의 궤적을 지나 선비와 마주하는 4컷을 하나의 호흡으로 이었습니다.",
       "recipe": "컷1(눈동자·붓질) → 컷2(한지 비천·모란) → 컷3·4(선비와 한복 요정 조우) 마지막 프레임 연결 생성 → 오디오 믹싱(38.9초)",
       "excludedVersions": "단일 테스트 클립(test2_korean_mural_apsara_360p) 제외, 통합 40초 최종본 수록",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "AI 영상·스토리텔링 과정 보기"
     },
     {
@@ -94,7 +94,7 @@
       "description": "추가 유료 API 비용 없이 Google Flow 구독 자원만으로 음악(50초 · 48kHz 스테레오 한국어 보컬), 4면 캐릭터 시트, 비비드 팝아트 무대, 5컷 댄스 영상까지 전 과정을 통일 제작한 쇼케이스입니다. 캐릭터 시트 1장과 무대 배경 1장을 전 컷 소재로 고정해 얼굴·의상·무대 일관성을 끝까지 유지했습니다.",
       "recipe": "Flow Music 50초 보컬 곡(Sixty Vibes, 128 BPM) → Nano Banana 3 캐릭터 4면 시트 & 팝아트 무대(2K·0크레딧) → Omni 1.2 Flash 720p 5컷(소재 2장 고정) → FFmpeg 비트 싱크 합본(50초·5.7MB 웹 최적화)",
       "excludedVersions": "배경/소재 인덱스 불일치 테스트 컷 제외, 전 컷 동일 무대·화풍 통일 최종본 수록",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "AI 영상·스토리텔링 과정 보기"
     },
     {
@@ -120,7 +120,7 @@
       "description": "어젯밤(12월 21일) 한국화 시네마와 함께 테스트한 90년대 일본 셀 애니메이션 감성의 10초 실험작입니다. AI를 도구로 쓰면 화풍과 시대감까지 자유롭게 오갈 수 있음을 보여줍니다.",
       "recipe": "레트로 셀 애니 질감·조명 프롬프트 설계 → 카메라 추격 연출 → 10초 시퀀스 생성",
       "excludedVersions": "단일 최신본",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "AI 영상 스타일 실험 과정"
     },
     {
@@ -146,7 +146,7 @@
       "description": "원주영상공모전에 출품한 5분 단편 중 핵심 4장면만 골라 24초 하이라이트로 싹 지나가게 구성했습니다. (원본 4분 59초)",
       "recipe": "원주 명소 촬영·스토리 구성 → AI 보조 컷 및 색감 통합 → 4분 59초 본편 중 24초(4×6초) 하이라이트 발췌",
       "excludedVersions": "200MB 압축본/초판(08-06 01:30) 제외, 15:06 공모전 최종 제출본 기준",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "지자체·지역 홍보 영상 문의"
     },
     {
@@ -172,7 +172,7 @@
       "description": "원주 특산물인 치악산 복숭아를 경쾌하고 맛깔나게 담아낸 58초 세로형 공모전 출품작입니다. 지역 특산물·농가·소상공인 릴스 홍보에 바로 응용할 수 있는 구성입니다.",
       "recipe": "지역 특산물 콘셉트 기획 → 세로 9:16 컷 생성·편집 → 자막/리듬 컷 완성",
       "excludedVersions": "초판(08-06 01:34) 제외, 15:02 공모전 최종 제출본 채택",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "지역 홍보·숏폼 제작 과정"
     },
     {
@@ -198,7 +198,7 @@
       "description": "우주선 조종석에서 주방으로 이어지는 상상을 직접 출연해 구현한 59초 SF 단편입니다. 내 얼굴과 스토리를 AI 세계관에 녹여내는 퍼스널 브랜딩 영상의 재미를 보여줍니다.",
       "recipe": "본인 레퍼런스 확보 → SF/주방 대비 컷 연출 → 59초 시퀀스 마스터링",
       "excludedVersions": "단일 완성본",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "퍼스널 브랜딩·AI 영화 과정"
     },
     {
@@ -224,7 +224,7 @@
       "description": "극장 예고편 톤으로 빗속의 인물과 서사적 긴장감을 쌓아 올린 98초 티저 v4 최종본입니다. (웹 빠른 재생용 45초 프리뷰 수록)",
       "recipe": "세계관·캐릭터 설정 → 액션/대사 클립 생성 → 98초 티저 리듬 편집",
       "excludedVersions": "v3(21:07), v2(20:39), 초판(20:38), 개별 클립 제외",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "AI 시네마·예고편 제작 과정"
     },
     {
@@ -250,7 +250,7 @@
       "description": "수억 원짜리 재난 CG 없이도 머릿속의 판타지 장면을 30초 시네마 컷으로 시각화할 수 있음을 보여준 VFX 실험작입니다.",
       "recipe": "해변 뒷모습·쓰나미 원경 콘셉트 → 연속 카메라 연출 → 30초 편집",
       "excludedVersions": "단일 완성본",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "AI VFX·영상 제작 과정"
     },
     {
@@ -276,7 +276,7 @@
       "description": "거대한 증기 거인의 문열림, 내부 기계 구조, 증기 입자와 발걸음 사운드까지 단계별로 반복 개선해 완성한 최종 출품판입니다. 비싼 스튜디오 없이도 1인이 연출·모션·사운드를 통합할 수 있음을 보여줍니다.",
       "recipe": "시나리오/샷리스트 설계 → HTML·Three.js 코드 모션 렌더링 → 로컬 ACE-Step(ACE Music) 배경음 작곡 → 문열림·증기·발소리 SFX 동기화 → 1080p 마스터링",
       "excludedVersions": "초판(01:24), 음악판(13:39), 중간 A2~A7/D2~D6 버전 제외",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "AI 영상·모션 실전 트랙 보기"
     },
     {
@@ -302,7 +302,7 @@
       "description": "무채색 와이어프레임 키보드 공간에 따뜻한 봄의 건축과 빛이 피어나는 과정을 그린 3D 컨셉 영상입니다. 앵커 프레임으로 일관성을 고정하고 AI 음악을 결합해 영화 같은 호흡을 구현했습니다.",
       "recipe": "4단계 앵커 이미지 고정 → Google Flow 클립 연결 생성 → 타이틀 오버레이 합성 → AI 오리지널 봄 테마 스코어 마스터링",
       "excludedVersions": "v4 구음악본(22:45), v3 360p, v2 360p, 러프컷 제외",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "3D·시네마 제작 과정 보기"
     },
     {
@@ -721,7 +721,7 @@
       "description": "매번 비싼 생성형 비디오 크레딧을 쓰지 않고도, 정지 이미지 한 장에 시간대별 광원 변화와 차량 궤적·노을 그라데이션을 코드로 입혀 15초 타임랩스를 구현한 가성비 실증작입니다.",
       "recipe": "노을 서울 빈 도로 베이스 이미지 1장 → Python 프레임별 노출·색온도·빛 궤적 연산 → 15초 앰비언트 오디오 합성 → 1080p 인코딩",
       "excludedVersions": "단일 최종본",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "저비용 AI 실무 과정 보기"
     },
     {
@@ -747,7 +747,7 @@
       "description": "기계적인 대칭과 매끈함 속에서 인간다움을 되찾는 메시지를 담은 48초 모션 필름입니다. 새미새론AI교육원의 철학('AI는 도구, 주인공은 사람')을 영상으로 압축했습니다.",
       "recipe": "3막 서사·키프레임 설계 → 한지/찢어진 종이 질감 컷아웃 아트 제작 → HTML 타임라인 모션 렌더링 → Flow 배경음악 믹싱",
       "excludedVersions": "v2(12-17 23:01), v1(12-17 16:59) 제외",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "AI 리터러시·스토리텔링 과정"
     },
     {
@@ -877,7 +877,7 @@
       "description": "우주인·유니콘·어색한 손가락 등 AI 광고의 흔한 실수를 위트 있게 풀어내고 진정성 있는 메시지로 반전을 준 30초 메타 광고입니다.",
       "recipe": "7컷 앵커 이미지 생성 → 컷별 클립 생성(회의·SF·유니콘·진심) → 타이밍 편집 + 엔드카드/차임 합성",
       "excludedVersions": "개별 클립 제외, 통합 최종본 수록",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "AI 마케팅·CF 제작 과정"
     },
     {
@@ -903,7 +903,7 @@
       "description": "한국의 24절기를 하나하나 내레이션과 움직이는 이미지로 풀어낸 총 4분 7초짜리 교육 다큐멘터리입니다. 웹 빠른 재생을 위해 35초 하이라이트로 수록했습니다.",
       "recipe": "24절기 원고·내레이션 개별 합성 → 절기 시퀀스 모션화 → 4분 통합 마스터링",
       "excludedVersions": "v2(10-31 16:16), 초판(10-31 13:54) 제외",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "문화·교육 다큐 제작 과정"
     },
     {
@@ -929,7 +929,7 @@
       "description": "조선시대 민화 '책가도'의 다중 시점을 브라우저 3D 오브젝트와 카메라 무빙으로 살려낸 한국형 디지털 헤리티지 모션 작품입니다.",
       "recipe": "HTML/Three.js 책가도 서가 프로시저럴 모델링 → 프레임 시퀀스 캡처 → 사운드 동기화",
       "excludedVersions": "중간 캡처본 제외",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "K-컬처 3D 웹 모션 과정"
     },
     {
@@ -955,7 +955,7 @@
       "description": "전통 단청의 오방색 기하학 패턴을 3D 공간에서 역동적으로 조립하고 회전시키는 브랜드/전시용 모션 그래픽입니다.",
       "recipe": "단청 컬러 팔레트·문양 알고리즘 → Three.js 카메라 워크 → 17.8초 영상 렌더링",
       "excludedVersions": "단청_3D_최종(16:27), 단청_3D_17초(16:19) 제외 — 타임스탬프 최신 v2 채택",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "K-컬처 3D 웹 모션 과정"
     },
     {
@@ -981,7 +981,7 @@
       "description": "한글의 과학적 제자 원리(초성·중성·종성 결합)를 입체 타이포그래피 애니메이션으로 시각화한 교육·브랜딩 영상입니다.",
       "recipe": "자모 3D 블록 지오메트리 설계 → 순차 조립 타임라인 → 영상·오디오 인코딩",
       "excludedVersions": "중간 그리드 테스트본 제외",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "브랜드 모션 디자인 과정"
     },
     {
@@ -1007,7 +1007,7 @@
       "description": "새미새론AI교육원의 시그니처 다크·골드 톤과 기하학 구조를 브라우저 코드만으로 3D 브랜드 인트로로 구현했습니다.",
       "recipe": "브랜드 로고/컬러 수치화 → 3D 씬 구축 및 조명 연출 → 영상·사운드 마스터링",
       "excludedVersions": "단일 최종본",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "브랜드 AI 디자인 과정"
     },
     {
@@ -1033,7 +1033,7 @@
       "description": "소상공인·프랜차이즈 홍보에 바로 적용할 수 있도록 실제 특강 회차에서 처음부터 끝까지 시연하며 완성한 15초 CF 예시입니다.",
       "recipe": "콘셉트 4컷 설계 → 클립 생성(kch1~kch4) → 리듬 편집 및 카피 삽입",
       "excludedVersions": "개별 컷 파일 제외, 완성본만 수록",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "소상공인 AI 홍보 영상 과정"
     },
     {
@@ -1059,7 +1059,7 @@
       "description": "고가 스튜디오 수중/슬로우모션 촬영 없이도 AI만으로 상업 음료 광고의 청량감과 속도감을 구현할 수 있음을 보여줍니다.",
       "recipe": "음료 히어로 컷 기획 → 4개 시퀀스(cf1~cf4) 생성 → 15초 마스터 편집",
       "excludedVersions": "개별 컷 파일 제외, 완성본만 수록",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "소상공인 AI 홍보 영상 과정"
     },
     {
@@ -1085,7 +1085,7 @@
       "description": "지역 서점·문화공간·유튜브 쇼츠에 딱 맞는 감성적인 종이 입체(페이퍼크래프트) 세로형 영상 제작 사례입니다.",
       "recipe": "한옥 서점 레이어 설계 → paper-motion.js 애니메이션 → 세로형 8초 렌더링",
       "excludedVersions": "단일 최종본",
-      "courseLink": "index.html#education",
+      "courseLink": "course-ai-video.html",
       "courseLabel": "유튜브 쇼츠 자동화 과정"
     },
     {
