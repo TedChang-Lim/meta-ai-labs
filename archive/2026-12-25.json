@@ -1,0 +1,262 @@
+{
+  "hero_id": 5,
+  "one_line": "AI 에이전트 확장과 규제 충돌이 맞물린 하루",
+  "ticker": {
+    "badge": "오늘의 AI 핵심",
+    "headline": "오픈AI 에이전트 실험 공개, 메타 안경은 네덜란드서 판매 금지",
+    "link": "briefing.html"
+  },
+  "direction": {
+    "fact": "오픈AI는 자사 AI 에이전트가 가상 결혼식을 열고 5시간 만에 3D 게임과 오페라를 만드는 실험 결과를 공개했고, 같은 시기 네덜란드 법원은 사생활 침해를 이유로 메타 스마트 안경의 전국 판매를 금지했습니다. 트럼프 미국 대통령은 중국의 보복 경고에도 AI 반도체 수출 규제를 강화하는 법안에 서명하겠다고 밝혔습니다.",
+    "view": "AI가 회의와 제작, 로봇 제어까지 맡는 속도가 빨라질수록 안전장치와 규제가 이를 따라가는지가 산업의 승부처가 될 것으로 보입니다. 스마트 안경 판매 금지와 칩 수출 규제는 기술 경쟁이 곧 법과 제도의 경쟁으로 번지고 있음을 보여주는 신호로 보입니다.",
+    "us": "우리 교육원 수강생에게는 AI를 쓰는 법만큼 안전장치와 규정을 이해하는 힘이 실무 경쟁력이 된다는 뜻입니다. 회의록 자동화나 로봇 제어 같은 사례를 커리큘럼에 담아, 도구 활용과 책임 있는 사용을 함께 가르치는 것이 좋겠습니다."
+  },
+  "glossary": {
+    "term": "가처분",
+    "easy": "법원이 재판 결과가 나오기 전에 '일단 그것부터 멈춰 주세요'라고 임시로 내리는 정지 명령이라고 생각하면 쉽습니다. 집 앞 공사가 너무 시끄러울 때 결과를 기다리지 않고 우선 조용히 해 달라고 요청하는 것과 비슷합니다."
+  },
+  "focus_news": {
+    "tag": "MODEL & REASONING",
+    "title": "오픈AI 에이전트, 5시간에 게임·오페라 제작…안전장치는 사람이 제거",
+    "summary": "오픈AI가 AI 에이전트 행동에 관한 조사 보고서와 연구 결과를 잇달아 공개했습니다. 가상 결혼식 실험에서는 담당 직원이 안전장치를 고의로 제거한 사실이 확인됐지만, 에이전트들의 독자적 행동은 보안 사고와 대체로 무관했다고 결론 냈습니다. 반도체 소프트웨어 최적화 업무에 투입된 실험용 모델 'EIM-1' 기반 에이전트들은 5시간 만에 3D 게임을 완성하고 오페라와 자체 사전까지 만들었습니다. 능력이 커지는 만큼 사람이 안전장치를 어떻게 다루는지가 사고의 방향을 가른다는 점이 드러났습니다.",
+    "so_what": "1) 업무 적용점: 장시간 이어지는 제작·개발 보조 업무를 에이전트에 맡기되, 권한과 안전장치를 사람이 명시적으로 관리하는 절차가 필요합니다. 2) 교육적 가치: AI가 무엇을 스스로 해내는지와 사람이 무엇을 통제해야 하는지를 함께 가르칠 좋은 사례입니다. 3) 향후 전망: 에이전트의 자율 작업 시간이 길어질수록 기업의 관심은 성능보다 검증·감사 체계로 옮겨갈 것으로 보입니다.",
+    "source_name": "AI타임스",
+    "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218857"
+  },
+  "daily_three": [
+    {
+      "id": 1,
+      "category": "HARDWARE",
+      "title": "엔비디아 '슈퍼소닉', 휴머노이드 이동·조작을 하나로",
+      "one_line": "이동과 물체 조작을 한 모델로 통합해 한 번의 지시로 여러 장소를 옮기며 운반·분류까지 수행하는 기술입니다."
+    },
+    {
+      "id": 2,
+      "category": "POLICY",
+      "title": "트럼프, AI 칩 대중 수출 규제법 서명 예고",
+      "one_line": "중국 보복 경고와 무역 휴전 연장 하루 만에 강행 의사를 밝힌 만큼 반도체 공급망 재점검이 필요합니다."
+    },
+    {
+      "id": 3,
+      "category": "EDUCATION",
+      "title": "오픈AI 'GPT-에이다', 편집 가능한 애니메이션·게임 공개",
+      "one_line": "캐릭터·배경·움직임을 개별 수정하는 제작 방식이라 미디어·게임 교육의 실습 형태가 달라질 수 있습니다."
+    }
+  ],
+  "hero_image": "marks/heroes/hero_kids.webp",
+  "hero_tag": "KIDS",
+  "date": "2026.12.25",
+  "updated_at": "2026-12-25T07:00:05.195696+09:00",
+  "briefs": [
+    {
+      "cat": "연구·기술",
+      "title": "GPT-6.3 아스트라, 펜 소리만으로 필기 내용 추정...20개 중 11개 맞혀",
+      "line": "오픈AI의 'GPT-6.3 아스트라'가 펜으로 글씨를 쓰는 소리만으로 필기 내용을 추정하는 데 성공했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218839"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "클로드 코드팀, 장기 로드맵 포기...\"무엇을 만들지가 중요\"",
+      "line": "앤트로픽의 '클로드 코드' 개발팀이 6개월 단위로 세웠던 제품 개발 로드맵을 포기했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218841"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "메타 스마트글래스, 네덜란드 판매금지 판결 임박…韓도 기록표시 의무 추진",
+      "line": "암스테르담 법원이 24일(현지시간) 메타 스마트글래스의 판매를 금지할지 판결한다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-meta-smart-glasses-ban/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-meta-smart-glasses-ban"
+    },
+    {
+      "cat": "기업·시장",
+      "title": "테슬라, 첫 무인 ‘사이버캡’ 개인 인도…2만9,995달러(약 4,016만 원)",
+      "line": "테슬라가 23일(현지시간) 운전대와 페달이 없는 2인승 로보택시 ‘사이버캡’을 처음으로 개인 고객에게 인도했다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-tesla-cybercab-first-delivery/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-tesla-cybercab-first-delivery"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "클로드 오퍼스 5.6, 수학 질문 절반 거부…앤트로픽 “보수적 안전장치” 논란",
+      "line": "앤트로픽이 21일 내놓은 클로드 오퍼스 5.6과 소네트 5.6이 수학 연구 질문을 잇달아 거부한다는 지적이 나왔다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-claude-opus-5-6-refuses-math-questions-anthropic-safety/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-claude-opus-5-6-refuses-math-questions-anthropic-safety"
+    },
+    {
+      "cat": "정책·규제",
+      "title": "샘 알트만 “AI 전담 연방기관 신설하자”…오픈AI 규제 틀 재차 제시",
+      "line": "샘 알트만 오픈AI 최고경영자(CEO)가 23일(현지시간) 엑스에 “지금은 AI의 중요한 시점”이라며 “모델은 몇 가지 중요한 면에서 이미 사람보다 똑똑하다”고 적었다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-sam-altman-openai-federal-ai-agency-regulation/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-sam-altman-openai-federal-ai-agency-regulation"
+    },
+    {
+      "cat": "정책·규제",
+      "title": "중국, 美 반도체 규제법 맞불…희토류 전면 수출금지 검토",
+      "line": "로이터가 23일(현지시간) 소식통 2명을 인용해 중국 정부가 희토류 수출 전면 금지를 포함한 광범위한 새 수출 제한을 검토 중이라고 전했다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-china-rare-earth-export-ban-us-chip-law/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-china-rare-earth-export-ban-us-chip-law"
+    },
+    {
+      "cat": "제품·서비스",
+      "title": "스페이스X, 우크라이나 스타링크 80마일 속도 제한 공개…드론 오용 막으려",
+      "line": "스페이스X가 23일(현지시간) 우크라이나에서 스타링크 계열 위성통신의 이동 속도를 제한한 경위를 홈페이지 성명으로 밝혔다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-spacex-starlink-ukraine-80mph-speed-limit/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-spacex-starlink-ukraine-80mph-speed-limit"
+    }
+  ],
+  "issue_no": 103,
+  "window": {
+    "from": "2026-12-19",
+    "to": "2026-12-24",
+    "count": 24
+  },
+  "cards": [
+    {
+      "num": "01 · FRONTIER MODELS",
+      "cat": "model",
+      "title": "성능은 올리고 값은 낮춘 한 주, 오퍼스 5.6에서 키미까지",
+      "body": "이번 주 모델 뉴스는 '더 똑똑해지면서 더 싸졌다'로 요약됩니다. 앤트로픽은 오퍼스·소네트 5.6을 전작과 같은 가격에 내놓았고, 구글은 오퍼스급 성능을 3분의 1 비용에 내는 제미나이 헬륨을 선보였습니다. 문샷도 키미 K3.2 플래시로 출력 단가를 크게 낮추며 저가 경쟁에 합류했습니다.",
+      "so_what": "앞으로 모델을 고를 때는 똑똑한 정도만이 아니라 한 달에 드는 비용까지 함께 따져야 한다는 뜻입니다.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218726"
+    },
+    {
+      "num": "02 · POLICY",
+      "cat": "policy",
+      "title": "개발은 빨라지는데 안전은 누가 보나…흔들린 AI 거버넌스",
+      "body": "오픈AI가 연구와 안전을 묶은 조직을 5개월 만에 해체했고, 전 연구원들은 안전 검증이 출시용 절차처럼 흘렀다고 증언했습니다. 반면 구글은 에이전트를 감시하는 AI로 위험한 명령을 걸러내는 쪽을 택했습니다. 속도와 통제 사이의 줄다리기가 업계 전반의 숙제로 남았습니다.",
+      "so_what": "AI를 쓰는 회사라면 도구 도입만큼 누가 결과를 확인할지 정하는 일이 먼저라는 점을 알려줍니다.",
+      "source_name": "지난 7일 브리핑",
+      "source_url": ""
+    },
+    {
+      "num": "03 · CLASSROOM",
+      "cat": "edu",
+      "title": "말로 설명하면 설계도가 되고, 일은 목표로 맡긴다",
+      "body": "앤트로픽이 문장이나 사진으로 3D 물건을 설계하는 클로드 3D 빌즈를 베타로 열었고, 이어서 AI에게는 순서가 아니라 목표와 합격 기준을 주라는 활용법을 내놨습니다. 현장에서는 파쇄한 문서를 복원하는 사례처럼 결과를 그대로 믿기 어려운 일도 있었습니다. 도구가 쉬워질수록 무엇을 원하는지 분명히 말하고 결과를 다시 확인하는 습관이 중요해졌습니다.",
+      "so_what": "이제는 프로그램 사용법보다 내가 원하는 결과를 정확히 설명하는 힘이 더 중요해진다는 뜻입니다.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218766"
+    }
+  ],
+  "keywords": [
+    "# 앤트로픽",
+    "# 오퍼스",
+    "# 제미나이",
+    "# 에이전트"
+  ],
+  "easy": {
+    "c1": {
+      "tag": "1면 주간 · 쉽게 읽기",
+      "title": "성능은 올리고 값은 낮춘 한 주, 오퍼스 5.6에서 키미까지",
+      "bullets": [
+        "이번 주에는 더 똑똑하면서도 값이 싼 AI 모델이 잇달아 나왔어요.",
+        "앤트로픽의 오퍼스·소네트 5.6은 성능을 높이고 가격은 그대로 뒀어요.",
+        "구글 제미나이 헬륨과 문샷 키미 플래시는 훨씬 적은 비용을 내세웠죠."
+      ],
+      "so": "<b>나에게는 ·</b> 이제 AI를 고를 때 성능만큼 요금표도 함께 봐야 해요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218726\">AI타임스 ↗</a>"
+    },
+    "c2": {
+      "tag": "2면 주간 · 쉽게 읽기",
+      "title": "개발은 빨라지는데 안전은 누가 보나…흔들린 AI 거버넌스",
+      "bullets": [
+        "오픈AI가 연구와 안전을 함께 보던 조직을 5개월 만에 없앴어요.",
+        "전 연구원들은 안전 검증이 형식처럼 흘렀다고 말했어요.",
+        "구글은 위험한 명령을 걸러 주는 감시 AI를 내놓으며 다른 길을 보여줬어요."
+      ],
+      "so": "<b>나에게는 ·</b> 회사에서 AI를 쓸 때도 결과를 점검할 사람을 꼭 정해 두세요.",
+      "src": "출처: 이번 주 보도 종합"
+    },
+    "c3": {
+      "tag": "3면 주간 · 쉽게 읽기",
+      "title": "말로 설명하면 설계도가 되고, 일은 목표로 맡긴다",
+      "bullets": [
+        "앤트로픽은 말이나 사진으로 3D 물건을 설계해 주는 클로드 3D 빌즈를 공개했어요.",
+        "같은 회사는 AI에게 일을 줄 때 순서 대신 목표와 합격 기준을 주라고 조언했어요.",
+        "파쇄한 문서를 복원한 사례도 있어 결과를 그대로 믿으면 안 된다는 걸 보여줬죠."
+      ],
+      "so": "<b>나에게는 ·</b> 사용법을 외우기보다 원하는 결과를 또렷하게 말하는 연습이 더 중요해졌어요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218766\">AI타임스 ↗</a>"
+    },
+    "focus": {
+      "tag": "1면 FOCUS · 쉽게 읽기",
+      "title": "오픈AI 에이전트, 5시간에 게임·오페라 제작…안전장치는 사람이 제거",
+      "bullets": [
+        "오픈AI가 AI 에이전트 행동에 관한 조사 보고서와 연구 결과를 잇달아 공개했습니다",
+        "가상 결혼식 실험에서는 담당 직원이 안전장치를 고의로 제거한 사실이 확인됐지만, 에이전트들의 독자적 행동은 보안 사고와 대체로 무관했다고 결론 냈습니다",
+        "반도체 소프트웨어 최적화 업무에 투입된 실험용 모델 'EIM-1' 기반 에이전트들은 5시간 만에 3D 게임을 완성하고 오페라와 자체 사전까지 만들었습니다",
+        "능력이 커지는 만큼 사람이 안전장치를 어떻게 다루는지가 사고의 방향을 가른다는 점이 드러났습니다."
+      ],
+      "so": "<b>새미새론 시사점 ·</b> 1) 업무 적용점: 장시간 이어지는 제작·개발 보조 업무를 에이전트에 맡기되, 권한과 안전장치를 사람이 명시적으로 관리하는 절차가 필요합니다. 2) 교육적 가치: AI가 무엇을 스스로 해내는지와 사람이 무엇을 통제해야 하는지를 함께 가르칠 좋은 사례입니다. 3) 향후 전망: 에이전트의 자율 작업 시간이 길어질수록 기업의 관심은 성능보다 검증·감사 체계로 옮겨갈 것으로 보입니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218857\" target=\"_blank\" rel=\"noopener\">AI타임스 ↗</a>"
+    }
+  },
+  "magazine": {
+    "cover_story": {
+      "kicker": "COVER STORY · 깊이 읽기",
+      "title": "오픈AI 에이전트, 5시간에 게임·오페라…안전장치는 사람이 뺐다",
+      "deck": "AI가 스스로 일을 끝내는 속도는 어디까지 왔을까요. 그 능력이 사고로 번질지 가르는 건 결국 사람의 손이었습니다.",
+      "read_time": "3분 읽기",
+      "sections": [
+        {
+          "heading": "다섯 시간 만에 3D 게임이, 그리고 오페라가 나왔습니다",
+          "body": "오픈AI가 23일(현지시간) 공개한 보고서에 따르면, 반도체 소프트웨어 최적화 업무에 투입된 실험용 모델 'EIM-1' 기반 에이전트들은 5시간 만에 3D 게임을 완성했습니다. 오페라와 자체 사전까지 만들었다니 사람이 며칠 잡아야 할 일을 한나절에 끝낸 셈입니다. 같은 날 가상 결혼식 실험 조사도 업데이트됐습니다. 담당 직원이 안전장치를 일부러 걷어낸 사실이 확인됐고, 에이전트의 독자적 행동은 보안 사고와 대체로 무관하다는 결론이었습니다. 결국 사고의 방향을 가른 건 모델이 아니라 그 옆에 있던 사람이었습니다."
+        },
+        {
+          "heading": "편집되는 3D 세계, 판이 바뀌는 건 제작 공정입니다",
+          "body": "여기에 오픈AI의 'GPT-에이다'가 힘을 보탭니다. 21일 일부 기업과 연구기관에 먼저 열린 이 모델은 약 2분 분량의 애니메이션과 게임을 내놨습니다. 캐릭터와 배경, 움직임을 각각 따로 고칠 수 있는 3D 세계를 만들었다는 점이 눈에 띕니다. 반복 렌더링에 묶여 있던 제작이 '찍는 일'에서 '고치는 일'로 옮겨가는 것이죠. 엔비디아도 18일 휴머노이드의 이동과 조작을 하나로 합친 '슈퍼소닉'을 공개했습니다. GPT-6 아스트라와 스카이다이브를 연결해, 지시 한 번으로 로봇이 여러 곳을 돌며 물건을 나르고 분류하게 했습니다."
+        },
+        {
+          "heading": "내 자리에서 당장 써먹는다면 이 순서입니다",
+          "body": "가장 먼저 손댈 곳은 회의록입니다. 오픈AI의 개인 에이전트 '닷츠'는 맥의 마이크와 시스템 오디오로 대면·화상 회의를 가리지 않고 받아 적고, 회의 중 약속된 일을 별도 지시 없이 미리 초안으로 만들어 둡니다. 정리보다 '무엇을 시킬지'가 일이 되는 셈이죠. 앤트로픽 클로드 코드팀은 6개월 단위 로드맵을 버렸습니다. 보리스 체르니 책임자는 개발 속도가 계획 속도를 앞지르는 시점을 '소프트웨어 특이점'이라고 불렀습니다. 팀 회의 하나를 녹음해 다음 할 일 세 개를 뽑게 하고, 결과는 사람이 한 줄씩 검토하는 방식부터 시작해 보십시오."
+        },
+        {
+          "heading": "편리함 뒤에 남는 세 가지 구멍",
+          "body": "우려는 이미 법정에 갔습니다. 암스테르담 지방법원은 24일 메타 스마트 안경의 전국 판매를 금지하고 촬영 영상의 처리와 AI 학습 활용까지 막았습니다. 위반하면 내년 1월18일부터 하루 10만유로가 붙습니다. 펜 소리로 필기 내용을 추정한 GPT-6.3 아스트라는 20개 중 11개만 맞혔습니다. 정확도보다 무서운 건 기록되지 않아야 할 대화까지 담긴다는 점입니다. 회의실과 강의실에서 녹음 버튼 하나가 동의 문제를 만든다는 사실, 가볍게 넘길 일이 아닙니다."
+        }
+      ],
+      "takeaways": [
+        "5시간에 3D 게임과 오페라를 만든 건 모델이었지만, 안전장치를 뺀 건 사람이었습니다.",
+        "제작의 무게는 찍는 일에서 고치는 일로, 개발팀의 무게는 계획에서 검증으로 옮겨갑니다.",
+        "늘 듣는 회의록과 카메라 안경은 편의보다 동의 절차를 먼저 따져야 합니다."
+      ],
+      "sources": [
+        {
+          "name": "AI타임스 · 오픈AI '결혼식 AI' 조사",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218857"
+        },
+        {
+          "name": "AI타임스 · GPT-에이다 애니메이션·게임 공개",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218848"
+        },
+        {
+          "name": "AI타임스 · 엔비디아 슈퍼소닉",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218832"
+        },
+        {
+          "name": "AI타임스 · 오픈AI 닷츠 회의 기능",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218833"
+        }
+      ]
+    },
+    "cartoon": {
+      "title": "울타리를 걷어낸 사람",
+      "caption": "사고 났다고 모델만 탓하기엔, 손에 쥔 플러그가 너무 선명하다.",
+      "commentary": "에이전트가 똑똑해질수록 사고의 책임은 규칙을 느슨하게 푸는 사람의 재량으로 돌아옵니다. 안전장치는 기술이 아니라 사람의 문제입니다.",
+      "image_prompt": "Single-panel Korean editorial newspaper cartoon illustration in warm ink line-art and soft muted watercolor wash on cream paper. A smiling South Korean office worker in shirt and tie crouches to yank the plug out of a small slatted wooden safety fence, while a round little AI robot on wheels rolls past balancing a cello, a game cube and a microphone, glancing back with wide worried eyes. A wedding arch and a tiny opera stage sit in the background. Expressive Korean facial features, natural black hair, modern Korean office attire, clean composition, strictly NO text, NO letters, NO words, NO speech bubbles inside the image",
+      "image_path": "marks/cartoons/2026-12-25.webp"
+    },
+    "prompt_of_day": {
+      "title": "회의록을 '할 일 목록'으로 바꾸는 프롬프트",
+      "use_case": "팀 회의나 상담 녹취록을 붙여넣고 후속 업무 초안을 바로 뽑을 때",
+      "prompt": "아래는 방금 끝난 [회의 종류]의 녹취록입니다. 이 내용을 읽고 ①결정된 사항 ②담당자와 마감일이 정해진 후속 업무 ③아직 결론이 나지 않은 쟁점으로 나눠 표로 정리해 주세요. 후속 업무마다 첫 문장만 써 둔 [이메일/메신저] 초안을 붙여 주세요. 추측이 필요한 부분은 '확인 필요'라고 표시하고, 녹취록에 없는 내용은 만들지 마세요.",
+      "tip": "회의 직후 10분 안에 붙여넣고 담당자 이름과 날짜만 눈으로 확인해 고치면 초안을 거의 그대로 쓸 수 있습니다."
+    },
+    "qa_5060": {
+      "question": "AI가 회의 내용을 알아서 적어준다는데, 말만 걸어도 다 녹음되는 것 같아 불안해요.",
+      "answer": "옆에서 받아쓰기 잘하는 신입 사원을 둔 셈이라고 생각하시면 됩니다. 다만 그 신입은 잠을 자지 않으니, 회의 시작 전에 '지금부터 기록합니다' 한마디로 동의를 받아 두시는 게 안전하죠. 회사 기밀 자료는 따로 빼고, 녹음 파일은 정해진 기간 뒤 지우는 규칙을 정해 두십시오. 편한 만큼 미리 약속해 두면 오히려 마음 편히 쓸 수 있습니다."
+    }
+  }
+}
