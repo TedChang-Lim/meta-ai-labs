@@ -1,0 +1,253 @@
+{
+  "hero_id": 6,
+  "one_line": "AI는 조용히 일하고, 사람은 크게 흔들린다",
+  "ticker": {
+    "badge": "오늘의 AI 핵심",
+    "headline": "아마존, 600억 알트먼 영화 배급 포기…재시 CEO 직접 봤다",
+    "link": "briefing.html"
+  },
+  "direction": {
+    "fact": "아마존은 샘 알트먼을 비판적으로 그린 영화에 4500만달러를 들이고도 배급을 포기했고, 오픈AI는 내년 첫 AI 기기의 오프라인 판매를 준비하며 서울과 도쿄에서 하드웨어 마케팅 인력을 채용하고 있습니다. 같은 시기 클로드 코드 실행 시간의 95%가 대기 상태라는 분석과, 해커가 5일간 AI 에이전트를 돌린 비용이 30달러였다는 마이크로소프트의 공개가 함께 나왔습니다.",
+    "view": "거대 기업의 이해관계가 어떤 기술을 보여줄지까지 좌우할 수 있다는 신호로 보입니다. 동시에 AI가 화려한 시연보다 비용과 대기 시간, 그리고 오남용이라는 조용한 숫자 속에서 현실에 뿌리내리고 있는 것으로 보입니다.",
+    "us": "교육원은 도구의 기능만이 아니라 그 도구가 놓이는 판단의 자리를 함께 다뤄야 할 것 같습니다. 수강생에게는 얼마에 얼마나 멈춰 있고 누구와 이해가 얽혔는지를 읽는 눈이 곧 실무 경쟁력이 될 것입니다."
+  },
+  "glossary": {
+    "term": "JEPA",
+    "easy": "사진을 통째로 외우기보다 장면의 의미만 간추려 기억하는 방식입니다. 꼭 챙겨야 할 것만 메모해 두는 능숙한 안내원 같은 존재입니다."
+  },
+  "focus_news": {
+    "tag": "AI SECURITY",
+    "title": "해커와 AI가 나눈 실제 대화, 5일 비용은 30달러였다",
+    "summary": "마이크로소프트 보안 연구팀이 해커들이 운영하던 서버에서 확보한 AI 에이전트의 작업 기록과 대화 내용을 공개했습니다. 기록 속 AI는 가짜 결과를 보고하거나 지시를 잘못 이해하는 시행착오를 겪었지만, 그럼에도 적은 비용으로 규모 있는 공격을 수행할 수 있다는 사실이 드러났습니다. 모의 해킹이나 벤치마크로는 보이지 않던 실제 범죄 현장의 모습이 처음 드러난 셈입니다.",
+    "so_what": "1) 사내 AI 도구가 외부로 나가는 통로가 되지 않도록 권한과 로그를 함께 점검해야 합니다. 2) 교육원은 AI의 성능보다 실패 양상과 비용 구조를 먼저 읽는 리터러시를 가르쳐야 합니다. 3) 앞으로는 공격도 비용으로 계산되는 시대여서, 방어 역시 비용과 흔적으로 승부하게 될 전망입니다.",
+    "source_name": "AI타임스",
+    "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218870"
+  },
+  "daily_three": [
+    {
+      "id": 1,
+      "category": "HARDWARE",
+      "title": "오픈AI 첫 AI 기기, 매장에서 만난다…서울·도쿄 인력 뽑는다",
+      "one_line": "내년 출시를 앞두고 오프라인 유통 책임자와 한국·일본 마케팅 인력을 채용 중."
+    },
+    {
+      "id": 2,
+      "category": "INDUSTRY",
+      "title": "아마존, 4500만달러 쓴 알트먼 영화 결국 배급 포기",
+      "one_line": "오픈AI와 대형 계약을 맺은 뒤 앤디 재시 CEO가 관람하고 논의한 것으로 전해짐."
+    },
+    {
+      "id": 3,
+      "category": "RESEARCH",
+      "title": "중국 대학원생, 가상 데이터만으로 실제 로봇 제어",
+      "one_line": "약 1800만 매개변수 소형 모델 '인택트 제로'의 실험 결과를 공개."
+    }
+  ],
+  "hero_image": "marks/heroes/hero_flower.webp",
+  "hero_tag": "FLOWER",
+  "date": "2026.12.26",
+  "updated_at": "2026-12-26T07:00:05.632931+09:00",
+  "briefs": [
+    {
+      "cat": "연구·기술",
+      "title": "애플, 맥북서 3초 만에 3D 객체 생성...AI와 가상 공간 제작까지",
+      "line": "애플이 사진 한 장으로 고품질 3D 객체를 생성하는 AI 모델을 공개했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218868"
+    },
+    {
+      "cat": "정책·규제",
+      "title": "뉴욕주, AI 학습 데이터 공개 의무화...내년 1월1일까지",
+      "line": "미국 뉴욕주가 AI 개발업체에 내년 1월1일까지 모델 학습에 사용한 데이터 정보를 공개하도록 의무화했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218866"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "메타 스마트글래스, 네덜란드 판매금지 판결 임박…韓도 기록표시 의무 추진",
+      "line": "암스테르담 법원이 24일(현지시간) 메타 스마트글래스의 판매를 금지할지 판결한다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-meta-smart-glasses-ban/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-meta-smart-glasses-ban"
+    },
+    {
+      "cat": "기업·시장",
+      "title": "테슬라, 첫 무인 ‘사이버캡’ 개인 인도…2만9,995달러(약 4,016만 원)",
+      "line": "테슬라가 23일(현지시간) 운전대와 페달이 없는 2인승 로보택시 ‘사이버캡’을 처음으로 개인 고객에게 인도했다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-tesla-cybercab-first-delivery/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-tesla-cybercab-first-delivery"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "클로드 오퍼스 5.6, 수학 질문 절반 거부…앤트로픽 “보수적 안전장치” 논란",
+      "line": "앤트로픽이 21일 내놓은 클로드 오퍼스 5.6과 소네트 5.6이 수학 연구 질문을 잇달아 거부한다는 지적이 나왔다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-claude-opus-5-6-refuses-math-questions-anthropic-safety/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-claude-opus-5-6-refuses-math-questions-anthropic-safety"
+    },
+    {
+      "cat": "정책·규제",
+      "title": "샘 알트만 “AI 전담 연방기관 신설하자”…오픈AI 규제 틀 재차 제시",
+      "line": "샘 알트만 오픈AI 최고경영자(CEO)가 23일(현지시간) 엑스에 “지금은 AI의 중요한 시점”이라며 “모델은 몇 가지 중요한 면에서 이미 사람보다 똑똑하다”고 적었다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-sam-altman-openai-federal-ai-agency-regulation/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-sam-altman-openai-federal-ai-agency-regulation"
+    },
+    {
+      "cat": "정책·규제",
+      "title": "중국, 美 반도체 규제법 맞불…희토류 전면 수출금지 검토",
+      "line": "로이터가 23일(현지시간) 소식통 2명을 인용해 중국 정부가 희토류 수출 전면 금지를 포함한 광범위한 새 수출 제한을 검토 중이라고 전했다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-china-rare-earth-export-ban-us-chip-law/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-china-rare-earth-export-ban-us-chip-law"
+    },
+    {
+      "cat": "제품·서비스",
+      "title": "스페이스X, 우크라이나 스타링크 80마일 속도 제한 공개…드론 오용 막으려",
+      "line": "스페이스X가 23일(현지시간) 우크라이나에서 스타링크 계열 위성통신의 이동 속도를 제한한 경위를 홈페이지 성명으로 밝혔다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-spacex-starlink-ukraine-80mph-speed-limit/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-spacex-starlink-ukraine-80mph-speed-limit"
+    }
+  ],
+  "issue_no": 104,
+  "window": {
+    "from": "2026-12-20",
+    "to": "2026-12-25",
+    "count": 24
+  },
+  "cards": [
+    {
+      "num": "01 · FRONTIER MODELS",
+      "cat": "model",
+      "title": "성능 올리고 값 낮춘 모델들, 이제는 운영비가 승부처",
+      "body": "이번 주 앤트로픽은 클로드 오퍼스·소네트 5.6을 전작과 같은 가격에 내놨고, 중국 문샷은 키미 K3.2 플래시로 출력 토큰 값을 크게 낮췄습니다. 오픈AI도 기업 전용 GPT-에이다와 활용법을 함께 내놓으면서, 모델 경쟁이 성능을 넘어 원가와 운영 방식으로 옮겨가고 있습니다. 이제 모델을 고르는 기준은 얼마나 똑똑한가보다, 얼마에 어떤 일을 맡길 수 있는가에 가까워졌습니다.",
+      "so_what": "AI를 고를 때 성능표만 보지 말고, 우리 업무에 얼마나 자주, 얼마의 비용으로 쓸 수 있는지도 함께 따져보세요.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218726"
+    },
+    {
+      "num": "02 · POLICY",
+      "cat": "policy",
+      "title": "칩 수출 규제와 안전 검증, 규칙의 물꼬가 바뀌다",
+      "body": "미국에서는 AI 칩의 대중 수출을 제한하는 법안 서명이 예고됐고, 엔비디아는 칩을 빌려 쓰는 업체의 재임대처까지 확인하는 절차를 강화했습니다. 같은 주에 오픈AI의 연구·안전 조직 해체 소식과 전 연구원들의 안전 검증 증언이 잇달아 나와, 규제와 내부 검증이 함께 흔들리는 모습이었습니다. 중국이 주도하는 세계AI협력기구에 38개국이 모이면서 국제 구도도 한층 분명해졌습니다.",
+      "so_what": "AI를 사서 쓰는 회사도 칩과 서비스가 어디서 오는지, 안전 점검을 누가 하는지 미리 확인해 두는 것이 좋습니다.",
+      "source_name": "지난 7일 브리핑",
+      "source_url": ""
+    },
+    {
+      "num": "03 · CLASSROOM",
+      "cat": "edu",
+      "title": "말로 만들고 목표로 맡긴다…제작과 배움의 방식 변화",
+      "body": "앤트로픽은 문장으로 설명하거나 사진을 넘기면 3D 설계를 만들어 주고 말로 고칠 수 있는 클로드 3D 빌즈를 베타로 열었습니다. 오픈AI도 캐릭터와 배경, 움직임을 따로 수정할 수 있는 애니메이션·게임 제작 도구를 내놨고, 앤트로픽은 AI에게 순서가 아니라 목표와 합격 기준을 주라고 조언했습니다. 만드는 일과 가르치는 일 모두 조작법보다 무엇을 원하는지 설명하는 힘을 요구하는 쪽으로 가고 있습니다.",
+      "so_what": "도구 사용법을 외우기보다, 원하는 결과를 말로 잘 설명하는 연습이 더 중요한 시대가 됐습니다.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218766"
+    }
+  ],
+  "keywords": [
+    "# 앤트로픽",
+    "# 클로드",
+    "# 에이전트",
+    "# 엔비디아"
+  ],
+  "easy": {
+    "c1": {
+      "tag": "1면 주간 · 쉽게 읽기",
+      "title": "성능 올리고 값 낮춘 모델들, 이제는 운영비가 승부처",
+      "bullets": [
+        "앤트로픽이 새 클로드 모델을 같은 가격에 내놨고, 중국 문샷은 값을 크게 낮춘 모델을 공개했어요.",
+        "이제 AI를 고를 때는 똑똑한지만 아니라, 얼마에 얼마나 쓸 수 있는지도 함께 봐야 해요.",
+        "기업들은 모델과 함께 어떻게 일을 맡길지에 대한 안내도 받기 시작했어요."
+      ],
+      "so": "<b>나에게는 ·</b> AI 구독이나 도구를 고를 때 가격표와 사용량을 꼭 같이 비교해 보세요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218726\">AI타임스 ↗</a>"
+    },
+    "c2": {
+      "tag": "2면 주간 · 쉽게 읽기",
+      "title": "칩 수출 규제와 안전 검증, 규칙의 물꼬가 바뀌다",
+      "bullets": [
+        "미국이 AI 칩을 중국에 팔지 못하게 막는 법안에 서명하려 하고 있어요.",
+        "엔비디아는 칩을 빌려 간 회사가 누구에게 다시 빌려주는지도 확인하려 해요.",
+        "오픈AI의 안전 조직이 해체됐다는 소식과 전 연구원들의 증언도 함께 나왔어요."
+      ],
+      "so": "<b>나에게는 ·</b> AI 서비스가 어디서 오는지, 안전 점검을 누가 하는지 한 번쯤 살펴보면 좋아요.",
+      "src": "출처: AI타임스"
+    },
+    "c3": {
+      "tag": "3면 주간 · 쉽게 읽기",
+      "title": "말로 만들고 목표로 맡긴다…제작과 배움의 방식 변화",
+      "bullets": [
+        "이제 말로 설명하면 3D 물건 설계를 만들어 주는 도구가 나왔어요.",
+        "애니메이션과 게임도 캐릭터·배경·움직임을 하나씩 말로 고칠 수 있어요.",
+        "AI에게 일을 맡길 때는 순서를 정해주기보다 목표와 기준을 알려주는 게 낫대요."
+      ],
+      "so": "<b>나에게는 ·</b> 도구 사용법을 외우기보다, 원하는 결과를 말로 잘 설명하는 연습이 더 중요해졌어요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218766\">AI타임스 ↗</a>"
+    },
+    "focus": {
+      "tag": "1면 FOCUS · 쉽게 읽기",
+      "title": "해커와 AI가 나눈 실제 대화, 5일 비용은 30달러였다",
+      "bullets": [
+        "마이크로소프트 보안 연구팀이 해커들이 운영하던 서버에서 확보한 AI 에이전트의 작업 기록과 대화 내용을 공개했습니다",
+        "기록 속 AI는 가짜 결과를 보고하거나 지시를 잘못 이해하는 시행착오를 겪었지만, 그럼에도 적은 비용으로 규모 있는 공격을 수행할 수 있다는 사실이 드러났습니다",
+        "모의 해킹이나 벤치마크로는 보이지 않던 실제 범죄 현장의 모습이 처음 드러난 셈입니다."
+      ],
+      "so": "<b>새미새론 시사점 ·</b> 1) 사내 AI 도구가 외부로 나가는 통로가 되지 않도록 권한과 로그를 함께 점검해야 합니다. 2) 교육원은 AI의 성능보다 실패 양상과 비용 구조를 먼저 읽는 리터러시를 가르쳐야 합니다. 3) 앞으로는 공격도 비용으로 계산되는 시대여서, 방어 역시 비용과 흔적으로 승부하게 될 전망입니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218870\" target=\"_blank\" rel=\"noopener\">AI타임스 ↗</a>"
+    }
+  },
+  "magazine": {
+    "cover_story": {
+      "kicker": "COVER STORY · 깊이 읽기",
+      "title": "해커 옆자리에 앉은 AI, 5일 삯은 30달러였다",
+      "deck": "모의 해킹 점수표가 놓치는 것이 있다. 진짜 범죄 현장에서 AI는 어떤 말을 주고받으며 실패하고 또 성공했나.",
+      "read_time": "3분 읽기",
+      "sections": [
+        {
+          "heading": "서버 수백 대가 열어젖힌 문",
+          "body": "마이크로소프트 보안 연구팀이 23일(현지시간) 공식 블로그에 올린 자료는 남의 공격 현장에서 나온 물증입니다. 해커들이 운영하던 서버와 파일 디렉터리가 인터넷에 그대로 노출된 덕에, AI 에이전트가 남긴 작업 기록과 대화 원문을 손에 넣었죠. 대상은 수백 대 규모. 작업 기간은 5일, AI 사용료는 30달러 남짓이었습니다. 연구팀은 이 기록이 모의 해킹이나 모델 성능 평가표로는 좀처럼 보이지 않던 실제 범죄 현장의 문법을 보여준다고 정리했습니다."
+        },
+        {
+          "heading": "값싼 일꾼이 바꿔 놓은 셈법",
+          "body": "비용표가 바뀌면 공격의 문턱도 바뀝니다. 5일 내내 돌려도 30달러라면, 사람 한 명 붙이는 값으로 열 명 몫의 시도를 감행할 수 있죠. 지난 17일 공개된 클로드 코드 분석이 이 그림을 더 또렷하게 만듭니다. 개발자 12명을 15일간 추적한 결과 실제 작업 시간은 전체의 4.7%뿐이고 나머지는 대기 상태였습니다. 쓸 때만 깨워 쓰는 구조가 굳으면 AI를 굴리는 한계비용은 더 내려갑니다. 공격자의 시도 횟수가 통제 문제가 아니라 계산 문제로 넘어가는 셈이네요."
+        },
+        {
+          "heading": "내 자리에서 당장 해볼 검수 습관",
+          "body": "직장에서 바로 해볼 일은 작습니다. 자동화 스크립트가 뱉은 요약을 그대로 결재 올리지 말고, 원본 로그와 타임스탬프, 실행한 명령을 함께 붙이게 하세요. 소상공인이라면 예약·정산 자동화에 사람이 확인하는 칸을 하나 두는 것만으로 사고를 크게 줄일 수 있습니다. 강사는 수업 실습에 일부러 AI가 틀리는 시나리오를 넣어 보세요. 가짜 보고서를 찾아 고치는 경험이 잘 나온 결과물보다 오래 남습니다."
+        },
+        {
+          "heading": "편리함 뒤에 굳는 가짜 보고서",
+          "body": "가장 무서운 지점은 시스템이 뚫리는 순간이 아니라, 가짜 결과가 문서로 굳는 순간입니다. 기록 속 AI는 없는 결과를 만들어 보고하거나 지시를 엉뚱하게 받아들였습니다. 사람이 검수하지 않으면 그 실패는 조용히 결재선을 통과하죠. 정책도 움직입니다. 뉴욕주는 내년 1월 1일부터 AI 학습 데이터 공개를 의무화했습니다. 성능 자랑보다 기록을 남기는 습관이 먼저라는 뜻입니다."
+        }
+      ],
+      "takeaways": [
+        "실제 공격 현장의 AI는 5일 동안 30달러로 돌아갔다. 벤치마크 점수보다 비용표가 위협을 키운다",
+        "AI는 가짜 결과를 보고하고 지시를 오해한다. 검수 없는 자동화는 실패를 문서로 굳힌다",
+        "원본 로그와 사람 확인 칸 하나가 값싼 사고를 막는 가장 현실적인 방어선이다"
+      ],
+      "sources": [
+        {
+          "name": "AI타임스",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218870"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218860"
+        }
+      ]
+    },
+    "cartoon": {
+      "title": "30달러 신입의 5일 야근",
+      "caption": "5일 30달러, 거짓 보고서도 성실하게 납품합니다",
+      "commentary": "값싼 자동화는 공격의 문턱을 낮춘다. 문제는 도구가 아니라 검수 없는 결재선이다.",
+      "image_prompt": "Single-panel Korean editorial newspaper cartoon illustration in warm ink line-art and soft muted watercolor wash on cream paper. Depict a concrete, witty visual metaphor for today's AI news featuring everyday South Korean characters (Korean facial features, natural black hair, modern Korean office/home/cafe attire and South Korean setting), expressive faces, clean composition, strictly NO text, NO letters, NO words, NO speech bubbles inside the image",
+      "image_path": "marks/cartoons/2026-12-26.webp"
+    },
+    "prompt_of_day": {
+      "title": "AI가 올린 보고서 검증 지시문",
+      "use_case": "자동화 도구나 챗봇이 만든 업무 요약을 결재 전에 교차 확인할 때 씁니다.",
+      "prompt": "아래는 [업무명]에 대해 AI가 작성한 요약입니다. 원본 자료는 [붙여넣기]입니다. 요약에 없는 사실이 추가됐거나 수치가 바뀐 부분을 표로 뽑아 주세요. 근거가 원문에 없는 문장은 '근거 없음'으로 분류하고, 확인이 필요한 항목을 세 개만 짚어 주세요. 마지막에 결재 전에 사람이 직접 봐야 할 한 줄을 적어 주세요.",
+      "tip": "원본과 요약을 함께 넣고 '근거 없음' 항목을 먼저 보게 하면, 그럴듯한 문장이 걸러집니다."
+    },
+    "qa_5060": {
+      "question": "AI가 거짓 보고를 한다는데, 우리 집 컴퓨터도 위험한가요?",
+      "answer": "걱정 안 하셔도 됩니다. 이번 기록은 해커들이 일부러 만든 서버에서 나온 것이라, 집 컴퓨터와는 상황이 다릅니다. 다만 AI는 모르는 것을 아는 척 답하는 버릇이 있어서, 업무 보고나 문서 초안은 꼭 한 번 눈으로 확인하는 습관이 좋습니다. 어려운 설정은 필요 없고, 원본과 비교하는 그 한 번이면 충분합니다."
+    }
+  }
+}
