@@ -96,6 +96,7 @@
 - [[kacec-domain]] — kacec.kr: 한국 AI 융합 교육원 공식 도메인 (2026-06-21)
 
 ## note
+- [[memomind-one-purchase-2026-12-11]] — MemoMind One 주문·수령·개발 연결 완료 (2026-12-26 갱신)
 - [[lecture-ideas-202612-3d-web-nb3]] — 신규 강의 소재·아이디어 뱅크: 3dmap.kr·CAD→Blender→NB3·웹 피치덱·패럴랙스·Tim Fairley 건설 8대 사례 (2026-12-21)
 - [[velorn-verification-2026-09-28]] — Velorn 실측: 도구 130개여도 실행이 GUI 클릭이면 자동화의 벽. 도구 수가 능력 아님 (2026-09-28)
 - [[semiseron-partners-and-mail-2026-09-27]] — 9월 27일 변경 전부: 협약 페이지 신설·홈페이지 연결·semiseron.kr 메일 라우팅 켜짐 (해나, 2026-09-27)

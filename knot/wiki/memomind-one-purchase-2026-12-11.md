@@ -1,10 +1,12 @@
 ---
 type: note
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-26
 sources:
   - /Users/tedchanglimchangsik/초보프로젝트/orders/memomind-one-2026-12-11/order-summary.md
   - /Users/tedchanglimchangsik/초보프로젝트/orders/memomind-one-2026-12-11/memomind-order-confirmation.jpg
+  - /Users/tedchanglimchangsik/초보프로젝트/memomind-one-dev/plugin-open-platform/README.md
+  - https://discord.gg/h2kHkQZq98
 aliases: [MemoMind One, 메모마인드 원, ME594952, CF8YIL50W]
 trust: checked
 ---
@@ -43,6 +45,27 @@ trust: checked
   - 우편번호: `26320`
   - 주소: `강원도 Wonju-si 155 Hyeonchung-ro, Yeongjin 2-cha Apt Ga-dong 404-ho, 대한민국`
 - **개인통관고유부호:** `P721156931304` (결제 직전 `추가 정보`란 입력 확인)
+
+## 수령 · 개발 연결 완료 (2026-12-26)
+
+- **수령 완료:** 마스터님이 12-26 안경을 실제로 쓰고 개발 연결까지 완료함을 직접 확인함.
+- **개발 도구 설치 (공식 배포):**
+  - 저장소: `memomind-open/plugin-open-platform` (공식 GitHub) → `~/초보프로젝트/memomind-one-dev/plugin-open-platform`에 클론 (약 149MB)
+  - **MemoMind Plugin Studio** (macOS Universal DMG)를 `/Applications/MemoMind Plugin Studio.app`에 설치·실행 확인
+  - 빌드 선행 조건 설치: `ninja`(Homebrew) + 전용 venv에 `PyNaCl` (GlassSDK 소스 암호화에 필요)
+  - 예제 빌드 완료: 휴대폰용 `.mmpkg` 18종, 안경용 `.gmp` 22종 — `./build.py` exit 0 확인
+- **실기 검증 완료:**
+  - 연결 경로 `컴퓨터(Studio) → 휴대폰(같은 와이파이 LAN, QR) → 안경(블루투스)` 실증
+  - `GM Web Bridge v2` (글라스 전용)는 빈 화면이 정상 (휴대폰 플러그인 미선택 시 그릴 내용 없음)
+  - `GM Snake v2`를 실제 안경 화면에서 실행 확인 — 개발자 연결 완성. 종료는 안경 버튼 길게 누르기(2초 카운트다운, 손을 떼면 취소) 후 원래 대시보드로 복귀 확인
+- **화이트리스트:** 개발자 승인 계정 `nanal737@gmail.com`으로 Studio 로그인·QR 설치 성공 → 화이트리스트 등록 및 실기 연결이 실제로 됨을 확인 (12-11의 "예정"에서 "완료"로 갱신)
+- **Discord 커뮤니티 가입 완료 (12-26):**
+  - 공식 서버 `Memomind` (초대 `https://discord.gg/h2kHkQZq98`, 멤버 3,484명·온라인 337명 실측) 가입, 닉네임 `ted_AI`
+  - 한국어 채널: `#한국어-korean` (대화방), `#dev-자료실` (개발 자료방) — `LOCAL COMMUNITIES` 카테고리
+  - `dev-자료실` 공유 사례: `passdacom/MemoLocalTrans` — 인터넷 불안정 환경용 오프라인 통역 앱 (GitHub)
+  - 크롬 권한 창(`이 기기의 다른 앱 및 서비스에 액세스`)은 **차단**이 정답 — 웹 가입·로그인에 불필요 (지호가 처음에 "허용"이라 잘못 안내했다가 두 번째 화면 확인 후 정정함)
+- **운영 메모 (다른 에이전트용):** 마스터님 맥은 듀얼 모니터. 기본 `screencapture`는 왼쪽(내장) 화면만 찍히니, 두 번째 화면은 `screencapture -x -D 2`로 찍을 것. 디스코드 등 작업 화면이 두 번째 화면에 있는 경우가 많음.
+- **남은 할 일:** 수령 완료로 통관 부가세 53,390원 환급 티켓 `[GXKGL6-0495VW]`(Lewis) 회신·청구 여부 확인 (12-22 정리 문서 기준 다음 단계, 실시 여부는 12-26 기준 미확인)
 
 ## 증빙 자료 경로
 - 전체 화면 캡처: `/Users/tedchanglimchangsik/초보프로젝트/orders/memomind-one-2026-12-11/memomind-order-confirmation.jpg`

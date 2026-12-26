@@ -4,6 +4,15 @@
 
 # log
 
+## [2026-12-26] query — MemoMind One 수령·개발 연결 완료를 서재에 기록 (지호)
+
+- 갱신: [[memomind-one-purchase-2026-12-11]] — 주문 대기 상태에서 "수령·개발 연결 완료" 절을 추가 (updated 2026-12-26)
+- 실측: 공식 `memomind-open/plugin-open-platform` 클론 → Studio 앱 설치·실행 → 예제 빌드(휴대폰 18·안경 22, exit 0) → `GM Snake v2` 실기 실행 확인 → 길게 누르기로 대시보드 복귀 확인
+- Discord: 공식 서버 가입(닉네임 `ted_AI`), `#한국어-korean`·`#dev-자료실` 확인. `dev-자료실`에 `passdacom/MemoLocalTrans` 오프라인 통역 앱 공유 사례 있음
+- 틀렸던 것: (1) 기본 스크린샷이 왼쪽(내장) 화면만 찍혀 두 번째 화면의 디스코드를 한동안 못 봤다. 앞으로 `screencapture -x -D 2` 사용. (2) 크롬 권한 창에 처음 "허용"이라 안내했다가, 두 번째 화면을 보고 "차단"으로 정정했다. 앱 액세스 권한은 웹 가입에 불필요
+- 미확인: 통관 부가세 53,390원 환급 티켓 `[GXKGL6-0495VW]` 청구 실시 여부는 이번 기록에서 확인하지 못함
+- 커밋 보류: 작업 시작 시점에 knot 워킹트리가 다른 에이전트들의 미커밋 변경으로 가득 차 있어(schema: 더러우면 중단·보고), 이번 변경([[memomind-one-purchase-2026-12-11]]·이 로그)은 커밋하지 않고 파일만 남김. 기존 미커밋 정리 후 커밋 필요
+
 ## [2026-12-16] update — 헤나 위스퍼 v1.4: 애플 내장 SpeechAnalyzer로 갈아탐 (해나)
 
 - 갱신: [[hena-whisper-guide]] — 오른쪽 Command 푸시투토크 → macOS 26 내장 SpeechAnalyzer/SpeechTranscriber 온디바이스 전사, 실패 시 Groq(turbo) 폴백
