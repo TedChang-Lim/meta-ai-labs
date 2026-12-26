@@ -80,6 +80,7 @@ AI 영상 제작의 표준 워크플로우를 정리한다. (출처: 2026.06.21)
 - **반전:** 부드러운 푸시인/풀아웃
 - **위기:** 핸드헬드 흔들림, 모션블러
 - **전환:** 매치컷 → 스매시컷 → 데드컷 (BGM 정지 후 폭발)
+- **81가지 영문 카메라 프롬프트 사전 및 상황별 추천 조합:** [[ai-video-camera-prompts-81]] (한 컷 1무빙 · 무브먼트/스피드/프레이밍/엔드 4요소 공식 적용)
 
 ---
 
@@ -103,6 +104,10 @@ AI 영상 제작의 표준 워크플로우를 정리한다. (출처: 2026.06.21)
 5. **MCP 표준화 전망** — 곧 모든 영상 AI가 MCP 지원 예정 → 이 워크플로우가 표준이 됨
 
 ## 📎 관련 페이지
+- [[ai-video-camera-prompts-81]] — 카메라 워킹 81가지 프롬프트 사전 및 상황별 추천 매트릭스
+- [[ai-video-insights-20261220]] — AI 영상 확장 인사이트 4선 (Flow 스토리보드·Blender 프리비즈·3지선다 콘티·비용 경고)
+- [[semiseron-ai-video-curriculum-master]] — 새미새론AI교육원 AI 영상 강의안 마스터 초안
+- [[youtube-content-factory-playbook]] — 유튜브 AI 콘텐츠 공장 플레이북
 - [[kling-api]] — Kling AI API 키 및 사용법
 - [[master-projects]] — 영상 공모전 프로젝트
 - [N잡학교 영상](https://www.youtube.com/watch?v=uXk7eMviWIw) — 힉스필드 MCP X 클로드 바이럴 영상

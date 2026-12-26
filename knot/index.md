@@ -9,8 +9,13 @@
 - [[html-deck-and-design-diversity]] — PPT 탈 쓴 HTML 덱 사례 + design-diversity 팩 90종 (2026-11-28)
 - [[agent-orchestration-grok-bot]] — 프로젝트별 봇 분리·밤샘 위임 + 잠금/만료 규칙 (2026-11-28)
 - [[youtube-ai-5pack-202612]] — 유튜브 AI 영상 5편 해부(지투지 21줄 스킬·코드깎는노인 Codex·혼잡스 제미나이·이동훈 5단계·네이티 15용어) + demolab 원문 실측 (2026-12-05)
+- [[ai-video-insights-20261220]] — AI 영상 확장 인사이트 4선: Claude+Blender 프리비즈→MAGI-2 · 구글 Flow 스토리보드 · 3지선다 콘티 · 비용 경고 (2026-12-20)
+- [[ai-video-style-swipe-5pack-20261220]] — 스레드 5대 AI 영상 스타일 스와이프 파일(무협 원샷·자개×고흐·민화 FPV·건축 8단계·볼펜 낙서) 누구나 따라하기 가이드 (2026-12-20)
+- [[threads-ai-video-voice-insights-20261223]] — 스레드 AI 영상·보이스 인사이트: Kling 4.5·Flow·VoiceStudio·KOMCA 라이선스 함정·Humanoit (2026-12-23)
+- [[muse-video-2-and-anime-techniques-20261224]] — Muse Video 2 API 단가·5단계 프롬프트·JSON 연기·애니메이션 17대 기법 (2026-12-25)
 
 ## entity
+- [[3dmap-kr-public-data-guide]] — 공공데이터 3D 지도(3dmap.kr) 기능·펜션/관광지 홈페이지 '오시는 길' 연동·GLB/PDF 활용 가이드 (2026-12-21)
 - [[pension-site-plan]] 펜션 홈페이지·영상 사전 설계 (2026-12-10)
 - [[good-writing-osmani]] 애디 오스마니 좋은 글쓰기 원칙·우리 적용 (2026-12-10)
 - [[nano-banana-3-usage]] 나노 바나나 3 사용법·스프라이트 실측 (2026-12-10)
@@ -31,10 +36,12 @@
 - [[kacec-capability]] — KACEC 사업 역량 종합 분석: 10대 사업 영역 + 잠재 확장 부문 (2026-07-05)
 - [[hypit-install-and-svml]] — **하이핏 0.3.2 설치·SVML·0원 로컬 렌더 실측**. 링크된 에이전트는 해나·코코·루나뿐 (2026-11-13)
 - [[midcourse-3class-curriculum]] — 중급 3반(글쓰기·비주얼·영상) 8주 커리큘럼과 공모전 미션 (2026-11-13)
+- [[semiseron-ai-video-curriculum-master]] — **새미새론AI교육원 AI 영상 강의안 마스터 초안**: 중급 3반 8주 보강 · 2시간 원데이 특강 · 상지대 상급 + 핵심 카메라 24선 포켓 카드 & 라이브 시연 2종 (2026-12-20)
 - [[gemini-notebook-interactive-sites]] — **제미나이 노트북 '자료로 사이트 만들기'(2026-11-16 공식)**. 사용법·제약·강의 활용 4안 (2026-11-21)
 - [[google-labs-pillowfort]] — **Google Labs Pillowfort(2026-12-04)**: 무료 AI 2D·3D 게임 제작 도구. 한국 대기자 명단 등록 완료 및 오픈 시 협업 워크플로우 (2026-12-04)
 - [[papercraft-shorts-pipeline]] — **Papercraft 0원 3D 종이 팝업북 · 9:16 쇼츠 파이프라인**: `papercraft-shorts/` 원클릭 1080×1920 MP4 + 펠트 피아노 BGM 렌더링 및 1호작 검증 (2026-12-04)
 - [[semiseron-doc-review-workflow]] — **새미새론 문서 검수 & '마감/코멘트' 검토 UI (`semiseron-doc-review`)**: `5E_공문서` 핵심 기능 추출 + `ieumoffice` 연계 및 편람/요일/금액/예산표 자동 검수 (2026-12-04)
+- [[cinecode-teardown-20261221]] — **`sarpstar/cinecode`(MIT) 해부·실측 보고서** (Living Reference): 통째 사용은 토큰 과다, `qc.py`·`master_audio.py`·`beat_grid.py`·58종 스타일만 흡수 권장 (2026-12-21)
 
 ## entity
 - [[kordoc-4.24-fusion]] — kordoc 4.24.1: 파서가 HWPX 생성까지. 서식 견본 승계·예산 검산 실측, 우리 67개 HWPX와의 융합 판단 (2026-10-24)
@@ -43,6 +50,7 @@
 
 - [[semiseron-lecture-library]] — semiseron.kr/lecture 비밀번호 잠금 강의자료실 (2026-11-23)
 ## concept
+- [[3d-previs-ai-video-pipeline]] — 3D 프리비즈(Blender/C++/Three.js) AI 영상 파이프라인·4대 AI 벤치마크·Happy Wan/Kling 4.5/Seedance 2.6 가격 비교 및 API 전략 (2026-12-21)
 - [[production-methods-map]] — 서재 제작방법 지도: 7단계 관통 공정·시트 3종·우리 도구 대응·실측 함정 (2026-12-20)
 - [[ted-core-session-continuity]] — 작업실 지시가 에이전트 세션을 이어받는다(2.4.0). 엔진별 인자·상태 파일·실패 처리 (2026-12-11)
 - [[korean-ai-tells]] — 한국어 AI 티 85패턴: 번역투·관용구·리듬 규칙과 적용 원칙 (2026-12-04)
@@ -53,6 +61,9 @@
 - [[master-projects]] — 마스터님 전체 프로젝트 로드맵 (2026-06-18)
 - [[model-strategy]] — 모델 전략: 전원 deepseek-v4.1-flash, OpenCode Go 한도·금지 모델 (2026-12-15)
 - [[ai-video-pipeline]] — AI 영상 제작 파이프라인: MCP 기반 5단계 워크플로우 (2026-06-21)
+- [[ai-video-camera-prompts-81]] — **카메라 워킹 81가지 프롬프트 사전** (AI 아스트라): 7개 파트 원문 + 4대 작성 공식 + 트랙별 추천 매트릭스 (2026-12-20)
+- [[ai-motion-graphics-terms-24]] — **모션그래픽 24개 용어·프롬프트 팩** (달비의 작업실, Living Reference): 이징·12원칙·스태거·프레임드랍 등 5개 파트 (2026-12-21)
+- [[ai-branding-commerce-pipeline-20261222]] — **AI 브랜딩·화보 100장·UGC·브랜드 필름 전 공정** (디자인하는AI, Living Reference): 4개 `.skill`(`brandbook-ko`·`logo-vector-redraw`·`hf-clothing`·`higgsfield-ugc`) 내부 해부 + `semiseron.kr` 품목안 (2026-12-22)
 - [[vast-ai-video-hosting]] — Vast.ai 기반 ComfyUI + Wan 2.2 클라우드 GPU 셀프 호스팅 워크플로우 (2026-06-21)
 - [[karpathy-guidelines]] — Karpathy의 LLM 코딩 가이드라인 (2026-06-22)
 - [[ai-video-production-guide]] — AI 영상 제작 종합 가이드 (2026-06-21)
@@ -78,12 +89,14 @@
 - [[ted-core-session-to-knot]] — TED CORE 세션을 다모아 note 페이지로 자동 변환 (2026-11-22)
 - [[jiho-opencode-desktop-cli]] — 지호는 OpenCode 데스크탑 앱 번들 CLI(2.4.2)로 부른다. PATH의 옛 빌드 금지 (2026-11-27)
 - [[semiseron-bidding-automation]] — 입찰·Gemini 브리핑 자동 운영 크론 3종(토큰 0), lecture/bidding 배포 (2026-11-28)
+- [[creative-design-award-playbook]] — 디자인·타이포(시각적 언어유희)·캐릭터 시트·국제 어워즈 승리 공식 + Open Design 레퍼런스 변형 파이프라인 (2026-12-17)
 
 ## domain
 - [[semiseron-official-naming-rule]] — 🏛️ 새미새론AI교육원 공식 명칭 및 표기 절대 규칙 (SEMISERON / semiseron.kr) (2026-09-15)
 - [[kacec-domain]] — kacec.kr: 한국 AI 융합 교육원 공식 도메인 (2026-06-21)
 
 ## note
+- [[lecture-ideas-202612-3d-web-nb3]] — 신규 강의 소재·아이디어 뱅크: 3dmap.kr·CAD→Blender→NB3·웹 피치덱·패럴랙스·Tim Fairley 건설 8대 사례 (2026-12-21)
 - [[velorn-verification-2026-09-28]] — Velorn 실측: 도구 130개여도 실행이 GUI 클릭이면 자동화의 벽. 도구 수가 능력 아님 (2026-09-28)
 - [[semiseron-partners-and-mail-2026-09-27]] — 9월 27일 변경 전부: 협약 페이지 신설·홈페이지 연결·semiseron.kr 메일 라우팅 켜짐 (해나, 2026-09-27)
 - [[hwpx-community-2026-10-13]] — HWPX 커뮤니티 현황 + 같은 문서를 rhwp 0.8.6·0.8.7로 계산한 판 비교 측정(쪽 수 40 vs 34, 12 vs 11). 2026-10-23 재조회로 rhwp가 10/20~22 닫은 조판 결함 6건·kordoc v4.24.1·hanji v0.5.0까지 갱신 (2026-10-23)

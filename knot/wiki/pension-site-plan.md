@@ -37,5 +37,6 @@ tags: [pension, website, parallax, video, wonju]
 7. 예산, 유지비, 수정 횟수 범위
 
 ## 관련
+- [[3dmap-kr-public-data-guide]]
 - [[nano-banana-3-usage]]
 - [[good-writing-osmani]]

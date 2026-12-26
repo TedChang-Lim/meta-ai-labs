@@ -51,5 +51,7 @@ Flow는 구글 계정만 있으면 되고 설치가 없다. 교육청·관공서
 - 숏폼·페이퍼컷: 소품 누끼를 투명 PNG로 바로 받는다.
 
 ## 관련
+- [[lecture-ideas-202612-3d-web-nb3]]
+- [[3dmap-kr-public-data-guide]]
 - [[artcraft-suite-update]]
 - [[hwpx-tools-comparison]]
