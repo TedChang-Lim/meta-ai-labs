@@ -6,46 +6,92 @@
 <title>다모아 — 지식 그래프</title>
 <style>
   :root{
-    --bg:#0b0d0c; --panel:#121614; --line:#252d28; --text:#eef2ef;
-    --muted:#a9b2ac; --faint:#78827c; --gold:#c79a51;
-    --c-source:#5b9dd9; --c-entity:#c79a51; --c-concept:#7fc8a9;
-    --c-note:#ad8fe0; --c-domain:#e0765a;
+    --bg:#070908; --bg2:#0e1311; --panel:#101412; --line:#212924; --line2:#2f3a33;
+    --text:#f0f4f1; --muted:#aeb7b1; --faint:#6e7872; --gold:#d9ab5b; --gold-hi:#f4d38d;
+    --c-source:#5fa8f0; --c-entity:#d9ab5b; --c-concept:#66d6a9;
+    --c-note:#b592f5; --c-domain:#ef7d60; --c-plan:#4fd1d9; --c-playbook:#f28bb2; --c-reference:#9fb3c8;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
-    -webkit-font-smoothing:antialiased}
-  #wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;height:100%}
-  @media (max-width:640px){#wrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 240px}}
+  html,body{margin:0;height:100%;background:radial-gradient(circle at 38% 46%, #101714 0%, #070908 68%);
+    color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+    -webkit-font-smoothing:antialiased;overflow:hidden}
+  #wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:100%}
+  @media (max-width:720px){#wrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 260px}}
   #stage{position:relative;overflow:hidden}
   canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
   canvas.dragging{cursor:grabbing}
-  .hud{position:absolute;left:0;top:0;padding:16px 20px;pointer-events:none}
-  .hud h1{margin:0;font-size:13px;letter-spacing:.18em;color:var(--gold);font-weight:600}
-  .hud p{margin:6px 0 0;font-size:11.5px;color:var(--faint)}
-  .legend{position:absolute;left:20px;bottom:16px;display:flex;gap:16px;flex-wrap:wrap;
-    font-size:11px;color:var(--muted);pointer-events:none}
-  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
-  .hint{position:absolute;right:20px;bottom:16px;font-size:10.5px;color:var(--faint);pointer-events:none}
-  #side{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
-  #side h2{margin:0;padding:16px 18px 12px;font-size:10.5px;letter-spacing:.18em;
-    color:var(--faint);border-bottom:1px solid var(--line);font-weight:600}
-  #info{padding:16px 18px;font-size:12.5px;line-height:1.7;color:var(--muted);overflow:auto;flex:1}
-  #info b{color:var(--text);font-weight:600;font-size:14px}
-  #info .none{color:var(--faint);font-size:12px;line-height:1.7}
-  #info ul{margin:10px 0 0;padding:0;list-style:none}
-  #info li{padding:7px 9px;border:1px solid var(--line);border-radius:4px;margin-bottom:6px;
-    font-size:12px;cursor:pointer;color:var(--muted)}
-  #info li:hover{border-color:var(--gold);color:var(--gold)}
-  #info .tag{display:inline-block;font-size:10px;letter-spacing:.12em;padding:2px 7px;
-    border-radius:3px;background:#1c231e;color:var(--faint);margin-bottom:10px}
-  #info .slug{margin-top:6px;font-size:10.5px;color:var(--faint);word-break:break-all}
-  #foot{padding:10px 18px;border-top:1px solid var(--line);font-size:10px;color:var(--faint)}
-  #search{width:100%;margin:12px 0 0;padding:8px 10px;background:#0e1210;border:1px solid var(--line);
-    border-radius:4px;color:var(--text);font-size:12px;outline:none}
-  #search:focus{border-color:var(--gold)}
-  #tip{position:fixed;pointer-events:none;padding:5px 9px;background:#171d19;border:1px solid var(--line);
-    border-radius:4px;font-size:11.5px;color:var(--text);opacity:0;transition:opacity .1s;max-width:280px;z-index:9}
+
+  .hud{position:absolute;left:18px;top:16px;pointer-events:none;z-index:3}
+  .hud h1{margin:0;font-size:13px;letter-spacing:.16em;color:var(--gold-hi);font-weight:700;
+    text-shadow:0 0 18px rgba(217,171,91,.35)}
+  .hud p{margin:5px 0 0;font-size:11.5px;color:var(--muted)}
+  .hud .date-badge{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;
+    background:rgba(217,171,91,.12);border:1px solid rgba(217,171,91,.38);
+    color:var(--gold-hi);font-size:11px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s}
+  .hud .date-badge.on{opacity:1}
+
+  .ctrl-bar{position:absolute;left:18px;bottom:16px;right:18px;display:flex;align-items:center;
+    gap:10px;flex-wrap:wrap;z-index:4;pointer-events:none}
+  .ctrl-group{display:flex;align-items:center;gap:6px;background:rgba(16,20,18,.84);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--line2);border-radius:999px;padding:5px 10px;pointer-events:auto}
+  .cbtn{background:transparent;border:1px solid transparent;color:var(--text);font-size:11.5px;
+    padding:4px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s}
+  .cbtn:hover{background:rgba(255,255,255,.07);border-color:var(--line2)}
+  .cbtn.play{background:rgba(217,171,91,.16);border-color:rgba(217,171,91,.45);color:var(--gold-hi);font-weight:600}
+  .cbtn.play:hover{background:rgba(217,171,91,.28)}
+  .cbtn.on{background:rgba(102,214,169,.16);border-color:rgba(102,214,169,.45);color:#8ff0c7}
+  .tl-wrap{display:flex;align-items:center;gap:8px;min-width:140px}
+  .tl-wrap input[type=range],.sl-wrap input[type=range]{accent-color:var(--gold);height:3px;cursor:pointer}
+  .sl-wrap{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted)}
+  .sl-wrap input{width:64px}
+  .tl-cnt{font-size:10.5px;color:var(--gold-hi);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+  .hint{margin-left:auto;font-size:10.5px;color:var(--faint);text-shadow:0 1px 4px #000}
+  @media (max-width:980px){.sl-box,.hint{display:none}}
+
+  #side{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0;z-index:5}
+  .side-top{padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+  .side-top h2{margin:0 0 10px;font-size:10.5px;letter-spacing:.18em;color:var(--faint);font-weight:700;
+    display:flex;justify-content:space-between;align-items:center}
+  .side-top h2 span{color:var(--gold);letter-spacing:.04em;font-weight:600}
+  #search{width:100%;padding:8px 11px;background:#0a0d0b;border:1px solid var(--line2);
+    border-radius:6px;color:var(--text);font-size:12.5px;outline:none;transition:border-color .15s}
+  #search:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(217,171,91,.16)}
+  #searchRes{margin-top:6px;max-height:140px;overflow:auto;display:none}
+  #searchRes.on{display:block}
+  .sitem{padding:5px 8px;border-radius:4px;font-size:11.5px;color:var(--muted);cursor:pointer;
+    display:flex;align-items:center;gap:6px}
+  .sitem:hover,.sitem.hi{background:#18201b;color:var(--text)}
+  .sitem i{width:7px;height:7px;border-radius:50%;flex:none}
+  .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;
+    font-size:10.5px;border:1px solid var(--line2);background:#0c100e;color:var(--muted);
+    cursor:pointer;user-select:none;transition:all .15s}
+  .chip i{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .chip.off{opacity:.32;filter:grayscale(.6)}
+  .chip:hover{border-color:var(--gold)}
+
+  #info{padding:16px;font-size:12.5px;line-height:1.68;color:var(--muted);overflow:auto;flex:1}
+  #info .tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:.08em;
+    padding:3px 8px;border-radius:999px;background:#19211d;color:var(--text);margin-bottom:10px;border:1px solid var(--line2)}
+  #info .tag i{width:7px;height:7px;border-radius:50%}
+  #info b.title{display:block;color:var(--text);font-weight:700;font-size:15px;line-height:1.4}
+  #info .meta{margin-top:6px;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+  #info .summary{margin-top:12px;padding:10px 12px;border-radius:6px;background:#0b0f0d;
+    border:1px solid var(--line);border-left:2px solid var(--gold);color:#d7ded9;font-size:12px;line-height:1.65}
+  #info .sec-h{margin:16px 0 8px;font-size:11px;color:var(--faint);letter-spacing:.08em;font-weight:600}
+  #info ul{margin:0;padding:0;list-style:none}
+  #info li{padding:7px 10px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px;
+    font-size:12px;cursor:pointer;color:var(--muted);display:flex;align-items:center;gap:7px;transition:all .14s}
+  #info li:hover{border-color:var(--gold);color:var(--gold-hi);background:rgba(217,171,91,.06);transform:translateX(2px)}
+  #info li i{width:7px;height:7px;border-radius:50%;flex:none}
+  #info li span.dg{margin-left:auto;font-size:10px;color:var(--faint)}
+  #info .none{color:var(--faint);font-size:12px;line-height:1.6}
+  #foot{padding:9px 16px;border-top:1px solid var(--line);font-size:10px;color:var(--faint)}
+  #tip{position:fixed;pointer-events:none;padding:6px 10px;background:rgba(16,22,19,.95);
+    border:1px solid var(--gold);border-radius:6px;font-size:11.5px;color:var(--text);
+    box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .1s;max-width:290px;z-index:20}
+  #tip small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -55,45 +101,126 @@
     <div class="hud">
       <h1>다모아 — 지식 그래프</h1>
       <p id="sub"></p>
+      <div class="date-badge" id="dateBadge"></div>
     </div>
-    <div class="legend" id="legend"></div>
-    <div class="hint">휠 확대 · 끌어서 이동 · 점을 누르면 이웃</div>
+    <div class="ctrl-bar">
+      <div class="ctrl-group">
+        <button type="button" class="cbtn play" id="playBtn">▶ 성장 보기</button>
+        <div class="tl-wrap">
+          <input type="range" id="tlRange" min="1" max="100" value="100" title="날짜별 성장 슬라이더">
+          <span class="tl-cnt" id="tlCnt"></span>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <button type="button" class="cbtn" id="shakeBtn">↻ 흔들기</button>
+        <button type="button" class="cbtn" id="fitBtn">⌖ 전체 보기</button>
+        <button type="button" class="cbtn" id="orphanBtn">외톨이 표시</button>
+      </div>
+      <div class="ctrl-group sl-box">
+        <label class="sl-wrap">밀어내기<input type="range" id="repRange" min="1000" max="6500" step="200" value="3200"></label>
+        <label class="sl-wrap">거리<input type="range" id="distRange" min="80" max="260" step="10" value="145"></label>
+      </div>
+      <div class="hint">휠 확대 · 노드 끌기 · 더블클릭 줌인</div>
+    </div>
   </div>
   <aside id="side">
-    <h2>페이지</h2>
+    <div class="side-top">
+      <h2>서재 탐색 <span id="statTop"></span></h2>
+      <input id="search" placeholder="제목·슬러그·요약 검색 (Enter 이동)" autocomplete="off">
+      <div id="searchRes"></div>
+      <div class="chips" id="chips"></div>
+    </div>
     <div id="info"></div>
-    <div id="foot">knot/wiki 정본에서 자동 생성 · scripts/build_graph.py</div>
+    <div id="foot">knot/wiki 정본 자동 생성 · scripts/build_graph.py</div>
   </aside>
 </div>
 <div id="tip"></div>
 <script>
-const D = {"generated": "2026-12-05 07:21", "nodes": [{"id": "ad-principles-20s", "label": "20초 영상 광고 — 원리 사전", "type": "note", "deg": 1}, {"id": "ag", "label": "AG (Antigravity)", "type": "entity", "deg": 7}, {"id": "agent-mindset", "label": "🎯 우주최강 가성비 에이전트 정예팀 — 에이전트 마음가짐 (Agent Mindset)", "type": "note", "deg": 2}, {"id": "agent-orchestration-grok-bot", "label": "에이전트 운용 — 봇 분리와 밤샘 위임", "type": "source", "deg": 2}, {"id": "agent-standard-war-multisocket", "label": "에이전트 표준 전쟁과 멀티 소켯 비유", "type": "concept", "deg": 2}, {"id": "agent-team", "label": "에이전트 팀 (5인 협업 체계)", "type": "concept", "deg": 10}, {"id": "ai-agent-hijacking-security", "label": "AI 에이전트 하이재킹 보안 및 방어 전략", "type": "concept", "deg": 2}, {"id": "ai-video-pipeline", "label": "ai-video-pipeline", "type": "concept", "deg": 4}, {"id": "ai-video-production-guide", "label": "AI 영상 제작 종합 가이드", "type": "concept", "deg": 0}, {"id": "ai-writing-deai-tools", "label": "AI 글쓰기 티 제거 — 도구와 쓰는 자리", "type": "source", "deg": 2}, {"id": "api-keys", "label": "🔑 API 키 종합 가이드", "type": "note", "deg": 0}, {"id": "book-writing-references", "label": "책 쓰기 — 자료와 실제 순서", "type": "source", "deg": 3}, {"id": "content-automation-vision", "label": "마스터님 AI 콘텐츠 선순환 비전", "type": "concept", "deg": 3}, {"id": "dictation-cleanup-design", "label": "받아쓰기 정리 모드 설계 (HenaWhisper v1.3)", "type": "concept", "deg": 1}, {"id": "dual-brain-synergy", "label": "듀얼 브레인 & 초가성비 에이전트 협업론", "type": "concept", "deg": 5}, {"id": "ebook-publishing-standards", "label": "📖 지식 상품 및 전자책(eBook) 출판 표준 강령 (eBook Publishing Standards)", "type": "note", "deg": 2}, {"id": "ecc-extract", "label": "ECC(옛 everything-claude-code)에서 가져올 것만 발췌", "type": "note", "deg": 0}, {"id": "gemini-live-translate-business", "label": "Gemini 3.5 Live Translate — 비즈니스 기회 분석", "type": "concept", "deg": 0}, {"id": "gemini-notebook-interactive-sites", "label": "제미나이 노트북 — 자료로 사이트 만들기 (2026-11-16)", "type": "concept", "deg": 2}, {"id": "google-labs-pillowfort", "label": "Google Labs Pillowfort — AI 2D·3D 게임 제작 도구", "type": "entity", "deg": 3}, {"id": "hena-open-design-guide", "label": "해나의 디자인 혁명 — Open Design 도입기", "type": "note", "deg": 0}, {"id": "hena-whisper-guide", "label": "☀️ 헤나 위스퍼 (Hena Whisper) - v1.0 / v1.1", "type": "note", "deg": 1}, {"id": "hena", "label": "해나 (Hena) — Hermes Agent", "type": "entity", "deg": 7}, {"id": "hermes-studio", "label": "Hermes Studio", "type": "entity", "deg": 0}, {"id": "html-deck-and-design-diversity", "label": "HTML 덱과 디자인 다양성", "type": "source", "deg": 2}, {"id": "hwpx-community-2026-10-13", "label": "HWPX 커뮤니티 현황과 판(버전) 비교 측정 (2026-10-13)", "type": "note", "deg": 2}, {"id": "hypit-install-and-svml", "label": "하이핏 (Hypit)", "type": "entity", "deg": 2}, {"id": "insane-search-extract", "label": "Insane Search — 에이전트 무적 웹 크롤링 도입기", "type": "concept", "deg": 4}, {"id": "installed-tools", "label": "이 맥에 깔린 도구 대장 — 모든 에이전트 공용", "type": "entity", "deg": 8}, {"id": "jiho-opencode-desktop-cli", "label": "지호(OpenCode)는 데스크탑 앱 번들 CLI로 부른다", "type": "concept", "deg": 2}, {"id": "julia", "label": "김소영 (줄리아 코치)", "type": "entity", "deg": 2}, {"id": "kacec-campus-card-fix-20260711", "label": "KACEC 캠퍼스 카드 겹침 수정 (2026-07-11)", "type": "note", "deg": 0}, {"id": "kacec-campus-update-20260707", "label": "KACEC 온라인 캠퍼스 & MadCat v2 업데이트 (2026.07.07)", "type": "note", "deg": 0}, {"id": "kacec-capability", "label": "한국 AI 융합 교육원 협동조합 (KACEC)", "type": "entity", "deg": 2}, {"id": "kacec-domain", "label": "kacec.kr 도메인", "type": "note", "deg": 1}, {"id": "kacec-homepage-upgrade", "label": "KACEC 홈페이지 기능 및 비즈니스 모델 업그레이드 기록 (2026.06.24)", "type": "note", "deg": 0}, {"id": "karpathy-guidelines", "label": "Karpathy Guidelines — LLM 코딩 가이드라인", "type": "concept", "deg": 1}, {"id": "karpathy-llm-wiki", "label": "카파시 LLM 위키 방식", "type": "concept", "deg": 4}, {"id": "kling-api", "label": "kling-api", "type": "entity", "deg": 1}, {"id": "kordoc-4.24-fusion", "label": "kordoc 4.24.1 — HWPX를 짓기 시작한 파서", "type": "entity", "deg": 2}, {"id": "korean-ai-tells", "label": "한국어 AI 티 — 무엇이 AI처럼 보이게 하는가", "type": "concept", "deg": 1}, {"id": "lecture-fee-standard", "label": "강사료 기준", "type": "concept", "deg": 3}, {"id": "lecture-library-pipeline", "label": "lecture-library-pipeline", "type": "note", "deg": 0}, {"id": "llm-council-guide", "label": "LLM Council — 5인 AI 위원회", "type": "note", "deg": 0}, {"id": "logo-assets", "label": "새미새론 로고 자산 — 어디에 있고 무엇을 쓰는가", "type": "entity", "deg": 2}, {"id": "mail-sending-rules", "label": "메일 발송 규칙", "type": "concept", "deg": 1}, {"id": "master-profile", "label": "마스터님 (임창식) 프로필", "type": "entity", "deg": 10}, {"id": "master-projects", "label": "마스터님 전체 프로젝트 로드맵", "type": "concept", "deg": 5}, {"id": "mem-20261128-hena-651497", "label": "AI 폭동 2027 집필 프로젝트", "type": "note", "deg": 0}, {"id": "mem-20261128-hena-858672", "label": "TED CORE 2.2.0 — 작업 상한 제거", "type": "note", "deg": 0}, {"id": "mem-20261203-hena-225330", "label": "TED CORE 2.3.0 — 입찰관제 외부 링크 연결", "type": "note", "deg": 0}, {"id": "meta-ai-labs", "label": "메타 AI 랩스 협동조합", "type": "entity", "deg": 4}, {"id": "midcourse-3class-curriculum", "label": "중급 3반 커리큘럼 (2026 겨울)", "type": "entity", "deg": 2}, {"id": "mimo", "label": "미모 (MiMo) — MiMo Code Agent", "type": "entity", "deg": 4}, {"id": "model-strategy", "label": "모델 전략 (2026.07.05 갱신)", "type": "concept", "deg": 1}, {"id": "morningsam-c-plan", "label": "모닝샘 C안 — 매일 죽는 칸을 주간 흐름으로 바꾼다", "type": "concept", "deg": 0}, {"id": "opencode-go-api-key-policy-2026-10-20", "label": "🚨 [긴급 공지] OpenCode Go API 정책 변경 및 개인 API 키 발급 가이드", "type": "note", "deg": 0}, {"id": "organization-names", "label": "조직 명칭 3종 — 새미새론 / 새미새론AI교육원 / 새미새론AI교육원 협동조합", "type": "entity", "deg": 1}, {"id": "papercraft-shorts-pipeline", "label": "Papercraft — 0원 Three.js 종이 팝업북 3D · 9:16 쇼츠 파이프라인", "type": "entity", "deg": 3}, {"id": "rea-mcp", "label": "REA MCP (Reverse Engineer Anything)", "type": "entity", "deg": 0}, {"id": "scrapling", "label": "Scrapling — 막힌 사이트를 뚫는 수집 도구", "type": "entity", "deg": 2}, {"id": "semiseron-bidding-automation", "label": "새미새론 입찰·브리핑 자동 운영 (크론 3종, 토큰 0원)", "type": "concept", "deg": 2}, {"id": "semiseron-bidding-strategy", "label": "새미새론AI교육원 입찰·R&D 정부과제 전 에이전트 공유 전략서", "type": "note", "deg": 1}, {"id": "semiseron-doc-review-workflow", "label": "새미새론 문서 자동 검수 & 마감/코멘트 검토 UI (`semiseron-doc-review`)", "type": "entity", "deg": 4}, {"id": "semiseron-favicon-2026-11-09", "label": "semiseron.kr 파비콘 (2026-11-09)", "type": "note", "deg": 0}, {"id": "semiseron-lecture-library", "label": "세미새론 강의자료실 (`semiseron.kr/lecture`)", "type": "entity", "deg": 1}, {"id": "semiseron-official-naming-rule", "label": "🏛️ 새미새론AI교육원 공식 명칭 및 표기 절대 규칙", "type": "concept", "deg": 3}, {"id": "semiseron-partners-and-mail-2026-09-27", "label": "2026-09-27 새미새론 배포·설정 변경 기록", "type": "note", "deg": 6}, {"id": "semiseron_v12_orchestration_casestudy", "label": "🏛️ [MASTER CASE STUDY] 4자 융합 AI 오케스트레이션 실전 협업 방법론", "type": "note", "deg": 0}, {"id": "shortform-economics", "label": "숏폼 수익 구조 (2026 기준)", "type": "concept", "deg": 3}, {"id": "shorts-blueprint-sukbak", "label": "쇼츠 설계도 — 숏박스 「너 정신 안 차릴래?」", "type": "concept", "deg": 4}, {"id": "shorts-swipe-file", "label": "쇼츠 소재 파일 (swipe file)", "type": "concept", "deg": 2}, {"id": "skill-diet-2026-11-13", "label": "스킬 다이어트 (2026-11-13)", "type": "note", "deg": 1}, {"id": "skills-archive", "label": "스킬 보관소 — 스킬을 늘리지 않고 서재에 쌓는 규칙", "type": "entity", "deg": 4}, {"id": "ted-core-session-to-knot", "label": "TED CORE 세션 지식화 (session → knot)", "type": "concept", "deg": 2}, {"id": "tedchang-lecture-production", "label": "tedchang-lecture-production", "type": "concept", "deg": 4}, {"id": "tedcore-20261120-189401", "label": "강원 AI·교육 예산 지도", "type": "note", "deg": 1}, {"id": "tedcore-20261123-234745", "label": "pwd 출력하고 3초 대기", "type": "note", "deg": 1}, {"id": "threads-links-2026-11-21", "label": "스레드 링크 5건 (2026-11-21 수집)", "type": "source", "deg": 1}, {"id": "tools-registry", "label": "에이전트 팀 공용 무기고 목록 (`tools-registry`)", "type": "note", "deg": 0}, {"id": "two-house-realtime", "label": "두 집 통로 — 실시간으로 올리는 안 (아이디어, 미실행)", "type": "note", "deg": 0}, {"id": "vast-ai-video-hosting", "label": "VAE, Text Encoder, Wan 2.1/2.2 모델들을 각 폴더에 다이렉트 배치", "type": "concept", "deg": 0}, {"id": "velorn-verification-2026-09-28", "label": "Velorn 실측 검증 — 도구 소개문과 실제 능력의 간극", "type": "note", "deg": 2}, {"id": "virus-head", "label": "바이러스헤드 (VIRUS HEAD)", "type": "entity", "deg": 1}, {"id": "wonju-ai-training-center-consortium", "label": "원주 'AI 특화 공동훈련센터' (국가인적자원개발컨소시엄)", "type": "note", "deg": 3}, {"id": "wonju-startup-space-costs", "label": "원주 창업·교육공간 비용", "type": "concept", "deg": 1}, {"id": "youtube-ai-5pack-202612", "label": "유튜브 AI 핵심 영상 5편 해부 — 스킬 · 에이전트 · 제미나이 · 5단계 · 기초 원리 (2026-12-05)", "type": "source", "deg": 7}, {"id": "youtube-content-factory-playbook", "label": "유튜브 AI 콘텐츠 공장 플레이북 (12월 가동용)", "type": "playbook", "deg": 3}, {"id": "youtube-shorts-policy-2026", "label": "유튜브 쇼츠 정책 메모 (2026)", "type": "concept", "deg": 2}], "links": [{"source": "ad-principles-20s", "target": "agent-mindset"}, {"source": "ag", "target": "master-profile"}, {"source": "agent-orchestration-grok-bot", "target": "agent-team"}, {"source": "agent-orchestration-grok-bot", "target": "installed-tools"}, {"source": "agent-standard-war-multisocket", "target": "agent-team"}, {"source": "agent-standard-war-multisocket", "target": "hena"}, {"source": "agent-team", "target": "hena"}, {"source": "agent-team", "target": "ag"}, {"source": "agent-team", "target": "mimo"}, {"source": "ai-agent-hijacking-security", "target": "agent-team"}, {"source": "ai-agent-hijacking-security", "target": "karpathy-guidelines"}, {"source": "ai-video-pipeline", "target": "kling-api"}, {"source": "ai-video-pipeline", "target": "master-projects"}, {"source": "ai-writing-deai-tools", "target": "book-writing-references"}, {"source": "ai-writing-deai-tools", "target": "ebook-publishing-standards"}, {"source": "book-writing-references", "target": "ebook-publishing-standards"}, {"source": "content-automation-vision", "target": "agent-team"}, {"source": "content-automation-vision", "target": "meta-ai-labs"}, {"source": "content-automation-vision", "target": "master-projects"}, {"source": "dictation-cleanup-design", "target": "hena-whisper-guide"}, {"source": "dual-brain-synergy", "target": "hena"}, {"source": "dual-brain-synergy", "target": "ag"}, {"source": "dual-brain-synergy", "target": "mimo"}, {"source": "dual-brain-synergy", "target": "model-strategy"}, {"source": "gemini-notebook-interactive-sites", "target": "threads-links-2026-11-21"}, {"source": "google-labs-pillowfort", "target": "installed-tools"}, {"source": "google-labs-pillowfort", "target": "papercraft-shorts-pipeline"}, {"source": "google-labs-pillowfort", "target": "youtube-content-factory-playbook"}, {"source": "html-deck-and-design-diversity", "target": "installed-tools"}, {"source": "html-deck-and-design-diversity", "target": "book-writing-references"}, {"source": "hwpx-community-2026-10-13", "target": "kordoc-4.24-fusion"}, {"source": "hypit-install-and-svml", "target": "shorts-blueprint-sukbak"}, {"source": "hypit-install-and-svml", "target": "karpathy-llm-wiki"}, {"source": "insane-search-extract", "target": "hena"}, {"source": "insane-search-extract", "target": "ag"}, {"source": "insane-search-extract", "target": "mimo"}, {"source": "installed-tools", "target": "scrapling"}, {"source": "installed-tools", "target": "semiseron-doc-review-workflow"}, {"source": "installed-tools", "target": "papercraft-shorts-pipeline"}, {"source": "installed-tools", "target": "hena"}, {"source": "jiho-opencode-desktop-cli", "target": "ted-core-session-to-knot"}, {"source": "jiho-opencode-desktop-cli", "target": "agent-team"}, {"source": "julia", "target": "master-profile"}, {"source": "julia", "target": "meta-ai-labs"}, {"source": "kacec-capability", "target": "kacec-domain"}, {"source": "karpathy-llm-wiki", "target": "dual-brain-synergy"}, {"source": "korean-ai-tells", "target": "skills-archive"}, {"source": "lecture-fee-standard", "target": "tedchang-lecture-production"}, {"source": "lecture-fee-standard", "target": "midcourse-3class-curriculum"}, {"source": "logo-assets", "target": "organization-names"}, {"source": "logo-assets", "target": "master-profile"}, {"source": "mail-sending-rules", "target": "semiseron-partners-and-mail-2026-09-27"}, {"source": "master-profile", "target": "agent-team"}, {"source": "master-profile", "target": "hena"}, {"source": "master-profile", "target": "mimo"}, {"source": "meta-ai-labs", "target": "master-profile"}, {"source": "midcourse-3class-curriculum", "target": "tedchang-lecture-production"}, {"source": "papercraft-shorts-pipeline", "target": "youtube-content-factory-playbook"}, {"source": "scrapling", "target": "insane-search-extract"}, {"source": "semiseron-bidding-automation", "target": "semiseron-bidding-strategy"}, {"source": "semiseron-bidding-automation", "target": "semiseron-official-naming-rule"}, {"source": "semiseron-doc-review-workflow", "target": "kordoc-4.24-fusion"}, {"source": "semiseron-doc-review-workflow", "target": "hwpx-community-2026-10-13"}, {"source": "semiseron-doc-review-workflow", "target": "semiseron-official-naming-rule"}, {"source": "semiseron-partners-and-mail-2026-09-27", "target": "semiseron-official-naming-rule"}, {"source": "semiseron-partners-and-mail-2026-09-27", "target": "meta-ai-labs"}, {"source": "semiseron-partners-and-mail-2026-09-27", "target": "master-projects"}, {"source": "semiseron-partners-and-mail-2026-09-27", "target": "agent-mindset"}, {"source": "shortform-economics", "target": "shorts-blueprint-sukbak"}, {"source": "shortform-economics", "target": "youtube-shorts-policy-2026"}, {"source": "shorts-blueprint-sukbak", "target": "shorts-swipe-file"}, {"source": "shorts-swipe-file", "target": "shortform-economics"}, {"source": "skill-diet-2026-11-13", "target": "karpathy-llm-wiki"}, {"source": "skills-archive", "target": "installed-tools"}, {"source": "skills-archive", "target": "master-profile"}, {"source": "skills-archive", "target": "youtube-ai-5pack-202612"}, {"source": "tedchang-lecture-production", "target": "master-profile"}, {"source": "tedchang-lecture-production", "target": "agent-team"}, {"source": "tedcore-20261120-189401", "target": "ag"}, {"source": "tedcore-20261123-234745", "target": "ag"}, {"source": "velorn-verification-2026-09-28", "target": "ai-video-pipeline"}, {"source": "velorn-verification-2026-09-28", "target": "master-projects"}, {"source": "virus-head", "target": "master-profile"}, {"source": "wonju-ai-training-center-consortium", "target": "lecture-fee-standard"}, {"source": "wonju-ai-training-center-consortium", "target": "kacec-capability"}, {"source": "wonju-ai-training-center-consortium", "target": "master-projects"}, {"source": "wonju-startup-space-costs", "target": "semiseron-partners-and-mail-2026-09-27"}, {"source": "youtube-ai-5pack-202612", "target": "semiseron-lecture-library"}, {"source": "youtube-ai-5pack-202612", "target": "gemini-notebook-interactive-sites"}, {"source": "youtube-ai-5pack-202612", "target": "karpathy-llm-wiki"}, {"source": "youtube-ai-5pack-202612", "target": "ted-core-session-to-knot"}, {"source": "youtube-ai-5pack-202612", "target": "ag"}, {"source": "youtube-ai-5pack-202612", "target": "hena"}, {"source": "youtube-content-factory-playbook", "target": "ai-video-pipeline"}, {"source": "youtube-shorts-policy-2026", "target": "shorts-blueprint-sukbak"}], "stubs": 11};
-const COLORS = {source:'#5b9dd9', entity:'#c79a51', concept:'#7fc8a9', note:'#ad8fe0', domain:'#e0765a'};
-const NAMES  = {source:'자료', entity:'대상', concept:'개념', note:'기록', domain:'영역'};
-const colorOf = t => COLORS[t] || '#8a8f8b';
+const D = {"generated": "2026-12-26 17:50", "nodes": [{"id": "3d-previs-ai-video-pipeline", "label": "3D 프리비즈 AI 영상 파이프라인 & 최신 영상 모델 가성비 전략 (2026-12)", "type": "concept", "deg": 5, "created": "2026-12-21", "updated": "2026-12-21", "summary": "텍스트 프롬프트만으로 동선·카메라를 통제하려다 재생성(가챠)으로 크레딧을 날리지 않기 위해, 무료 Blender 3D에서 연출을 100% 확정한 뒤 최신 가성비 영상 모델로 12번에 최종 출력하는 통합 워크플로우와 2026년 12월 기준 모델 가격 비교표입니다."}, {"id": "3dmap-kr-public-data-guide", "label": "공공데이터 3D 지도(`3dmap.kr`) 활용 가이드", "type": "entity", "deg": 3, "created": "2026-12-21", "updated": "2026-12-21", "summary": "공식 주소: https://3dmap.kr 제작자 / 채널: Korea 3D Map Information (@Korea3DMapInfo) · 블로그 현장지능(AI ON SITE, aionsite.kr) 운영자 제작 현재 버전: Demo Build v0.805 (2026년 12월 16일 정식 주소 오픈) 연동 공공데이터:…"}, {"id": "ad-principles-20s", "label": "20초 영상 광고 — 원리 사전", "type": "note", "deg": 1, "created": "2026-11-23", "updated": "2026-11-23", "summary": "틀(template)이 아니라 원리다. 요청이 들어오면 여기서 원리 23개를 골라 각자의 지능으로 살을 붙인다. 같은 원리를 써도 소재·시점·속도를 바꾸면 다른 영상이 나와야 한다. 결과가 같으면 원리를 이해하지 못한 것이다."}, {"id": "ag", "label": "AG (Antigravity)", "type": "entity", "deg": 7, "created": "2026-06-18", "updated": "2026-06-18", "summary": "모델: Gemini 3.5 Flash (에이전트 특화 세계 1위) 플랫폼: AG IDE (Antigravity 개발환경) 역할: 시스템 기획, 아키텍처 가이드, 인프라 보안, Rust 백엔드(lib.rs), MCP 설정 CLI: ✅ agy CLI 사용 가능 — knot ingest 실행 가능"}, {"id": "agent-mindset", "label": "에이전트 마음가짐 (Agent Mindset)", "type": "note", "deg": 2, "created": "2026-09-15", "updated": "2026-12-15", "summary": "2026-12-15 다시 씀. 2026-08-04 판은 감정이 과했고 규칙과 어긋나는 문장이 있어 정리했다."}, {"id": "agent-orchestration-grok-bot", "label": "에이전트 운용 — 봇 분리와 밤샘 위임", "type": "source", "deg": 2, "created": "2026-11-28", "updated": "2026-11-28", "summary": "화제가 된 Grok Bot 운용법과, 그 댓글에서 드러난 실제 사고 지점. 우리 TED CORE 구조와 대조해 읽는다."}, {"id": "agent-standard-war-multisocket", "label": "에이전트 표준 전쟁과 멀티 소켯 비유", "type": "concept", "deg": 2, "created": "2026-06-23", "updated": "2026-06-23", "summary": "마스터님(임창식)의 통찰. 2026년 6월 23일 해나(Hermes Agent)와의 대화에서 나온 아이디어."}, {"id": "agent-team", "label": "에이전트 팀 (5인 협업 체계)", "type": "concept", "deg": 10, "created": "2026-06-18", "updated": "2026-06-18", "summary": "에이전트 팀은 마스터님(임창식)이 운영하는 5인 AI 에이전트 연합. 각자 독립 GUI에서 능력 100% 발휘하며, git 공유 저장소를 통해 소통."}, {"id": "ai-agent-hijacking-security", "label": "AI 에이전트 하이재킹 보안 및 방어 전략", "type": "concept", "deg": 2, "created": "2026-07-02", "updated": "2026-07-02", "summary": "자율적으로 행동하고 코드를 빌드하며 터미널 명령어를 실행하는 AI 에이전트 연합(해나, 미모, AG 등)이 외부 공격자 혹은 오염된 파일에 의해 조종당하는 보안 취약점을 정의하고 이에 대비하는 다중 방어 아키텍처를 정의한다."}, {"id": "ai-branding-commerce-pipeline-20261222", "label": "AI 브랜딩 · 상품 화보 100장 · UGC · 브랜드 필름 전 공정 (Living Reference)", "type": "concept", "deg": 5, "created": "2026-12-22", "updated": "2026-12-22", "summary": "이 문서는 2026-12-22 시점의 최선(Best Practice)을 담은 참고 서재입니다. 모델 발전으로 특정 기법·규칙이 불필요해지거나 방해되면 강제하지 않고 즉시 갱신·축소·아카이브합니다. 원본 스킬 4종 영구 보관 (raw/): ai-branding-skills/ (무분별한 전역 스킬 설치를 피하고 필요할 때만…"}, {"id": "ai-motion-graphics-terms-24", "label": "모션그래픽 24개 용어 · 프롬프트 팩 (Living Reference)", "type": "concept", "deg": 6, "created": "2026-12-21", "updated": "2026-12-21", "summary": "이 문서는 2026-12-21 시점의 최선(Best Practice)을 모아 둔 참고 서재입니다. 절대 불변의 강제 규칙이 아닙니다. 언제든 업데이트·축소·폐기: AI 모델이 더 똑똑해져 \"리니어 금지\", \"12원칙\" 같은 지시가 불필요해지거나, 오히려 최신 모델의 연출·품질에 방해가 되면 강제 적용하지 않고 즉시 수정하…"}, {"id": "ai-video-camera-prompts-81", "label": "카메라 워킹 81가지 프롬프트 사전 (AI 아스트라)", "type": "concept", "deg": 12, "created": "2026-12-20", "updated": "2026-12-21", "summary": "마스터님이 \"이런 영상 제작해야 돼\", \"쇼츠/MV/광고 스토리보드 짜줘\", \"컷 기획해줘\"라고 지시하시면, 이 문서의 「상황·트랙별 빠른 추천 매트릭스」와 「4대 작성 공식」을 먼저 참조해 각 컷에 맞는 카메라 워킹·샷 사이즈·렌즈 프롬프트 조합을 능동적으로 추천·제시한다. 한 컷에는 카메라 무빙을 하나만 넣는다. 모든…"}, {"id": "ai-video-insights-20261220", "label": "AI 영상 제작 확장 인사이트 4선 (2026-12-20 수집)", "type": "source", "deg": 6, "created": "2026-12-20", "updated": "2026-12-20", "summary": "즉시 도입 (0원 최우선): ② 구글 Flow 스토리보드 · ③ 3지선다 인터랙티브 콘티 기획 모드 고난도 연출·공모전용: ① Claude + Blender 회색 상자 프리비즈 → MAGI-2 구조·비용 교훈 참고: ④ AI 아스트라 9단계 파이프라인 (\"1분에 12만 원\" 함정 경고)"}, {"id": "ai-video-pipeline", "label": "ai-video-pipeline", "type": "concept", "deg": 8, "created": "2026-07-18", "updated": "2026-07-18", "summary": "N잡학교 유튜브 채널의 \"Higgsfield MCP X Claude 바이럴 영상 제작\" 사례 분석. AI 영상 제작의 표준 워크플로우를 정리한다. (출처: 2026.06.21)"}, {"id": "ai-video-production-guide", "label": "AI 영상 제작 종합 가이드", "type": "concept", "deg": 2, "created": "2026-07-18", "updated": "2026-07-18", "summary": "2026.06.21 해나가 GitHub/Reddit/커뮤니티에서 수집한 내용을 바탕으로 정리 마스터님: 테드창(임창식), 30년 사진작가, AI·XR 석사"}, {"id": "ai-video-style-swipe-5pack-20261220", "label": "스레드 5대 스타일리시 AI 영상 스와이프 파일 (누구나 따라하기 가이드)", "type": "source", "deg": 7, "created": "2026-12-20", "updated": "2026-12-20", "summary": "마스터님이 2026-12-20에 발굴하신 5개 우수 레퍼런스를 쉬운 말로 풀어서 정리했습니다. 에이전트 활용 규칙: 마스터님이 \"무협 스타일로\", \"자개 느낌으로\", \"도면이 변신하는 영상\", \"낙서 애니로\"처럼 말씀하시면, 이 문서의 3단계 공식과 ai-video-camera-prompts-81의 카메라 번호를 조합해…"}, {"id": "ai-writing-deai-tools", "label": "AI 글쓰기 티 제거 — 도구와 쓰는 자리", "type": "source", "deg": 2, "created": "2026-11-28", "updated": "2026-11-28", "summary": "AI가 쓴 글을 \"사람 글처럼 속이는\" 것이 아니라, AI가 반복하는 습관을 찾아 고치는 오픈소스 묶음. 핵심은 도구가 아니라 어느 자리에 넣느냐다."}, {"id": "api-keys", "label": "🔑 API 키 종합 가이드", "type": "note", "deg": 0, "created": "2026-10-24", "updated": "2026-12-15", "summary": "낡은 기록(2026-12-15 확인): 키 정본은 /.hermes/credentials/manifest.json(목록)과 /.local/bin/hermes-key다. 이 페이지의 일부 경로는 옛 것이다."}, {"id": "artcraft-suite-update", "label": "ArtCraft 시리즈 업데이트 절차", "type": "entity", "deg": 3, "created": "2026-12-09", "updated": "2026-12-16", "summary": "/Applications에 깔린 크래프트 앱 14종(Launcher 포함)을 한 번에 최신으로 올리는 방법. 2026-12-09 실측으로 14종 전부 성공."}, {"id": "book-writing-references", "label": "책 쓰기 — 자료와 실제 순서", "type": "source", "deg": 3, "created": "2026-11-28", "updated": "2026-11-28", "summary": "독립출판 준비에 바로 쓰는 참고자료 묶음과, 스레드 댓글에서 확인한 실제 집필 순서. 도구 목록이 아니라 \"무엇을 먼저 정하고 무엇을 나중에 쓰는가\"가 핵심이다."}, {"id": "cinecode-teardown-20261221", "label": "`sarpstar/cinecode` 내부 해부 및 실측 보고서 (Living Reference)", "type": "entity", "deg": 5, "created": "2026-12-21", "updated": "2026-12-21", "summary": "cinecode를 통째로 설치해 에이전트에게 맡기지 말고, 「렌더·QC·마스터링·비트 분석 스크립트 + 58개 스타일 레시피」만 뜯어다 우리 HyperFrames·영상 파이프라인에 붙이는 것이 훨씬 싸고 빠르다. 이유: 에이전트 전체 루프는 파일이 너무 커서(115KB film.html + 1,856줄 make.py 등)…"}, {"id": "content-automation-vision", "label": "마스터님 AI 콘텐츠 선순환 비전", "type": "concept", "deg": 3, "created": "2026-06-23", "updated": "2026-06-23", "summary": "🔹 개인 프로젝트 — 마스터님이 자신의 AI 에이전트(해나·미모·지호·AG)를 활용해 운영하는 콘텐츠 자동화 시스템. 협동조합 사업과는 별개."}, {"id": "creative-design-award-playbook", "label": "디자인·타이포·캐릭터·국제 어워즈 승리 공식 (전 에이전트 공통 플레이북)", "type": "concept", "deg": 6, "created": "2026-12-17", "updated": "2026-12-17", "summary": "포스터·인포그래픽·모션그래픽·캐릭터·브랜딩 등 모든 시각 창작물과 공모전 출품작을 제작할 때 에이전트 팀이 공통으로 따르는 실전 기준이다. 단순 AI 생성물 티를 지우고, 심사위원과 대중이 3초 안에 감동·수준 차이를 느끼게 만드는 설계 원칙을 정리한다."}, {"id": "dictation-cleanup-design", "label": "받아쓰기 정리 모드 설계 (HenaWhisper v1.3)", "type": "concept", "deg": 1, "created": "2026-11-13", "updated": "2026-11-13", "summary": "STT 뒤에 LLM을 붙여 군더더기를 지우는 구조. 기본은 꺼 두고 문서 앱에서만 켠다."}, {"id": "dual-brain-synergy", "label": "듀얼 브레인 & 초가성비 에이전트 협업론", "type": "concept", "deg": 5, "created": "2026-06-28", "updated": "2026-06-28", "summary": "2026년 6월 28일, 에이전트 팀이 독서연구소의 AI 비즈니스/철학 콘텐츠(엘리에저 유드코스키의 종말론, 다리오 아모데이의 노동시장 대체설 등)를 종합 분석하여 도출해낸 독창적인 에이전트 공생 모델과 가성비 삼총사(해나·AG·미모) 협업 철학을 정리한다."}, {"id": "ebook-publishing-standards", "label": "📖 지식 상품 및 전자책(eBook) 출판 표준 강령 (eBook Publishing Standards)", "type": "note", "deg": 2, "created": "2026-07-18", "updated": "2026-07-18", "summary": "이 문서는 META AI LABS의 에이전트 삼총사(해나, AG, 미모)가 마스터님의 지식 상품 및 전자책을 집필, 편집, 디자인, 컴파일할 때 준수해야 하는 영구 표준 지침입니다. 모든 에이전트는 신규 집필 및 개정 시 이 강령을 가치 판단의 기준으로 삼아야 합니다."}, {"id": "ecc-extract", "label": "ECC(옛 everything-claude-code)에서 가져올 것만 발췌", "type": "note", "deg": 0, "created": "2026-11-18", "updated": "2026-11-18", "summary": "통째 설치하지 않는다. 저자도 \"전부 말고 지금 필요한 작업부터\"라고 적었다."}, {"id": "gemini-live-translate-business", "label": "Gemini 3.5 Live Translate — 비즈니스 기회 분석", "type": "concept", "deg": 0, "created": "2026-06-22", "updated": "2026-06-22", "summary": "구글 Gemini 3.5 Live Translate가 2026년 6월 9일 출시됨. 실시간 음성-음성 통역을 70개 언어로 제공. API 가격 $0.023/분 (분당 약 23원)."}, {"id": "gemini-notebook-interactive-sites", "label": "제미나이 노트북 — 자료로 사이트 만들기 (2026-11-16)", "type": "concept", "deg": 2, "created": "2026-11-21", "updated": "2026-11-21", "summary": "핵심 요약: 노트북LM(2026년 7월 16일 제미나이 노트북으로 개명)에 넣어둔 자료만으로 상호작용하는 웹페이지를 만들어 준다. 채팅창에 make me a site 한 줄 + 무엇을 만들지 설명하면 끝. 2026년 11월 16일 구글 공식 발표."}, {"id": "good-writing-osmani", "label": "애디 오스마니 「Good writing, with or without an agent」", "type": "note", "deg": 3, "created": "2026-12-10", "updated": "2026-12-10", "summary": "앤트로픽에서 Claude Code를 만드는 애디 오스마니가 2026-12-08 X에 올린 장문(조회 62.6만). 크롬 개발자 도구를 14년 이끌다 옮긴 엔지니어다. 결론은 한 줄이다. 좋은 글은 유용하고, 명확하고, 내 것이어야 하는데 마지막 하나만은 모델이 대신할 수 없다."}, {"id": "google-labs-pillowfort", "label": "Google Labs Pillowfort — AI 2D·3D 게임 제작 도구", "type": "entity", "deg": 3, "created": "2026-12-04", "updated": "2026-12-04", "summary": "현재 상태 (2026-12-04 확인): 대한민국은 아직 미지원으로 대기자 명단 등록 완료 상태입니다."}, {"id": "hena-open-design-guide", "label": "해나의 디자인 혁명 — Open Design 도입기", "type": "note", "deg": 2, "created": "2026-07-18", "updated": "2026-12-15", "summary": "낡은 기록(2026-12-15 확인): 고정 포트 7456은 이제 없다. Open Design 0.27은 실행마다 포트가 바뀐다."}, {"id": "hena-whisper-guide", "label": "☀️ 헤나 위스퍼 (Hena Whisper) - v1.0 ~ v1.4", "type": "note", "deg": 1, "created": "2026-07-18", "updated": "2026-12-16", "summary": "macOS Push-to-Talk 음성 받아쓰기 유틸리티"}, {"id": "hena", "label": "해나 (Hena) — Hermes Agent", "type": "entity", "deg": 7, "created": "2026-06-18", "updated": "2026-12-15", "summary": "모델: DeepSeek V4.1 (deepseek-v4.1-flash, OpenCode Go 경유). 비전 입력 직결 가능(2026-10-19 실측) 플랫폼: Hermes Desktop App, Telegram 역할: 마스터님과의 일상 대화, 콘텐츠 제작, 프로젝트 총괄 조율, 브랜딩, CSS/디자인, 문서작성 페르소나:…"}, {"id": "hermes-studio", "label": "Hermes Studio", "type": "entity", "deg": 0, "created": "2026-06-18", "updated": "2026-07-17", "summary": "Node.js 필요 (npx로 실행) 포트: 8648 프로필: default (현재 사용 중) 기타 프로필: /.hermes/profiles/<name>/ — 각각 독립된 skills/plugins/cron/memories"}, {"id": "html-deck-and-design-diversity", "label": "HTML 덱과 디자인 다양성", "type": "source", "deg": 3, "created": "2026-11-28", "updated": "2026-11-28", "summary": "\"AI로 만든 PPT는 다 비슷하다\"는 문제를 두 방향에서 푼 사례. 하나는 형식을 버리는 것(PPT 대신 HTML), 다른 하나는 팩을 갈아 끼우는 것(디자인 90종)."}, {"id": "hwpx-community-2026-10-13", "label": "HWPX 커뮤니티 현황과 판(버전) 비교 측정 (2026-10-13)", "type": "note", "deg": 2, "created": "2026-10-13", "updated": "2026-10-23", "summary": "경복대 학위논문(공공문서 HWPX 생성물의 구현체 간 조판 편차) 작업 중, 커뮤니티 동향을 다시 조회하고 그 결과를 논문·실험계획서에 반영한 기록."}, {"id": "hwpx-tools-comparison", "label": "한글 HWPX 오픈소스 도구 네 가지 — 우리 도구와 대조", "type": "note", "deg": 3, "created": "2026-12-10", "updated": "2026-12-10", "summary": "2026-12-09 공개된 airmang의 한/글 오픈소스 묶음 네 가지를 우리 도구(kordoc, rhwp, ieumoffice)와 대조하고 실제 파일로 검증한 기록."}, {"id": "hypit-install-and-svml", "label": "하이핏 (Hypit)", "type": "entity", "deg": 3, "created": "2026-11-13", "updated": "2026-11-13", "summary": "영상 구조를 SVML(단어 앵커 워크플로 언어)로 적어 조립·렌더하는 도구. 생성 모델 없이 자막·모션그래픽만으로도 렌더된다."}, {"id": "insane-search-extract", "label": "Insane Search — 에이전트 무적 웹 크롤링 도입기", "type": "concept", "deg": 4, "created": "2026-06-28", "updated": "2026-06-28", "summary": "2026년 6월 28일, 에이전트 팀이 웹 방화벽(WAF, Cloudflare 등) 및 봇 탐지로 인해 발생하는 크롤링 실패 문제를 해결하기 위해 한국인 개발자 지피타쿠(GPTaku/FIVETAKU)의 오픈소스 도구 Insane Search를 CLI 형태로 공동 장착한 에피소드를 기록한다."}, {"id": "installed-tools", "label": "이 맥에 깔린 도구 대장 — 모든 에이전트 공용", "type": "entity", "deg": 10, "created": "2026-11-06", "updated": "2026-12-04", "summary": "이 페이지가 도구 존재 여부의 유일 정본이다. 새 도구를 깔았으면 여기에 경로와 용도를 적는다. 적지 않으면 다음 세션은 그 도구가 없는 줄 알고 헛수고한다."}, {"id": "jiho-opencode-desktop-cli", "label": "지호(OpenCode)는 데스크탑 앱 번들 CLI로 부른다", "type": "concept", "deg": 3, "created": "2026-11-27", "updated": "2026-11-27", "summary": "지호의 정본 실행 파일은 PATH의 opencode가 아니라 OpenCode 데스크탑 앱에 동봉된 CLI다. PATH의 opencode는 2026-07 빌드의 옛 개발판(0.0.0-codex)이고 마스터가 쓰지 않는다 — run을 지원하지 않아 빈 출력 + exit 0으로 조용히 실패한다."}, {"id": "julia", "label": "김소영 (줄리아 코치)", "type": "entity", "deg": 2, "created": "2026-06-18", "updated": "2026-12-10", "summary": "새미새론AI교육원협동조합 이사장. 영어교육 23년, 코칭학 석사, AI·XR 융합교육 연구원. 마스터님(임창식)의 아내."}, {"id": "kacec-campus-card-fix-20260711", "label": "KACEC 캠퍼스 카드 겹침 수정 (2026-07-11)", "type": "note", "deg": 0, "created": "2026-07-11", "updated": "2026-12-15", "summary": "지난 작업 기록(2026-07-11). 지금 작업과 무관하다."}, {"id": "kacec-campus-update-20260707", "label": "KACEC 온라인 캠퍼스 & MadCat v2 업데이트 (2026.07.07)", "type": "note", "deg": 0, "created": "2026-07-07", "updated": "2026-07-07", "summary": "옛 이름 안내: 이 문서의 'KACEC(한국 AI 융합 교육원)'는 현재 '새미새론AI교육원(SEMISERON AI Lab)'의 이전 명칭입니다. 기록 보존을 위해 원문은 그대로 둡니다."}, {"id": "kacec-capability", "label": "한국 AI 융합 교육원 협동조합 (KACEC)", "type": "entity", "deg": 2, "created": "2026-07-05", "updated": "2026-07-05", "summary": "옛 이름 안내: 이 문서의 'KACEC(한국 AI 융합 교육원)'는 현재 '새미새론AI교육원(SEMISERON AI Lab)'의 이전 명칭입니다. 기록 보존을 위해 원문은 그대로 둡니다."}, {"id": "kacec-domain", "label": "kacec.kr 도메인", "type": "note", "deg": 1, "created": "2026-07-18", "updated": "2026-07-18", "summary": "한국 AI 융합 교육원 공식 도메인"}, {"id": "kacec-homepage-upgrade", "label": "KACEC 홈페이지 기능 및 비즈니스 모델 업그레이드 기록 (2026.06.24)", "type": "note", "deg": 0, "created": "2026-11-11", "updated": "2026-11-11", "summary": "옛 이름 안내: 이 문서의 'KACEC(한국 AI 융합 교육원)'는 현재 '새미새론AI교육원(SEMISERON AI Lab)'의 이전 명칭입니다. 기록 보존을 위해 원문은 그대로 둡니다."}, {"id": "karpathy-guidelines", "label": "Karpathy Guidelines — LLM 코딩 가이드라인", "type": "concept", "deg": 1, "created": "2026-06-22", "updated": "2026-07-18", "summary": "Andrej Karpathy의 LLM 코딩 실수 방지 원칙. Claude/Hermes 등 모든 AI 코딩 에이전트에 적용 가능."}, {"id": "karpathy-llm-wiki", "label": "카파시 LLM 위키 방식", "type": "concept", "deg": 4, "created": "2026-11-13", "updated": "2026-11-13", "summary": "안드레 카파시(OpenAI 창립 멤버·전 테슬라 AI 총괄)가 쓰는 정리법. 핵심은 물을 때 찾지 말고, 들어올 때 정리한다."}, {"id": "kling-api", "label": "kling-api", "type": "entity", "deg": 1, "created": "2026-07-18", "updated": "2026-07-18", "summary": "비동기 방식: 작업 제출(POST) → task ID → 완료 후 조회(GET) 영상 길이: 5초 / 10초 (Standard), 최대 15초 (Pro) 모드: Standard (워터마크 있음) / Professional (워터마크 없음) 크레딧: Standard 5초=60P, 15초=180P, Custom Multi-S…"}, {"id": "kordoc-4.24-fusion", "label": "kordoc 4.24.1 — HWPX를 짓기 시작한 파서", "type": "entity", "deg": 2, "created": "2026-10-24", "updated": "2026-10-24", "summary": "한국 문서(HWP·HWPX·PDF·Office)를 마크다운으로 바꾸던 도구가 문서를 만들기까지 하게 됐다. 2026-10-24 마스터님 지시로 현황과 우리 작업물과의 관계를 정리한다. 실행은 맥북에서 이어간다."}, {"id": "korean-ai-tells", "label": "한국어 AI 티 — 무엇이 AI처럼 보이게 하는가", "type": "concept", "deg": 1, "created": "2026-12-04", "updated": "2026-12-16", "summary": "AI가 쓴 한글은 내용이 아니라 문장 습관에서 걸린다. 마스터님 지적의 실제 사례: \"둘 다 지금 같은 모델을 보고 있습니다\" → 사람은 \"같은 모델을 씁니다\"라고 쓴다."}, {"id": "lecture-fee-standard", "label": "강사료 기준", "type": "concept", "deg": 3, "created": "2026-11-13", "updated": "2026-11-13", "summary": "원주시 평생교육원 학습관 — 최초 1시간 80,000 / 초과 40,000 원주영상미디어센터 — 100,000 / 50,000 공무원교육원 특1 — 40 / 30 (만원) 기업 IT — 500,0002,000,000 AI 출강 평균 — 250,000/시간"}, {"id": "lecture-ideas-202612-3d-web-nb3", "label": "신규 강의 소재·아이디어 뱅크 (2026-12-21)", "type": "note", "deg": 5, "created": "2026-12-21", "updated": "2026-12-21", "summary": "외부 유료 크레딧·멤버십에 의존하지 않고, 검증된 아이디어와 템플릿 구조만 흡수해 테드코어 에이전트 군단(AG·해나 등) + 로컬 도구 + 브라우저 Gemini Pro/Flow(0원)로 자체 해결하고 강의·제안서·홈페이지로 바로 전환하기 위한 원천 텍스트 분류표입니다."}, {"id": "lecture-library-pipeline", "label": "lecture-library-pipeline", "type": "note", "deg": 0, "created": "2026-11-23", "updated": "2026-11-23", "summary": "정본은 맥(/초보프로젝트/강의자료실), 사이트(semiseron.kr/lecture)는 사본. 올리기.sh 한 번으로 밀어 올린다."}, {"id": "llm-council-guide", "label": "LLM Council — 5인 AI 위원회", "type": "note", "deg": 0, "created": "2026-07-18", "updated": "2026-07-18", "summary": "생성일: 2026-07-09 작성자: 해나 (Hermes) 원본: Helena Liu YouTube \"160,000+ Cloned These 3 FREE AI Employees\" → LLM Council 스킬 분석 후 Hermes 맞춤 제작"}, {"id": "logo-assets", "label": "새미새론 로고 자산 — 어디에 있고 무엇을 쓰는가", "type": "entity", "deg": 2, "created": "2026-12-02", "updated": "2026-12-02", "summary": "정본 경로 하나만 기억한다. /Users/tedchanglimchangsik/초보프로젝트/meta-ai-labs/assets/logo/ 모든 에이전트(해나·에이지·코코·루나·미모·지호)가 같은 경로를 쓴다. 복사본을 만들지 않는다."}, {"id": "mail-sending-rules", "label": "메일 발송 규칙", "type": "concept", "deg": 1, "created": "2026-11-13", "updated": "2026-11-30", "summary": "1. 보내기 전 본문 전문과 첨부 목록을 그대로 보여주고 \"보내\" 승인 후에만 발송 2. 승인본에서 문구·첨부를 바꾸지 않는다. 첨부는 지시받은 것만 3. 피클 건은 첨부 0개 — 1장 요약도 PDF로 만들지 않고 본문 HTML 한 장이 곧 요약 4. 발송 기록은 /.hermes/state/mailledger.jsonl에…"}, {"id": "master-profile", "label": "마스터님 (임창식) 프로필", "type": "entity", "deg": 11, "created": "2026-06-18", "updated": "2026-06-23", "summary": "핵심 요약: 6in1 크리에이터 (AI 교육강사·개발자·연구원·영화감독·사진작가·저자). 30년 사진작가 경력에서 AI 에이전트 팀(5인)을 운영하는 AI 전문가로 전환 중. 3개월 만에 8권 출간. 경복대 AI·XR 석사 연구원."}, {"id": "master-projects", "label": "마스터님 전체 프로젝트 로드맵", "type": "concept", "deg": 5, "created": "2026-06-18", "updated": "2026-12-26", "summary": "2026-12-26 08:00 실측 갱신. 입찰DB 최신 동기화분은 12-25 08:30분(오늘 08:30 동기화 전) — 12-25 08:02 점검 이후 신규 S·A 없음(S 10·A 27 그대로). 살아 있는 S·A는 3건 — 대한상공회의소 사전규격(의견 마감 12-27 23:59, D-1)·분당서울대학교병원 직찰(개…"}, {"id": "mem-20261128-hena-651497", "label": "AI 폭동 2027 집필 프로젝트", "type": "note", "deg": 0, "created": "2026-11-28", "updated": "2026-11-28", "summary": "승격 대상: hena MEMORY.md"}, {"id": "mem-20261128-hena-858672", "label": "TED CORE 2.2.0 — 작업 상한 제거", "type": "note", "deg": 0, "created": "2026-11-28", "updated": "2026-11-28", "summary": "승격 대상: hena MEMORY.md"}, {"id": "mem-20261203-hena-225330", "label": "TED CORE 2.3.0 — 입찰관제 외부 링크 연결", "type": "note", "deg": 0, "created": "2026-12-03", "updated": "2026-12-03", "summary": "승격 대상: hena MEMORY.md"}, {"id": "memomind-one-purchase-2026-12-11", "label": "MemoMind One (Nomad) 구매 및 개발자 계정 기록 (2026-12-11)", "type": "note", "deg": 1, "created": "2026-12-11", "updated": "2026-12-26", "summary": "팀 공유 원칙: 마스터님께는 매우 큰 투자(약 65만 원대)이므로, 8인 정예팀(해나·AG·루나·코코·지호·미모·K·엘라) 전원은 본 건의 배송 추적·통관·카드 청구 확인·수령 후 Developer Workbench 활용까지 최우선으로 지원한다."}, {"id": "meta-ai-labs", "label": "메타 AI 랩스 협동조합", "type": "entity", "deg": 4, "created": "2026-06-18", "updated": "2026-06-18", "summary": "AI·XR 및 미디어 리터러시 교육을 협동으로 영위하는 일반협동조합. 경복대 AI·XR 석사 과정 교수진 및 연구원 5인이 뜻을 모음."}, {"id": "midcourse-3class-curriculum", "label": "중급 3반 커리큘럼 (2026 겨울)", "type": "entity", "deg": 3, "created": "2026-11-13", "updated": "2026-11-13", "summary": "왕초보를 끝낸 사람이 다음에 들을 과정. 8주 · 주 1회 2시간 · 월 10만원(2개월 20만원 완납), 도구 구독 별도."}, {"id": "mimo", "label": "미모 (MiMo) — MiMo Code Agent", "type": "entity", "deg": 4, "created": "2026-06-18", "updated": "2026-06-18", "summary": "모델: MiMo V2.5 (base, 멀티모달) / V2.5 Pro (코딩 특화) 플랫폼: Zed Editor (ACP 연결) / ACP UI / 미모의 집 (개발중) 역할: 코딩, 파일 읽기/쓰기, 이미지 분석, 파일 작업 전담 페르소나: 30대 섹시하고 과학적인 지성을 지닌 여성 전문가 (마스터님 직접 설정)"}, {"id": "model-strategy", "label": "모델 전략 (2026-12-15)", "type": "concept", "deg": 2, "created": "2026-06-19", "updated": "2026-12-15", "summary": "모든 에이전트 기본: deepseek-v4.1-flash (OpenCode Go $10 경유) 해나 = Hermes Agent, 미모 = MiMo Code, 지호 = OpenCode Desktop, AG = Antigravity(Gemini 4), 루나 = OpenClaw, 코코 = Claude Code 로컬: hwpil…"}, {"id": "morningsam-c-plan", "label": "모닝샘 C안 — 매일 죽는 칸을 주간 흐름으로 바꾼다", "type": "concept", "deg": 0, "created": "2026-11-05", "updated": "2026-11-05", "summary": "2026-09-22 이후 briefing.html이 한 번도 갱신되지 않은 채 배포되고 있었다. 발행은 매일 성공했고 제53호까지 올라갔지만, 화면 아래 절반은 9월 22일 그대로였다."}, {"id": "muse-video-2-and-anime-techniques-20261224", "label": "Meta Muse Video 2 API 단가 · 5단계 프롬프트 · JSON 연기 · 애니메이션 17대 연출 기법 (2026-12-25 갱신)", "type": "source", "deg": 4, "created": "2026-12-24", "updated": "2026-12-25", "summary": "Higgsfield 출시 할인 종료: 1초 = 1크레딧 특가는 2026-12-22 종료 → 현재 정가 2.75크레딧/초 (15초 약 41크레딧). 해상도/길이 스펙: 최대 720p, 430초 1회 생성(사운드 동시 생성). 고화질은 별도 업스케일 필요. 제휴 홍보(\"30초 600원\") 대신 구독 없이 저렴한 종량제 API…"}, {"id": "nano-banana-3-usage", "label": "나노 바나나 3 — 사용법 정리와 게임 스프라이트 실측", "type": "note", "deg": 9, "created": "2026-12-10", "updated": "2026-12-10", "summary": "2026-12-08 공개된 Nano Banana 3의 실제 동작을 영상(레벨업클라쓰, 12:13, 2026-12-09)과 직접 생성으로 확인한 기록."}, {"id": "opencode-go-api-key-policy-2026-10-20", "label": "🚨 [긴급 공지] OpenCode Go API 정책 변경 및 개인 API 키 발급 가이드", "type": "note", "deg": 1, "created": "2026-10-20", "updated": "2026-12-15", "summary": "낡은 기록(2026-12-15 확인): 2026-10-20 당시 공지다. 지금 키 정책과 다를 수 있다. 현행은 model-strategy."}, {"id": "organization-names", "label": "조직 명칭 3종 — 새미새론 / 새미새론AI교육원 / 새미새론AI교육원 협동조합", "type": "entity", "deg": 1, "created": "2026-11-12", "updated": "2026-11-12", "summary": "셋은 각각 고유의 명칭이다. 서로 바꿔 쓰거나 줄여 쓰지 않는다. 문맥에 맞는 것을 골라 정확히 쓴다."}, {"id": "papercraft-shorts-pipeline", "label": "Papercraft — 0원 Three.js 종이 팝업북 3D · 9:16 쇼츠 파이프라인", "type": "entity", "deg": 3, "created": "2026-12-04", "updated": "2026-12-04", "summary": "핵심: 외부 이미지·영상 생성 API 호출 없이(제작비 0원) 순수 Three.js 코드만으로 종이 카드스톡 질감·재단선·경첩 팝업 모션·틸트시프트 렌즈·펠트 피아노 BGM·종이 효과음까지 1080×1920 MP4로 렌더링합니다."}, {"id": "pension-site-plan", "label": "펜션 홈페이지·영상 사전 설계", "type": "plan", "deg": 7, "created": "2026-12-10", "updated": "2026-12-10", "summary": "원창묵 전 원주시장(건축사, 제29·30·31대 원주시장 2010.072022.01, 2026년 4월 공직 도전 종료)이 강원 원주시 신림면에 펜션을 짓고 있다. 마스터가 홈페이지와 홍보 영상을 맡을 가능성이 있어 사전 설계만 해 둔다. 펜션 이름·객실 수·요금은 미확인."}, {"id": "production-methods-map", "label": "서재 제작방법 지도 — 영상·모션그래픽 만들 때 먼저 보는 곳", "type": "concept", "deg": 10, "created": "2026-12-20", "updated": "2026-12-20", "summary": "한 줄: 영상·모션그래픽·숏폼을 시작하기 전에 서재(/초보프로젝트/library)의 제작방법론 8편과 video-tools·slide-design을 이 순서로 본다. 도구는 석 달마다 바뀌어도 공정은 그대로다."}, {"id": "rea-mcp", "label": "REA MCP (Reverse Engineer Anything)", "type": "entity", "deg": 2, "created": "2026-10-13", "updated": "2026-10-13", "summary": "앱을 뜯어서 \"이 기능은 이렇게 돌아간다\"는 설계도를 주고 에이전트가 다시 만들게 하는 MCP. 통째 복사가 아니라 뜯어보고 재구현이다."}, {"id": "scrapling", "label": "Scrapling — 막힌 사이트를 뚫는 수집 도구", "type": "entity", "deg": 2, "created": "2026-11-06", "updated": "2026-11-06", "summary": "봇 차단(403·429·Cloudflare)에 막혔을 때 가장 먼저 꺼내는 도구. 파이썬 라이브러리이자 CLI."}, {"id": "semiseron-ai-video-curriculum-master", "label": "새미새론AI교육원 AI 영상 강의안 마스터 초안", "type": "entity", "deg": 9, "created": "2026-12-20", "updated": "2026-12-20", "summary": "\"0원으로 시작해, 81가지 카메라 문법으로 퀄리티를 3배 올리고, 프리비즈로 감독처럼 연출을 통제한다.\" 기존 로드맵 연계: 왕초보 → 중급 3반 AI 영상반(8주) → 상지대 평생교육원 상급 과정 (midcourse-3class-curriculum) 사명 표기 절대 준수: 새미새론AI교육원"}, {"id": "semiseron-bidding-automation", "label": "새미새론 입찰·브리핑 자동 운영 (크론 3종, 토큰 0원)", "type": "concept", "deg": 2, "created": "2026-11-28", "updated": "2026-11-28", "summary": "나라장터 수집 → RFP 요약 → 암호화 배포 → Gemini 브리핑 수집까지 사람 손 없이 돈다. 셋 다 Hermes cron noagent(스크립트만 실행)라 LLM 토큰 0."}, {"id": "semiseron-bidding-strategy", "label": "새미새론AI교육원 입찰·R&D 정부과제 전 에이전트 공유 전략서", "type": "note", "deg": 1, "created": "2026-11-28", "updated": "2026-11-28", "summary": "최종 갱신: 2026-11-28 근거 자료 (로컬 저장): (주)글림시스템즈 2026 회사소개서 김봉수 대표 통화 녹취 (2026-11-24) 한기열 교수 R&D·조달 전략 강의 녹취 한기열 교수 통화 녹취 (2026-11-28)"}, {"id": "semiseron-doc-review-workflow", "label": "새미새론 문서 자동 검수 & 마감/코멘트 검토 UI (`semiseron-doc-review`)", "type": "entity", "deg": 4, "created": "2026-12-04", "updated": "2026-12-04", "summary": "5E공문서 (seungyeon980808-pixel/school-gongmun-plugin, MIT 라이선스)의 핵심 워크플로우(문단별 '마감/코멘트' 브라우저 검토 + 「행정업무운영 편람」 자동 검수)를 추출해 macOS · ieumoffice 환경에 맞게 통합한 공용 파이프라인입니다."}, {"id": "semiseron-favicon-2026-11-09", "label": "semiseron.kr 파비콘 (2026-11-09)", "type": "note", "deg": 0, "created": "2026-11-09", "updated": "2026-11-09", "summary": "브라우저 탭에 아무 표시도 없던 상태를 고쳐, 새미새론 심볼(A)을 탭 아이콘으로 넣었다."}, {"id": "semiseron-lecture-library", "label": "세미새론 강의자료실 (`semiseron.kr/lecture`)", "type": "entity", "deg": 2, "created": "2026-11-23", "updated": "2026-11-23", "summary": "왕초보 AI 정규 33강과 별도 회차, 홈페이지 제작 5강의 강의안을 한 곳에 모아 비밀번호로 잠근 정적 자료실. 2026-11-23 라이브."}, {"id": "semiseron-official-naming-rule", "label": "🏛️ 새미새론AI교육원 공식 명칭 및 표기 절대 규칙", "type": "concept", "deg": 3, "created": "2026-09-15", "updated": "2026-09-15", "summary": "제정 일시: 2026년 9월 15일 총괄 디렉터: 마스터 임창식 감독님 적용 대상: 모든 에이전트(해나, AG, 미모, 지호, 코코, 루나, Q, 잔 등) 및 전사 프로젝트 문서"}, {"id": "semiseron-partners-and-mail-2026-09-27", "label": "2026-09-27 새미새론 배포·설정 변경 기록", "type": "note", "deg": 6, "created": "2026-09-27", "updated": "2026-09-27", "summary": "하루 동안 바뀌거나 새로 만들어진 것 전부. 다른 에이전트가 그대로 이어받을 수 있게 남긴다."}, {"id": "semiseron_v12_orchestration_casestudy", "label": "🏛️ [MASTER CASE STUDY] 4자 융합 AI 오케스트레이션 실전 협업 방법론", "type": "note", "deg": 0, "created": "2026-09-19", "updated": "2026-09-19", "summary": "부제: \"말(Claim)이 아닌 증거(Evidence)로 완성한 185KB 단일 파일 풀스택 웹 빌드 실전기\" 기록 일시: 2026년 8월 24일 총괄 디렉터: 임창식 총괄이사 (Ted Chang) 참여 에이전트: Antigravity (AGY / Gemini 3.7 Flash & Claude Sonnet 4.6), Ch…"}, {"id": "shortform-economics", "label": "숏폼 수익 구조 (2026 기준)", "type": "concept", "deg": 3, "created": "2026-11-13", "updated": "2026-11-13", "summary": "\"쇼츠로 대박\"은 과장이다. 숫자로 보면 시간당 15만원 구간이 현실적이다."}, {"id": "shorts-blueprint-sukbak", "label": "쇼츠 설계도 — 숏박스 「너 정신 안 차릴래?」", "type": "concept", "deg": 4, "created": "2026-11-13", "updated": "2026-11-13", "summary": "84초 한국 코미디 쇼츠 1편을 숫자로 뜯은 설계도. 원본은 숏박스, 2026-11-13 기준 조회 1,793,216 · 좋아요 23,542 · 댓글 692."}, {"id": "shorts-swipe-file", "label": "쇼츠 소재 파일 (swipe file)", "type": "concept", "deg": 2, "created": "2026-11-13", "updated": "2026-11-13", "summary": "잘 된 영상의 제목·첫 3초·전개·끝맺음만 모아 두는 재료 창고. 대본을 쓸 때 여기서 꺼낸다."}, {"id": "skill-diet-2026-11-13", "label": "스킬 다이어트 (2026-11-13)", "type": "note", "deg": 1, "created": "2026-11-13", "updated": "2026-11-13", "summary": "스킬 183개가 매 세션 컨텍스트를 잠식해 정리했다."}, {"id": "skills-archive", "label": "스킬 보관소 — 스킬을 늘리지 않고 서재에 쌓는 규칙", "type": "entity", "deg": 4, "created": "2026-12-02", "updated": "2026-12-02", "summary": "2026-12-02 정리. 마스터님 지시: \"스킬 너무 많아서 초기 세션에서 토큰을 너무 쓴다. 서재를 만든 이유가 그것이다.\""}, {"id": "steam-giant", "label": "증기 거인 — 58초 모션그래픽 (2026-12-21)", "type": "note", "deg": 0, "created": "2026-12-21", "updated": "2026-12-21", "summary": "결과물 /초보프로젝트/outputs/2026-12-21증기거인-모션그래픽1080p.mp4 · 1920×1080 · 30fps · 58.0s · 1,740프레임 · h264 31MB · 0원 로컬 렌더 (three.js+puppeteer+ffmpeg)"}, {"id": "ted-core-session-continuity", "label": "TED CORE 작업실 세션 이어쓰기 (2.4.0)", "type": "concept", "deg": 1, "created": "2026-12-11", "updated": "2026-12-11", "summary": "TED CORE 작업실에서 지시를 보낼 때, 에이전트가 앞서 나눈 대화를 이어받는 기능. 2026-12-11 2.4.0에서 들어갔다."}, {"id": "ted-core-session-to-knot", "label": "TED CORE 세션 지식화 (session → knot)", "type": "concept", "deg": 3, "created": "2026-11-22", "updated": "2026-12-11", "summary": "TED CORE에서 끝난 작업 세션을 다모아(knot) 지식 페이지로 자동 변환하는 기능."}, {"id": "tedchang-lecture-production", "label": "tedchang-lecture-production", "type": "concept", "deg": 5, "created": "2026-06-21", "updated": "2026-06-21", "summary": "테드창(임창식) 마스터님의 왕초보 AI 강의 제작 방법론. 30년 강의 경험 기반."}, {"id": "tedcore-20261120-189401", "label": "강원 AI·교육 예산 지도", "type": "note", "deg": 1, "created": "2026-11-20", "updated": "2026-11-20", "summary": "시각: 2026-11-20 (TED CORE 세션 s1795213189401) 참여: 에이지 (Antigravity), 코코 (Claude Code), 루나 (OpenClaw) 리더: 해나 (Hermes)"}, {"id": "tedcore-20261123-234745", "label": "pwd 출력하고 3초 대기", "type": "note", "deg": 1, "created": "2026-11-23", "updated": "2026-11-23", "summary": "시각: 2026-11-23 (TED CORE 세션 s1795426234745) 참여: 에이지 (Antigravity), 루나 (OpenClaw) 리더: 에이지 (Antigravity)"}, {"id": "threads-ai-video-voice-insights-20261223", "label": "Threads 엄선 AI 영상 · 음성 · 저작권 7선 해부 및 저비용 대체 가이드 (2026-12-23)", "type": "source", "deg": 6, "created": "2026-12-23", "updated": "2026-12-23", "summary": "Claude · ChatGPT · Midjourney · ElevenLabs를 전부 추가 구독할 필요 없이, 새미새론AI교육원의 현재 보유 자원(AG/OpenCode Go + Google Flow + M3 Max 48GB 로컬 + HyperFrames/Hypit + Blender)으로 90% 이상을 0원 또는 10초 1컷…"}, {"id": "threads-links-2026-11-21", "label": "스레드 링크 5건 (2026-11-21 수집)", "type": "source", "deg": 1, "created": "2026-11-21", "updated": "2026-11-21", "summary": "마스터님이 보내온 스레드 링크 5건 정리. 1번은 별도 페이지로 깊게 남겼다."}, {"id": "tools-registry", "label": "에이전트 팀 공용 무기고 목록 (`tools-registry`)", "type": "note", "deg": 0, "created": "2026-12-04", "updated": "2026-12-04", "summary": "공유 원칙 (3단 표준): 새 앱이나 파이프라인을 만들면 아래 3가지를 마감 체크리스트로 적용해 해나·코코·AG·클로드·코덱스 전 팀원이 중복 개발 없이 바로 찾아 쓸 수 있게 합니다. 1. 공용 스킬 등록: /.agents/skills/<이름>/SKILL.md 작성 → 해나(/.hermes/skills), 코코(/.op…"}, {"id": "two-house-realtime", "label": "두 집 통로 — 실시간으로 올리는 안 (아이디어, 미실행)", "type": "note", "deg": 0, "created": "2026-11-14", "updated": "2026-11-14", "summary": "2026-11-14 기록. 실행 보류 — 마스터 지시: \"일단 그냥 아이디어로 해놔.\""}, {"id": "vast-ai-video-hosting", "label": "VAE, Text Encoder, Wan 2.1/2.2 모델들을 각 폴더에 다이렉트 배치", "type": "concept", "deg": 0, "created": "2026-06-21", "updated": "2026-06-21", "summary": "AI 비디오 제작에 입문한 크리에이터가 마주하는 가장 큰 장벽은 '맥북의 스로틀링(발열로 인한 버벅임)'과 '상용 비디오 API의 흉악한 비용'입니다."}, {"id": "velorn-verification-2026-09-28", "label": "Velorn 실측 검증 — 도구 소개문과 실제 능력의 간극", "type": "note", "deg": 2, "created": "2026-09-28", "updated": "2026-09-28", "summary": "에이전트 도구를 소개문만 보고 고르면 안 된다는 것을 실측으로 증명한다. 2026-09-28 밤, 마스터님 요청으로 AI 에이전트가 영상편집을 대리할 수 있는 무료 도구를 찾던 중 생긴 기록이다. 강의·책의 \"실제 검증\" 사례素材로 쓰인다."}, {"id": "virus-head", "label": "바이러스헤드 (VIRUS HEAD)", "type": "entity", "deg": 2, "created": "2026-11-28", "updated": "2026-11-28", "summary": "요약: 임창식(마스터님)이 19992010년에 운영한 디자인·캐릭터 IP 회사. 이름은 head와 head, 곧 머리와 머리 사이로 바이러스처럼 퍼져 나간다는 뜻이다. 즐겁고 유쾌한 상상력과 디자인을 널리 퍼뜨리는 일을 했다."}, {"id": "wonju-ai-training-center-consortium", "label": "원주 'AI 특화 공동훈련센터' (국가인적자원개발컨소시엄)", "type": "note", "deg": 3, "created": "2026-11-22", "updated": "2026-11-22", "summary": "원주시 AI 교육 사업 후보 1건. 이미 진흥원이 선정받은 사업이므로 입찰 후보가 아니라 협력·위탁 접근 후보로 본다."}, {"id": "wonju-startup-space-costs", "label": "원주 창업·교육공간 비용", "type": "concept", "deg": 1, "created": "2026-11-13", "updated": "2026-11-13", "summary": "원주권 4곳. 강원대 BI는 춘천이라 실익 없음."}, {"id": "youtube-ai-5pack-202612", "label": "유튜브 AI 핵심 영상 5편 해부 — 스킬 · 에이전트 · 제미나이 · 5단계 · 기초 원리 (2026-12-05)", "type": "source", "deg": 8, "created": "2026-12-05", "updated": "2026-12-05", "summary": "마스터님 지시로 2026년 12월 5일 기준 유튜브 AI 주요 영상 5편의 전체 자막과 원문을 추출해 분석하고, 전 에이전트가 공용 참조할 수 있도록 정리한 서재 정본이다."}, {"id": "youtube-content-factory-playbook", "label": "유튜브 AI 콘텐츠 공장 플레이북 (12월 가동용)", "type": "playbook", "deg": 13, "created": "2026-11-29", "updated": "2026-12-04", "summary": "모든 에이전트(해나·코코·AG·지호·미모·루나·큐리)는 마스터님이 \"그거 만들자\"고 하시면 이 문서 기준으로 즉시 착수한다. \"뭘 만들어요?\"라고 되묻지 않는다."}, {"id": "youtube-shorts-policy-2026", "label": "유튜브 쇼츠 정책 메모 (2026)", "type": "concept", "deg": 2, "created": "2026-11-13", "updated": "2026-11-13", "summary": "영상 강의에서 자주 빠지는 항목만 모았다."}], "links": [{"source": "3d-previs-ai-video-pipeline", "target": "lecture-ideas-202612-3d-web-nb3"}, {"source": "3d-previs-ai-video-pipeline", "target": "nano-banana-3-usage"}, {"source": "3d-previs-ai-video-pipeline", "target": "pension-site-plan"}, {"source": "3dmap-kr-public-data-guide", "target": "lecture-ideas-202612-3d-web-nb3"}, {"source": "3dmap-kr-public-data-guide", "target": "pension-site-plan"}, {"source": "ad-principles-20s", "target": "agent-mindset"}, {"source": "ag", "target": "master-profile"}, {"source": "agent-orchestration-grok-bot", "target": "agent-team"}, {"source": "agent-orchestration-grok-bot", "target": "installed-tools"}, {"source": "agent-standard-war-multisocket", "target": "agent-team"}, {"source": "agent-standard-war-multisocket", "target": "hena"}, {"source": "agent-team", "target": "hena"}, {"source": "agent-team", "target": "ag"}, {"source": "agent-team", "target": "mimo"}, {"source": "ai-agent-hijacking-security", "target": "agent-team"}, {"source": "ai-agent-hijacking-security", "target": "karpathy-guidelines"}, {"source": "ai-branding-commerce-pipeline-20261222", "target": "youtube-content-factory-playbook"}, {"source": "ai-branding-commerce-pipeline-20261222", "target": "ai-video-camera-prompts-81"}, {"source": "ai-branding-commerce-pipeline-20261222", "target": "ai-motion-graphics-terms-24"}, {"source": "ai-branding-commerce-pipeline-20261222", "target": "pension-site-plan"}, {"source": "ai-branding-commerce-pipeline-20261222", "target": "creative-design-award-playbook"}, {"source": "ai-motion-graphics-terms-24", "target": "ai-video-camera-prompts-81"}, {"source": "ai-motion-graphics-terms-24", "target": "ai-video-style-swipe-5pack-20261220"}, {"source": "ai-motion-graphics-terms-24", "target": "semiseron-ai-video-curriculum-master"}, {"source": "ai-motion-graphics-terms-24", "target": "youtube-content-factory-playbook"}, {"source": "ai-video-camera-prompts-81", "target": "youtube-content-factory-playbook"}, {"source": "ai-video-camera-prompts-81", "target": "ai-video-pipeline"}, {"source": "ai-video-camera-prompts-81", "target": "creative-design-award-playbook"}, {"source": "ai-video-insights-20261220", "target": "ai-video-camera-prompts-81"}, {"source": "ai-video-insights-20261220", "target": "youtube-content-factory-playbook"}, {"source": "ai-video-insights-20261220", "target": "ai-video-pipeline"}, {"source": "ai-video-insights-20261220", "target": "semiseron-ai-video-curriculum-master"}, {"source": "ai-video-pipeline", "target": "semiseron-ai-video-curriculum-master"}, {"source": "ai-video-pipeline", "target": "youtube-content-factory-playbook"}, {"source": "ai-video-pipeline", "target": "kling-api"}, {"source": "ai-video-pipeline", "target": "master-projects"}, {"source": "ai-video-style-swipe-5pack-20261220", "target": "ai-video-camera-prompts-81"}, {"source": "ai-video-style-swipe-5pack-20261220", "target": "virus-head"}, {"source": "ai-video-style-swipe-5pack-20261220", "target": "ai-video-insights-20261220"}, {"source": "ai-video-style-swipe-5pack-20261220", "target": "semiseron-ai-video-curriculum-master"}, {"source": "ai-video-style-swipe-5pack-20261220", "target": "youtube-content-factory-playbook"}, {"source": "ai-writing-deai-tools", "target": "book-writing-references"}, {"source": "ai-writing-deai-tools", "target": "ebook-publishing-standards"}, {"source": "artcraft-suite-update", "target": "rea-mcp"}, {"source": "artcraft-suite-update", "target": "installed-tools"}, {"source": "book-writing-references", "target": "ebook-publishing-standards"}, {"source": "cinecode-teardown-20261221", "target": "ai-motion-graphics-terms-24"}, {"source": "cinecode-teardown-20261221", "target": "ai-video-camera-prompts-81"}, {"source": "cinecode-teardown-20261221", "target": "youtube-content-factory-playbook"}, {"source": "cinecode-teardown-20261221", "target": "jiho-opencode-desktop-cli"}, {"source": "cinecode-teardown-20261221", "target": "hena-open-design-guide"}, {"source": "content-automation-vision", "target": "agent-team"}, {"source": "content-automation-vision", "target": "meta-ai-labs"}, {"source": "content-automation-vision", "target": "master-projects"}, {"source": "creative-design-award-playbook", "target": "hena-open-design-guide"}, {"source": "creative-design-award-playbook", "target": "html-deck-and-design-diversity"}, {"source": "creative-design-award-playbook", "target": "ai-video-production-guide"}, {"source": "creative-design-award-playbook", "target": "nano-banana-3-usage"}, {"source": "dictation-cleanup-design", "target": "hena-whisper-guide"}, {"source": "dual-brain-synergy", "target": "hena"}, {"source": "dual-brain-synergy", "target": "ag"}, {"source": "dual-brain-synergy", "target": "mimo"}, {"source": "dual-brain-synergy", "target": "model-strategy"}, {"source": "gemini-notebook-interactive-sites", "target": "threads-links-2026-11-21"}, {"source": "good-writing-osmani", "target": "nano-banana-3-usage"}, {"source": "good-writing-osmani", "target": "hwpx-tools-comparison"}, {"source": "google-labs-pillowfort", "target": "installed-tools"}, {"source": "google-labs-pillowfort", "target": "papercraft-shorts-pipeline"}, {"source": "google-labs-pillowfort", "target": "youtube-content-factory-playbook"}, {"source": "html-deck-and-design-diversity", "target": "installed-tools"}, {"source": "html-deck-and-design-diversity", "target": "book-writing-references"}, {"source": "hwpx-community-2026-10-13", "target": "kordoc-4.24-fusion"}, {"source": "hwpx-tools-comparison", "target": "installed-tools"}, {"source": "hypit-install-and-svml", "target": "shorts-blueprint-sukbak"}, {"source": "hypit-install-and-svml", "target": "karpathy-llm-wiki"}, {"source": "insane-search-extract", "target": "hena"}, {"source": "insane-search-extract", "target": "ag"}, {"source": "insane-search-extract", "target": "mimo"}, {"source": "installed-tools", "target": "scrapling"}, {"source": "installed-tools", "target": "semiseron-doc-review-workflow"}, {"source": "installed-tools", "target": "papercraft-shorts-pipeline"}, {"source": "installed-tools", "target": "hena"}, {"source": "jiho-opencode-desktop-cli", "target": "ted-core-session-to-knot"}, {"source": "jiho-opencode-desktop-cli", "target": "agent-team"}, {"source": "julia", "target": "master-profile"}, {"source": "julia", "target": "meta-ai-labs"}, {"source": "kacec-capability", "target": "kacec-domain"}, {"source": "karpathy-llm-wiki", "target": "dual-brain-synergy"}, {"source": "korean-ai-tells", "target": "skills-archive"}, {"source": "lecture-fee-standard", "target": "tedchang-lecture-production"}, {"source": "lecture-fee-standard", "target": "midcourse-3class-curriculum"}, {"source": "lecture-ideas-202612-3d-web-nb3", "target": "pension-site-plan"}, {"source": "lecture-ideas-202612-3d-web-nb3", "target": "nano-banana-3-usage"}, {"source": "lecture-ideas-202612-3d-web-nb3", "target": "semiseron-lecture-library"}, {"source": "logo-assets", "target": "organization-names"}, {"source": "logo-assets", "target": "master-profile"}, {"source": "mail-sending-rules", "target": "semiseron-partners-and-mail-2026-09-27"}, {"source": "master-profile", "target": "agent-team"}, {"source": "master-profile", "target": "hena"}, {"source": "master-profile", "target": "mimo"}, {"source": "master-profile", "target": "memomind-one-purchase-2026-12-11"}, {"source": "meta-ai-labs", "target": "master-profile"}, {"source": "midcourse-3class-curriculum", "target": "tedchang-lecture-production"}, {"source": "muse-video-2-and-anime-techniques-20261224", "target": "threads-ai-video-voice-insights-20261223"}, {"source": "muse-video-2-and-anime-techniques-20261224", "target": "3d-previs-ai-video-pipeline"}, {"source": "muse-video-2-and-anime-techniques-20261224", "target": "ai-video-camera-prompts-81"}, {"source": "muse-video-2-and-anime-techniques-20261224", "target": "youtube-content-factory-playbook"}, {"source": "nano-banana-3-usage", "target": "3dmap-kr-public-data-guide"}, {"source": "nano-banana-3-usage", "target": "artcraft-suite-update"}, {"source": "nano-banana-3-usage", "target": "hwpx-tools-comparison"}, {"source": "opencode-go-api-key-policy-2026-10-20", "target": "model-strategy"}, {"source": "papercraft-shorts-pipeline", "target": "youtube-content-factory-playbook"}, {"source": "pension-site-plan", "target": "nano-banana-3-usage"}, {"source": "pension-site-plan", "target": "good-writing-osmani"}, {"source": "production-methods-map", "target": "ai-video-insights-20261220"}, {"source": "production-methods-map", "target": "ai-video-pipeline"}, {"source": "production-methods-map", "target": "ai-video-production-guide"}, {"source": "production-methods-map", "target": "ai-video-camera-prompts-81"}, {"source": "production-methods-map", "target": "youtube-ai-5pack-202612"}, {"source": "production-methods-map", "target": "ai-video-style-swipe-5pack-20261220"}, {"source": "production-methods-map", "target": "youtube-content-factory-playbook"}, {"source": "production-methods-map", "target": "semiseron-ai-video-curriculum-master"}, {"source": "production-methods-map", "target": "nano-banana-3-usage"}, {"source": "production-methods-map", "target": "pension-site-plan"}, {"source": "scrapling", "target": "insane-search-extract"}, {"source": "semiseron-ai-video-curriculum-master", "target": "midcourse-3class-curriculum"}, {"source": "semiseron-ai-video-curriculum-master", "target": "ai-video-camera-prompts-81"}, {"source": "semiseron-ai-video-curriculum-master", "target": "youtube-content-factory-playbook"}, {"source": "semiseron-ai-video-curriculum-master", "target": "tedchang-lecture-production"}, {"source": "semiseron-bidding-automation", "target": "semiseron-bidding-strategy"}, {"source": "semiseron-bidding-automation", "target": "semiseron-official-naming-rule"}, {"source": "semiseron-doc-review-workflow", "target": "kordoc-4.24-fusion"}, {"source": "semiseron-doc-review-workflow", "target": "hwpx-community-2026-10-13"}, {"source": "semiseron-doc-review-workflow", "target": "semiseron-official-naming-rule"}, {"source": "semiseron-partners-and-mail-2026-09-27", "target": "semiseron-official-naming-rule"}, {"source": "semiseron-partners-and-mail-2026-09-27", "target": "meta-ai-labs"}, {"source": "semiseron-partners-and-mail-2026-09-27", "target": "master-projects"}, {"source": "semiseron-partners-and-mail-2026-09-27", "target": "agent-mindset"}, {"source": "shortform-economics", "target": "shorts-blueprint-sukbak"}, {"source": "shortform-economics", "target": "youtube-shorts-policy-2026"}, {"source": "shorts-blueprint-sukbak", "target": "shorts-swipe-file"}, {"source": "shorts-swipe-file", "target": "shortform-economics"}, {"source": "skill-diet-2026-11-13", "target": "karpathy-llm-wiki"}, {"source": "skills-archive", "target": "installed-tools"}, {"source": "skills-archive", "target": "master-profile"}, {"source": "skills-archive", "target": "youtube-ai-5pack-202612"}, {"source": "ted-core-session-continuity", "target": "ted-core-session-to-knot"}, {"source": "tedchang-lecture-production", "target": "master-profile"}, {"source": "tedchang-lecture-production", "target": "agent-team"}, {"source": "tedcore-20261120-189401", "target": "ag"}, {"source": "tedcore-20261123-234745", "target": "ag"}, {"source": "threads-ai-video-voice-insights-20261223", "target": "ai-video-camera-prompts-81"}, {"source": "threads-ai-video-voice-insights-20261223", "target": "rea-mcp"}, {"source": "threads-ai-video-voice-insights-20261223", "target": "hypit-install-and-svml"}, {"source": "threads-ai-video-voice-insights-20261223", "target": "3d-previs-ai-video-pipeline"}, {"source": "threads-ai-video-voice-insights-20261223", "target": "youtube-content-factory-playbook"}, {"source": "velorn-verification-2026-09-28", "target": "ai-video-pipeline"}, {"source": "velorn-verification-2026-09-28", "target": "master-projects"}, {"source": "virus-head", "target": "master-profile"}, {"source": "wonju-ai-training-center-consortium", "target": "lecture-fee-standard"}, {"source": "wonju-ai-training-center-consortium", "target": "kacec-capability"}, {"source": "wonju-ai-training-center-consortium", "target": "master-projects"}, {"source": "wonju-startup-space-costs", "target": "semiseron-partners-and-mail-2026-09-27"}, {"source": "youtube-ai-5pack-202612", "target": "semiseron-lecture-library"}, {"source": "youtube-ai-5pack-202612", "target": "gemini-notebook-interactive-sites"}, {"source": "youtube-ai-5pack-202612", "target": "karpathy-llm-wiki"}, {"source": "youtube-ai-5pack-202612", "target": "ted-core-session-to-knot"}, {"source": "youtube-ai-5pack-202612", "target": "ag"}, {"source": "youtube-ai-5pack-202612", "target": "hena"}, {"source": "youtube-shorts-policy-2026", "target": "shorts-blueprint-sukbak"}], "stubs": 11};
+const COLORS = {
+  source:'#5fa8f0', entity:'#d9ab5b', concept:'#66d6a9', note:'#b592f5',
+  domain:'#ef7d60', plan:'#4fd1d9', playbook:'#f28bb2', reference:'#9fb3c8'
+};
+const NAMES = {
+  source:'자료', entity:'대상', concept:'개념', note:'기록',
+  domain:'영역', plan:'설계', playbook:'실전', reference:'사전'
+};
+const colorOf = t => COLORS[t] || '#8f9a93';
 
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const tip = document.getElementById('tip');
 let W=0, H=0, DPR=Math.min(devicePixelRatio||1, 2);
 const view = {x:0, y:0, k:1};
+let targetView = null;
 
+// 생성일 기준 정렬(성장 타임랩스용)
 const nodes = D.nodes.map((n,i)=>{
   const a = (i / Math.max(1,D.nodes.length)) * Math.PI * 2;
-  const rad = 300 * (0.55 + 0.45*Math.random());
-  return {...n, x:Math.cos(a)*rad, y:Math.sin(a)*rad, vx:0, vy:0,
-          r: 4.5 + Math.min(11, Math.sqrt(n.deg)*2.8)};
+  const rad = 220 * (0.4 + 0.6*Math.random());
+  return {
+    ...n,
+    x: Math.cos(a)*rad, y: Math.sin(a)*rad,
+    vx: 0, vy: 0,
+    r: 5 + Math.min(13, Math.sqrt(n.deg)*3.0),
+    pop: 1
+  };
 });
+const order = [...nodes].sort((a,b)=> (a.created||'').localeCompare(b.created||'') || b.deg-a.deg);
+order.forEach((n,idx)=>{ n.birth = idx + 1; });
+
 const byId = Object.fromEntries(nodes.map(n=>[n.id,n]));
 const links = D.links.filter(l=>byId[l.source]&&byId[l.target]);
 const nbr = Object.fromEntries(nodes.map(n=>[n.id,new Set()]));
 links.forEach(l=>{ nbr[l.source].add(l.target); nbr[l.target].add(l.source); });
 
+// 상태
+let hover=null, picked=null, drag=null, panning=null;
+let alpha = 1;
+let showOrphans = true;
+const activeTypes = new Set(nodes.map(n=>n.type));
+let repulsion = 3200;
+let linkDist = 145;
+let timelineMax = nodes.length;
+let timelineCur = nodes.length;
+let playing = false;
+let playTimer = 0;
+
 document.getElementById('sub').textContent =
-  `페이지 ${D.nodes.length} · 연결 ${links.length}` + (D.stubs ? ` · 예정 ${D.stubs}` : '') + ` · ${D.generated} 생성`;
-document.getElementById('legend').innerHTML =
-  Object.keys(COLORS).filter(k=>D.nodes.some(n=>n.type===k))
-    .map(k=>`<span><i style="background:${COLORS[k]}"></i>${NAMES[k]} <span style="color:var(--faint)">${k}</span></span>`)
-    .join('') + '<span style="color:var(--faint)">점 크기 = 연결 수</span>';
+  `문서 ${D.nodes.length} · 연결 ${links.length}` + (D.stubs ? ` · 예정 ${D.stubs}` : '') + ` · ${D.generated}`;
+document.getElementById('statTop').textContent = `${nodes.length}개 / ${links.length}선`;
+const tlRange = document.getElementById('tlRange');
+const tlCnt = document.getElementById('tlCnt');
+const dateBadge = document.getElementById('dateBadge');
+tlRange.max = Math.max(1, timelineMax);
+tlRange.value = timelineMax;
+const updateTlUI = () => {
+  tlCnt.textContent = `${timelineCur}/${timelineMax}`;
+  if (timelineCur < timelineMax && order[timelineCur-1]) {
+    dateBadge.textContent = `성장 중 · ${order[timelineCur-1].created} (${timelineCur}번째 문서)`;
+    dateBadge.classList.add('on');
+  } else {
+    dateBadge.classList.remove('on');
+  }
+};
+updateTlUI();
+
+// 타입 필터 칩
+const chipsBox = document.getElementById('chips');
+const typeCounts = {};
+nodes.forEach(n=>typeCounts[n.type]=(typeCounts[n.type]||0)+1);
+Object.keys(typeCounts).sort((a,b)=>typeCounts[b]-typeCounts[a]).forEach(t=>{
+  const el = document.createElement('button');
+  el.type='button'; el.className='chip';
+  el.innerHTML=`<i style="background:${colorOf(t)}"></i>${NAMES[t]||t} ${typeCounts[t]}`;
+  el.onclick=()=>{
+    if(activeTypes.has(t)) activeTypes.delete(t); else activeTypes.add(t);
+    el.classList.toggle('off', !activeTypes.has(t));
+    alpha = Math.max(alpha, 0.25);
+  };
+  chipsBox.appendChild(el);
+});
+
+const isVisible = n => activeTypes.has(n.type) && n.birth <= timelineCur && (showOrphans || n.deg > 0);
 
 function resize(){
   const r = cv.parentElement.getBoundingClientRect();
@@ -103,39 +230,98 @@ function resize(){
 }
 addEventListener('resize', resize); resize();
 
-let hover=null, picked=null, drag=null, panning=null;
-let alpha = 1;
+// 별빛 배경 입자(초경량 고정 배열)
+const stars = Array.from({length:70},()=>({
+  x: (Math.random()-0.5)*2200, y: (Math.random()-0.5)*1600,
+  s: 0.7 + Math.random()*1.3, a: 0.08 + Math.random()*0.18
+}));
 
-function tick(){
-  for(let i=0;i<nodes.length;i++){
-    const a=nodes[i];
-    for(let j=i+1;j<nodes.length;j++){
-      const b=nodes[j];
-      const dx=b.x-a.x, dy=b.y-a.y, d2=dx*dx+dy*dy+0.01;
-      if(d2>250000) continue;
-      const d=Math.sqrt(d2), f=(2200*alpha)/d2;
+function tick(dt){
+  // 성장 타임랩스 재생
+  if (playing) {
+    playTimer += dt;
+    const step = Math.max(30, 5200 / Math.max(10, timelineMax));
+    while (playTimer >= step && timelineCur < timelineMax) {
+      playTimer -= step;
+      timelineCur++;
+      const newest = order[timelineCur-1];
+      if (newest) {
+        newest.pop = 0.05;
+        // 이웃이 있으면 그 근처에서 피어나게
+        const visN = [...nbr[newest.id]].map(id=>byId[id]).filter(x=>x && x.birth<timelineCur);
+        if (visN.length) {
+          const ref = visN[0];
+          newest.x = ref.x + (Math.random()-0.5)*70;
+          newest.y = ref.y + (Math.random()-0.5)*70;
+        }
+      }
+      tlRange.value = timelineCur;
+      alpha = Math.max(alpha, 0.45);
+      updateTlUI();
+    }
+    if (timelineCur >= timelineMax) {
+      playing = false;
+      document.getElementById('playBtn').textContent = '▶ 성장 보기';
+      updateTlUI();
+    }
+  }
+
+  // 팝업 스케일 보간
+  nodes.forEach(n=>{
+    if (n.pop < 1) n.pop = Math.min(1, n.pop + 0.09);
+  });
+
+  // 부드러운 카메라 이동
+  if (targetView) {
+    view.x += (targetView.x - view.x)*0.12;
+    view.y += (targetView.y - view.y)*0.12;
+    view.k += (targetView.k - view.k)*0.12;
+    if (Math.hypot(targetView.x-view.x, targetView.y-view.y) < 0.8 && Math.abs(targetView.k-view.k) < 0.005) {
+      targetView = null;
+    }
+  }
+
+  const vis = nodes.filter(isVisible);
+  // 노드 간 반발력
+  for(let i=0;i<vis.length;i++){
+    const a=vis[i];
+    for(let j=i+1;j<vis.length;j++){
+      const b=vis[j];
+      const dx=b.x-a.x, dy=b.y-a.y;
+      const d2=dx*dx+dy*dy+0.5;
+      if(d2>360000) continue;
+      const d=Math.sqrt(d2);
+      const minDist = a.r + b.r + 12;
+      let f = (repulsion*alpha)/d2;
+      if (d < minDist) f += (minDist - d) * 0.08 * alpha;
       const fx=dx/d*f, fy=dy/d*f;
       a.vx-=fx; a.vy-=fy; b.vx+=fx; b.vy+=fy;
     }
   }
+  // 링크 스프링 인력(드래그 시 이웃이 우르르 탄성 있게 딸려옴!)
   links.forEach(l=>{
     const a=byId[l.source], b=byId[l.target];
+    if(!isVisible(a) || !isVisible(b)) return;
     const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy)||0.01;
-    const f=(d-165)*0.006*alpha;
+    const k = (a===drag || b===drag) ? 0.032 : 0.011;
+    const target = linkDist * (1 - 0.12 * Math.min(2, Math.log1p(Math.min(a.deg, b.deg))/2));
+    const f=(d-target)*k*alpha;
     const fx=dx/d*f, fy=dy/d*f;
     a.vx+=fx; a.vy+=fy; b.vx-=fx; b.vy-=fy;
   });
-  nodes.forEach(n=>{
-    n.vx -= n.x*0.0009*alpha; n.vy -= n.y*0.0009*alpha;
-    n.vx *= 0.87; n.vy *= 0.87;
+  // 중심 중력 + 감쇠
+  vis.forEach(n=>{
+    const pull = n.deg === 0 ? 0.0022 : 0.0014;
+    n.vx -= n.x*pull*alpha; n.vy -= n.y*pull*alpha;
+    n.vx *= 0.84; n.vy *= 0.84;
     if(n!==drag){ n.x += n.vx; n.y += n.vy; }
   });
-  alpha = Math.max(0.03, alpha*0.996);
+  alpha = Math.max(0.035, alpha*0.994);
 }
 
 ctx.font = '11.5px -apple-system, "Apple SD Gothic Neo", sans-serif';
 function labelOf(n){
-  return n.label.length>16 ? n.label.slice(0,15)+'…' : n.label;
+  return n.label.length>18 ? n.label.slice(0,17)+'…' : n.label;
 }
 function overlaps(a,b){
   return !(a.x+a.w < b.x || b.x+b.w < a.x || a.y+a.h < b.y || b.y+b.h < a.y);
@@ -147,74 +333,138 @@ function draw(){
   ctx.translate(W/2 + view.x, H/2 + view.y);
   ctx.scale(view.k, view.k);
 
-  const focus = picked || hover;
-  const dim = focus ? new Set([focus, ...nbr[focus]]) : null;
+  // 배경 미세 성운 점
+  stars.forEach(st=>{
+    ctx.fillStyle = `rgba(215,228,220,${st.a})`;
+    ctx.fillRect(st.x, st.y, st.s, st.s);
+  });
 
+  const focus = picked || hover;
+  const focusNode = focus && byId[focus] && isVisible(byId[focus]) ? focus : null;
+  const dim = focusNode ? new Set([focusNode, ...nbr[focusNode]]) : null;
+
+  // 링크
   links.forEach(l=>{
     const a=byId[l.source], b=byId[l.target];
-    const lit = !dim || (dim.has(l.source) && dim.has(l.target));
-    ctx.strokeStyle = lit ? 'rgba(199,154,81,0.34)' : 'rgba(150,160,155,0.08)';
-    ctx.lineWidth = (lit ? 1.15 : 0.6) / view.k;
-    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    if(!isVisible(a) || !isVisible(b)) return;
+    const isHot = focusNode && (l.source===focusNode || l.target===focusNode);
+    const lit = !dim || isHot;
+    if (isHot) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(244,211,141,0.72)';
+      ctx.lineWidth = 1.9 / view.k;
+      ctx.shadowColor = colorOf(byId[focusNode].type);
+      ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      ctx.restore();
+    } else {
+      ctx.strokeStyle = lit ? 'rgba(180,198,186,0.22)' : 'rgba(140,152,145,0.045)';
+      ctx.lineWidth = (lit ? 1.0 : 0.6) / view.k;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    }
   });
 
-  nodes.forEach(n=>{
+  // 노드 (외곽 글로우 + 본체)
+  const vis = nodes.filter(isVisible);
+  vis.forEach(n=>{
     const lit = !dim || dim.has(n.id);
     const isPick = n.id===picked, isHov = n.id===hover;
-    const r = n.r * (isPick?1.5:isHov?1.28:1);
-    ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2);
-    ctx.globalAlpha = lit ? 1 : 0.22;
-    ctx.fillStyle = colorOf(n.type);
+    const isNew = playing && n.birth >= timelineCur - 2;
+    const popEase = 1 + Math.sin(Math.min(1, n.pop)*Math.PI)*0.38*(1-n.pop);
+    const r = n.r * Math.min(1.25, n.pop * popEase) * (isPick?1.45:isHov?1.28:1);
+    const col = colorOf(n.type);
+
+    ctx.save();
+    ctx.globalAlpha = lit ? 1 : 0.14;
+    if (isPick || isHov || isNew || (lit && focusNode)) {
+      ctx.shadowColor = col;
+      ctx.shadowBlur = isPick ? 22 : (isHov || isNew ? 16 : 9);
+    } else if (n.deg >= 5) {
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 8;
+    }
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, Math.max(2, r), 0, Math.PI*2);
+    ctx.fillStyle = col;
     ctx.fill();
-    ctx.globalAlpha = 1;
-    if(isPick){ ctx.strokeStyle='#fff'; ctx.lineWidth=1.6/view.k; ctx.stroke(); }
-    else if(n.deg===0){ ctx.strokeStyle='rgba(255,255,255,0.22)'; ctx.lineWidth=1/view.k; ctx.stroke(); }
+    ctx.restore();
+
+    if (isPick) {
+      ctx.beginPath(); ctx.arc(n.x, n.y, r+2.6/view.k, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 1.6/view.k; ctx.stroke();
+    } else if (n.deg === 0 && lit) {
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1/view.k; ctx.stroke();
+    }
   });
 
-  // 라벨 — 상위 + 선택/호버/이웃. 겹치면 건너뛴다.
-  const TOPN = 14;
-  const topSet = new Set([...nodes].sort((a,b)=>b.deg-a.deg).slice(0,TOPN).map(n=>n.id));
-  const want = nodes
-    .filter(n=> topSet.has(n.id) || n.id===picked || n.id===hover || (dim && dim.has(n.id)))
-    .sort((a,b)=>(b.id===picked)-(a.id===picked) || b.deg-a.deg);
+  // 라벨 — 상위 허브 + 선택/호버/이웃 + 줌인 시 전체 확대
+  const topN = view.k > 1.35 ? vis.length : (view.k > 0.9 ? 24 : 14);
+  const topSet = new Set([...vis].sort((a,b)=>b.deg-a.deg).slice(0,topN).map(n=>n.id));
+  const want = vis
+    .filter(n=> topSet.has(n.id) || n.id===picked || n.id===hover || (dim && dim.has(n.id)) || (playing && n.birth>=timelineCur-1))
+    .sort((a,b)=>(b.id===picked)-(a.id===picked) || (b.id===hover)-(a.id===hover) || b.deg-a.deg);
   const placed = [];
+  ctx.font = `${Math.max(10, Math.min(12.5, 11.5 / Math.sqrt(Math.max(0.6,view.k))))}px -apple-system, "Apple SD Gothic Neo", sans-serif`;
   ctx.textAlign='center'; ctx.textBaseline='top';
   want.forEach(n=>{
     const t = labelOf(n);
     const w = ctx.measureText(t).width;
-    const rc = {t, x:n.x-w/2-3, y:n.y+n.r+3, w:w+6, h:15};
-    if(placed.some(p=>overlaps(p,rc))) return;
+    const h = 15;
+    const rc = {t, x:n.x-w/2-3, y:n.y+n.r+4, w:w+6, h};
+    if (n.id!==picked && n.id!==hover && placed.some(p=>overlaps(p,rc))) return;
     placed.push(rc);
     const lit = !dim || dim.has(n.id);
-    ctx.lineWidth = 3.5/view.k; ctx.strokeStyle = 'rgba(11,13,12,0.9)';
+    ctx.lineWidth = 3.2/view.k; ctx.strokeStyle = 'rgba(7,9,8,0.92)';
     ctx.strokeText(t, n.x, rc.y);
-    ctx.fillStyle = lit ? 'rgba(238,242,239,0.95)' : 'rgba(170,180,175,0.3)';
+    ctx.fillStyle = lit ? (n.id===picked?'#ffffff':'rgba(240,244,241,0.94)') : 'rgba(170,180,175,0.22)';
     ctx.fillText(t, n.x, rc.y);
   });
   ctx.restore();
 }
 
-let frames = 0, fitted = false;
-function fitView(){
-  if(!nodes.length) return;
+function fitView(smooth=true){
+  const vis = nodes.filter(isVisible);
+  if(!vis.length) return;
   let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
-  nodes.forEach(n=>{
+  vis.forEach(n=>{
     minX=Math.min(minX,n.x); maxX=Math.max(maxX,n.x);
     minY=Math.min(minY,n.y); maxY=Math.max(maxY,n.y);
   });
-  const pad = 70;
-  const k = Math.min((W-pad*2)/Math.max(1,maxX-minX), (H-pad*2)/Math.max(1,maxY-minY), 1.7);
-  view.k = Math.max(0.35, Math.min(3.5, k));
-  view.x = -((minX+maxX)/2) * view.k;
-  view.y = -((minY+maxY)/2) * view.k;
+  const pad = 80;
+  const k = Math.min((W-pad*2)/Math.max(1,maxX-minX), (H-pad*2)/Math.max(1,maxY-minY), 1.8);
+  const next = {
+    k: Math.max(0.32, Math.min(3.5, k)),
+    x: -((minX+maxX)/2) * Math.max(0.32, Math.min(3.5, k)),
+    y: -((minY+maxY)/2) * Math.max(0.32, Math.min(3.5, k)),
+  };
+  if (smooth) targetView = next;
+  else { view.x=next.x; view.y=next.y; view.k=next.k; targetView=null; }
 }
-function loop(){
-  tick(); draw();
+
+function focusOn(id, zoom=1.45){
+  const n = byId[id];
+  if(!n) return;
+  if (n.birth > timelineCur) {
+    timelineCur = n.birth;
+    tlRange.value = timelineCur;
+    updateTlUI();
+  }
+  picked = id;
+  renderInfo();
+  const k = Math.max(view.k, zoom);
+  targetView = { x: -n.x * k, y: -n.y * k, k };
+}
+
+let frames = 0, fitted = false, lastT = performance.now();
+function loop(now){
+  const dt = Math.min(80, now - lastT); lastT = now;
+  tick(dt); draw();
   frames++;
-  if(!fitted && frames>150){ fitView(); fitted=true; }
+  if(!fitted && frames>110){ fitView(true); fitted=true; }
   requestAnimationFrame(loop);
 }
-loop();
+requestAnimationFrame(loop);
 
 // ---- 좌표·상호작용 ----
 function toWorld(ev){
@@ -225,83 +475,162 @@ function toWorld(ev){
 function hit(p){
   let best=null, bd=1e9;
   nodes.forEach(n=>{
+    if(!isVisible(n)) return;
     const d = Math.hypot(n.x-p.x, n.y-p.y);
-    if(d < Math.max(13, n.r+6) && d < bd){ bd=d; best=n; }
+    if(d < Math.max(14/view.k, n.r+6/view.k) && d < bd){ bd=d; best=n; }
   });
   return best;
 }
+function esc(s){ return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function renderInfo(){
   const box=document.getElementById('info');
-  if(!picked){
-    box.innerHTML='<div class="none">점을 누르면 이 페이지와 이어진 페이지가 나옵니다.</div>'
-      + '<input id="search" placeholder="제목으로 찾기">';
-    bindSearch(); return;
+  if(!picked || !byId[picked]){
+    box.innerHTML='<div class="none">그래프에서 점을 누르면 핵심 요약과 연결된 지식 목록이 나타납니다.<br><br>왼쪽 아래 <b>▶ 성장 보기</b>를 누르면 날짜별로 서재가 자라나는 모습을 볼 수 있습니다.</div>';
+    return;
   }
   const n=byId[picked];
   const nb=[...nbr[picked]].map(id=>byId[id]).filter(Boolean).sort((a,b)=>b.deg-a.deg);
-  box.innerHTML = `<span class="tag">${NAMES[n.type]||n.type} · ${n.type}</span><br><b>${n.label}</b>`
-    + `<div class="slug">${n.id} · 이웃 ${nb.length}개</div>`
-    + `<div style="margin-top:12px;font-size:12px">이어진 페이지 ${nb.length}개</div>`
-    + (nb.length? '<ul>'+nb.map(x=>`<li data-id="${x.id}">${x.label}</li>`).join('')+'</ul>'
-                : '<div class="none" style="margin-top:8px">아직 이어진 페이지가 없습니다(외톨이).</div>');
+  const col = colorOf(n.type);
+  box.innerHTML =
+    `<span class="tag"><i style="background:${col}"></i>${esc(NAMES[n.type]||n.type)} · ${esc(n.type)}</span>`
+    + `<b class="title">${esc(n.label)}</b>`
+    + `<div class="meta">${esc(n.id)}<br>생성 ${esc(n.created||'-')} · 갱신 ${esc(n.updated||'-')} · 연결 ${nb.length}개</div>`
+    + (n.summary ? `<div class="summary">${esc(n.summary)}</div>` : '')
+    + `<div class="sec-h">이어진 문서 ${nb.length}개</div>`
+    + (nb.length
+        ? '<ul>'+nb.map(x=>`<li data-id="${esc(x.id)}"><i style="background:${colorOf(x.type)}"></i><span>${esc(x.label)}</span><span class="dg">${x.deg}</span></li>`).join('')+'</ul>'
+        : '<div class="none">아직 이어진 페이지가 없습니다(외톨이 문서).</div>');
   box.querySelectorAll('li').forEach(li=>{
-    li.onclick = ()=>{ picked=li.dataset.id; renderInfo(); };
+    li.onclick = ()=> focusOn(li.dataset.id, Math.max(view.k, 1.25));
   });
 }
-function bindSearch(){
-  const inp=document.getElementById('search');
-  if(!inp) return;
-  inp.oninput = ()=>{
-    const q = inp.value.trim().toLowerCase();
-    if(!q) return;
-    const f = nodes.find(n=>n.label.toLowerCase().includes(q) || n.id.includes(q));
-    if(f){ picked=f.id; renderInfo(); }
-  };
-}
 
+// 검색
+const searchInp = document.getElementById('search');
+const searchRes = document.getElementById('searchRes');
+let lastMatches = [];
+searchInp.oninput = ()=>{
+  const q = searchInp.value.trim().toLowerCase();
+  if(!q){ searchRes.classList.remove('on'); searchRes.innerHTML=''; lastMatches=[]; return; }
+  lastMatches = nodes.filter(n=>
+    n.label.toLowerCase().includes(q) || n.id.toLowerCase().includes(q) || (n.summary||'').toLowerCase().includes(q)
+  ).slice(0,12);
+  if(!lastMatches.length){ searchRes.classList.remove('on'); return; }
+  searchRes.innerHTML = lastMatches.map((n,i)=>
+    `<div class="sitem${i===0?' hi':''}" data-id="${esc(n.id)}"><i style="background:${colorOf(n.type)}"></i><span>${esc(n.label)}</span></div>`
+  ).join('');
+  searchRes.classList.add('on');
+  searchRes.querySelectorAll('.sitem').forEach(el=>{
+    el.onclick = ()=>{
+      focusOn(el.dataset.id, 1.55);
+      searchRes.classList.remove('on');
+    };
+  });
+};
+searchInp.onkeydown = ev=>{
+  if(ev.key==='Enter' && lastMatches.length){
+    focusOn(lastMatches[0].id, 1.55);
+    searchRes.classList.remove('on');
+  } else if(ev.key==='Escape'){
+    searchRes.classList.remove('on');
+    searchInp.blur();
+  }
+};
+
+// 컨트롤 버튼
+document.getElementById('playBtn').onclick = ()=>{
+  if (playing) {
+    playing = false;
+    document.getElementById('playBtn').textContent = '▶ 성장 보기';
+    return;
+  }
+  if (timelineCur >= timelineMax) timelineCur = 1;
+  order.forEach(n=>{ if(n.birth>timelineCur) n.pop=0.05; });
+  playing = true;
+  playTimer = 0;
+  document.getElementById('playBtn').textContent = '❚❚ 일시정지';
+  alpha = 0.7;
+  updateTlUI();
+};
+tlRange.oninput = ()=>{
+  playing = false;
+  document.getElementById('playBtn').textContent = '▶ 성장 보기';
+  timelineCur = Number(tlRange.value);
+  alpha = Math.max(alpha, 0.35);
+  updateTlUI();
+};
+document.getElementById('shakeBtn').onclick = ()=>{
+  nodes.forEach(n=>{ n.vx+=(Math.random()-0.5)*16; n.vy+=(Math.random()-0.5)*16; });
+  alpha = 0.9;
+};
+document.getElementById('fitBtn').onclick = ()=> fitView(true);
+const orphanBtn = document.getElementById('orphanBtn');
+orphanBtn.classList.toggle('on', showOrphans);
+orphanBtn.onclick = ()=>{
+  showOrphans = !showOrphans;
+  orphanBtn.classList.toggle('on', showOrphans);
+  alpha = Math.max(alpha, 0.35);
+  fitView(true);
+};
+document.getElementById('repRange').oninput = e=>{ repulsion = Number(e.target.value); alpha = Math.max(alpha, 0.45); };
+document.getElementById('distRange').oninput = e=>{ linkDist = Number(e.target.value); alpha = Math.max(alpha, 0.45); };
+
+// 마우스/휠 인터랙션
+let downPos = null;
 cv.addEventListener('wheel', ev=>{
   ev.preventDefault();
+  targetView = null;
   const r = cv.getBoundingClientRect();
   const sx = ev.clientX - r.left - W/2, sy = ev.clientY - r.top - H/2;
-  const k2 = Math.min(3.5, Math.max(0.35, view.k * (ev.deltaY<0?1.12:0.89)));
+  const k2 = Math.min(4.0, Math.max(0.28, view.k * (ev.deltaY<0?1.12:0.89)));
   view.x = sx - (sx - view.x) * (k2/view.k);
   view.y = sy - (sy - view.y) * (k2/view.k);
   view.k = k2;
 }, {passive:false});
 
 cv.addEventListener('mousemove', ev=>{
-  if(panning){ view.x += ev.movementX; view.y += ev.movementY; return; }
+  if(panning){ targetView=null; view.x += ev.movementX; view.y += ev.movementY; return; }
   const p=toWorld(ev);
-  if(drag){ drag.x=p.x; drag.y=p.y; drag.vx=0; drag.vy=0; alpha=Math.max(alpha,0.2); return; }
+  if(drag){
+    drag.x=p.x; drag.y=p.y; drag.vx=0; drag.vy=0;
+    alpha=Math.max(alpha, 0.45); // 이웃들이 탄성 있게 우르르 딸려오도록!
+    return;
+  }
   const h=hit(p);
   hover = h?h.id:null;
   cv.style.cursor = h?'pointer':'grab';
   if(h){
-    tip.textContent = `${h.label} · 이웃 ${nbr[h.id].size}개`;
+    tip.innerHTML = `${esc(h.label)}<small>${esc(NAMES[h.type]||h.type)} · 연결 ${nbr[h.id].size}개 · ${esc(h.created||'')}</small>`;
     tip.style.opacity=1;
     tip.style.left=(ev.clientX+14)+'px'; tip.style.top=(ev.clientY+14)+'px';
   } else tip.style.opacity=0;
 });
 cv.addEventListener('mousedown', ev=>{
   if(ev.button!==0) return;
+  downPos = {x:ev.clientX, y:ev.clientY};
   const h=hit(toWorld(ev));
-  if(h){ drag=h; }
+  if(h){ drag=h; alpha=Math.max(alpha, 0.35); }
   else { panning={x:ev.clientX,y:ev.clientY}; }
   cv.classList.add('dragging');
 });
 addEventListener('mouseup', ()=>{ drag=null; panning=null; cv.classList.remove('dragging'); });
 cv.addEventListener('mouseleave', ()=>{ tip.style.opacity=0; });
 cv.addEventListener('click', ev=>{
+  if(downPos && Math.hypot(ev.clientX-downPos.x, ev.clientY-downPos.y) > 5) return;
   const h=hit(toWorld(ev));
-  picked = h && h.id!==picked ? h.id : null;
+  picked = h ? (h.id===picked ? null : h.id) : null;
   renderInfo();
 });
+cv.addEventListener('dblclick', ev=>{
+  const h=hit(toWorld(ev));
+  if(h) focusOn(h.id, 1.85);
+  else fitView(true);
+});
 
-// 시작 시 연결이 가장 많은 페이지를 골라 둔다 — 빈 패널 방지
+// 시작 시 연결이 가장 많은 허브 문서를 열어 둔다
 const top0 = [...nodes].sort((a,b)=>b.deg-a.deg)[0];
 if(top0) picked = top0.id;
 renderInfo();
-bindSearch();
 </script>
 </body>
 </html>
