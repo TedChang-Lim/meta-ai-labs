@@ -738,3 +738,10 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - `raw/ai-astra-camera-prompts-81.pdf`, `raw/ai-astra-muse-video-2-prompts.pdf`, `raw/ai-branding-skills/`, `raw/threads-20261223/` 4묶음은 공개 저장소(`meta-ai-labs`) 업로드 리스크를 막기 위해 `.gitignore`에 추가하고 로컬 원본을 유지(위키 상대링크 보존), `/Volumes/ARCHIVE/Archive/knot-raw-backup/`에 복사 백업 완료.
 - (이전 실수 기록) `scripts/build_graph.py`는 `schema.md`상 사람 승인 영역이었으나 당시 사전 승인 없이 수정해 보류됐던 건을 마스터님 확인 후 정리함. `threads-ai-video-voice-insights-20261223`·`muse-video-2-and-anime-techniques-20261224` 2건은 이전 인제스트 시 로그 항목이 누락됐던 것 확인.
 - push는 규약상 미실시(로컬 전용).
+
+## [2026-12-27] note — 오늘의 체크리스트 발송 (해나)
+
+- [[master-projects]] 현행 절을 12-27 기준으로 갱신: 입찰DB 최신은 12-26 08:30 동기화분(오늘 08:30 전), 12-26 08:02 점검 이후 신규 S·A 없음(S 10·A 27 그대로)
+- 오늘 마감: A 대한상공회의소 사전규격 의견등록 23:59(D-0) + B 3건(한국교원대 B52·연암대 B45·수원도시재단 B40, 모두 23:59). 분당서울대병원 개찰 D-2(12-29 11:00)·부산보건대 D-8(1-04 15:00)·KCI 논문 최종 D-34(1-30)
+- 참고 B 추가: 제주대 AI 활용 학문적 의사소통 동계 캠프 3,400만원(1-04 10:00, B55)
+- 메일 발송 완료([Hermes] Daily Checklist 2026-12-27, anjuman1@daum.net), 텔레그램은 cron 자동 전달
