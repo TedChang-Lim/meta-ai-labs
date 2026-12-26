@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/logo/symbol_light.png">
+  <link rel="apple-touch-icon" href="assets/logo/symbol_light.png">
+  <title>MemoLens AI 만든 이야기 · 스마트 안경 수업까지 | 새미새론AI교육원</title>
+  <meta name="description" content="카메라 없는 스마트 안경 MemoMind One을 받은 이틀째, 하루 만에 사진 분석 앱 MemoLens AI v1.0.4를 만들어 GitHub에 공개한 이야기입니다.">
+  <meta property="og:title" content="MemoLens AI 만든 이야기 · 스마트 안경 수업까지 | 새미새론AI교육원">
+  <meta property="og:description" content="카메라 없는 안경으로 해외 메뉴판을 읽고 싶었습니다. MemoMind One으로 직접 만든 MemoLens AI 기록입니다.">
+  <meta property="og:image" content="assets/showcase/thumbs/dev-memolens-ai.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080908;
+      --surface: #0f1210;
+      --card: #131614;
+      --paper: #ece8df;
+      --dim: #bebaaf;
+      --muted: #8c9088;
+      --gold: #c79a51;
+      --gold-l: #e5b974;
+      --teal: #14b8a6;
+      --teal-soft: rgba(20, 184, 166, 0.12);
+      --teal-line: rgba(20, 184, 166, 0.34);
+      --line: rgba(236, 232, 223, 0.1);
+      --line-g: rgba(199, 154, 81, 0.34);
+      --serif: "Noto Serif KR", "Batang", serif;
+      --sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      --disp: "Outfit", "Inter", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--paper); max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: var(--sans);
+      line-height: 1.68;
+      background: var(--bg);
+      color: var(--paper);
+      max-width: 100%;
+      overflow-x: hidden;
+      word-break: keep-all;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1180px; width: 100%; margin: 0 auto; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--teal);
+      background: rgba(20, 184, 166, 0.1);
+      border: 1px solid rgba(20, 184, 166, 0.22);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    /* NAV */
+    nav.top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 4.5vw;
+      background: rgba(8, 9, 8, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .brand img { height: 34px; width: auto; }
+    .brand-badge {
+      font-family: var(--disp); font-size: 9px; letter-spacing: 0.16em; font-weight: 600;
+      color: var(--teal); border: 1px solid var(--teal-line); padding: 2px 7px; border-radius: 3px;
+    }
+    .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
+    .nav-links a {
+      font-family: var(--disp); font-size: 11px; letter-spacing: 0.14em; white-space: nowrap;
+      color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-l); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-btn {
+      font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap;
+      padding: 7px 13px; border-radius: 4px;
+      color: var(--paper); border: 1px solid var(--line); transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--gold); color: var(--gold-l); }
+    .nav-btn.primary { background: var(--gold); color: #080908; border-color: var(--gold); font-weight: 700; }
+    .nav-btn.primary:hover { background: var(--gold-l); }
+
+    /* BUTTONS */
+    .btn-gold {
+      background: var(--gold); color: #080908; text-decoration: none; border: none;
+      padding: 11px 20px; border-radius: 6px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-gold:hover { background: var(--gold-l); transform: translateY(-1px); }
+    .btn-teal {
+      background: var(--teal); color: #06211e; text-decoration: none; border: none;
+      padding: 11px 20px; border-radius: 6px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+      transition: filter 0.2s, transform 0.2s;
+    }
+    .btn-teal:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--paper); text-decoration: none;
+      padding: 11px 18px; border-radius: 6px; font-size: 13.5px; font-weight: 600;
+      border: 1px solid var(--line-g); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold-l); color: var(--gold-l); }
+
+    /* HERO */
+    .hero {
+      padding: 108px 4.5vw 56px;
+      background:
+        radial-gradient(ellipse at 72% 18%, rgba(20, 184, 166, 0.14) 0%, transparent 52%),
+        radial-gradient(ellipse at 18% 0%, rgba(199, 154, 81, 0.12) 0%, transparent 55%);
+      border-bottom: 1px solid var(--line);
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; color: var(--dim); text-decoration: none;
+      margin-bottom: 22px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--gold-l); }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 36px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--disp); font-size: 11px; letter-spacing: 0.16em; font-weight: 600;
+      color: var(--teal); text-transform: uppercase;
+      background: var(--teal-soft); border: 1px solid var(--teal-line);
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(27px, 3.5vw, 42px);
+      line-height: 1.24; font-weight: 700; color: #fff;
+      letter-spacing: -0.015em; margin-bottom: 16px;
+    }
+    .hero h1 em { font-style: normal; color: var(--gold-l); }
+    .hero-lead {
+      font-size: clamp(15px, 1.55vw, 17px);
+      color: var(--dim); line-height: 1.72; max-width: 580px; margin-bottom: 24px;
+    }
+    .hero-quote {
+      border-left: 2px solid var(--teal); padding: 4px 0 4px 14px;
+      font-family: var(--serif); font-size: 14.5px; color: #dfe7e5;
+      margin-bottom: 26px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-visual {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line-g); background: #050605;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .hero-visual img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .hero-cap {
+      padding: 10px 14px; background: rgba(15, 18, 16, 0.96);
+      border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 11.5px; color: var(--muted);
+    }
+    .hero-cap strong { color: var(--gold-l); font-weight: 600; }
+
+    /* KPI STRIP */
+    .kpi-strip {
+      margin-top: 38px;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 10px; padding: 15px 16px;
+    }
+    .kpi-val {
+      font-family: var(--disp); font-size: clamp(18px, 2vw, 24px);
+      font-weight: 700; color: #fff; line-height: 1.2;
+    }
+    .kpi-val.teal { color: var(--teal); }
+    .kpi-val.gold { color: var(--gold-l); }
+    .kpi-lbl { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    /* SECTIONS */
+    section.band { padding: 68px 4.5vw; border-bottom: 1px solid var(--line); overflow-x: clip; }
+    .container > *, .hero-grid > *, .hw-grid > *, .evo-grid > *, .flow-grid > *, .curr-grid > *, .lessons-grid > *, .edu-hero-card > *, .cta-box > * { min-width: 0; }
+    code { overflow-wrap: anywhere; }
+    section.band.alt { background: #0b0d0c; }
+    .sec-head { max-width: 820px; margin-bottom: 34px; }
+    .sec-kicker {
+      font-family: var(--disp); font-size: 11px; letter-spacing: 0.16em;
+      color: var(--gold-l); text-transform: uppercase; margin-bottom: 8px; font-weight: 600;
+    }
+    .sec-kicker.teal { color: var(--teal); }
+    .sec-title {
+      font-family: var(--serif); font-size: clamp(23px, 3vw, 34px);
+      font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 10px;
+    }
+    .sec-sub { font-size: 15px; color: var(--dim); line-height: 1.7; }
+
+    /* HARDWARE + WHY CAMERA-FREE */
+    .hw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .hw-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 12px; padding: 24px;
+    }
+    .hw-card.highlight { border-color: var(--teal-line); background: linear-gradient(155deg, rgba(20,184,166,0.08), var(--card) 58%); }
+    .hw-card h3 {
+      font-family: var(--serif); font-size: 19px; color: #fff; margin-bottom: 14px;
+    }
+    .spec-list { display: grid; gap: 11px; }
+    .spec-row {
+      display: grid; grid-template-columns: 112px 1fr; gap: 12px;
+      padding-bottom: 11px; border-bottom: 1px solid rgba(236, 232, 223, 0.07);
+      font-size: 13.5px;
+    }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-row dt { color: var(--muted); font-weight: 600; }
+    .spec-row dd { color: var(--paper); }
+    .advantage-list { list-style: none; display: grid; gap: 14px; }
+    .advantage-list li {
+      display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start;
+    }
+    .adv-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--teal-soft); border: 1px solid var(--teal-line);
+      color: var(--teal); font-family: var(--disp); font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .adv-body strong { display: block; color: #fff; font-size: 14.5px; margin-bottom: 2px; }
+    .adv-body span { font-size: 13.5px; color: var(--dim); line-height: 1.62; }
+
+    /* ARCHITECTURE FLOW */
+    .flow-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    }
+    .flow-step {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 20px 18px; position: relative;
+    }
+    .flow-step::after {
+      content: "→"; position: absolute; right: -12px; top: 50%; transform: translateY(-50%);
+      color: var(--gold-l); font-size: 18px; font-weight: 700; z-index: 2;
+    }
+    .flow-step:last-child::after { display: none; }
+    .flow-num {
+      font-family: var(--disp); font-size: 11px; letter-spacing: 0.14em;
+      color: var(--teal); font-weight: 700; margin-bottom: 8px;
+    }
+    .flow-step h3 { font-size: 16px; color: #fff; margin-bottom: 6px; font-weight: 700; }
+    .flow-step p { font-size: 13px; color: var(--dim); line-height: 1.62; }
+    .privacy-note {
+      margin-top: 18px; padding: 15px 18px; border-radius: 10px;
+      background: rgba(199, 154, 81, 0.08); border: 1px solid var(--line-g);
+      font-size: 13.5px; color: var(--paper); display: flex; gap: 12px; align-items: flex-start;
+    }
+    .privacy-note b { color: var(--gold-l); }
+
+    /* EVOLUTION GALLERY */
+    .evo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .evo-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .evo-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .evo-card.wide { grid-column: 1 / -1; }
+    .evo-img-wrap {
+      background: #050605; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .evo-img-wrap img { width: 100%; height: auto; display: block; transition: transform 0.35s ease; }
+    .evo-img-wrap.phone { padding: 18px; background: radial-gradient(circle, #141916, #060706 70%); }
+    .evo-img-wrap.phone img { max-height: 360px; width: auto; border-radius: 16px; border: 1px solid var(--line); }
+    .evo-img-wrap.hud-wide { padding: 20px; background: #040504; }
+    .evo-card:hover .evo-img-wrap img { transform: scale(1.02); }
+    .evo-body { padding: 16px 18px; }
+    .evo-tag {
+      display: inline-block; font-family: var(--disp); font-size: 10.5px; letter-spacing: 0.12em;
+      color: var(--teal); border: 1px solid var(--teal-line); background: var(--teal-soft);
+      padding: 2px 8px; border-radius: 4px; margin-bottom: 7px; font-weight: 600;
+    }
+    .evo-card h3 { font-size: 16px; color: #fff; margin-bottom: 5px; font-weight: 700; }
+    .evo-card p { font-size: 13px; color: var(--dim); line-height: 1.6; }
+
+    /* VERSION TABLE */
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    }
+    table.log-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 13.5px; }
+    table.log-table th {
+      text-align: left; padding: 13px 16px; background: #0b0e0c;
+      color: var(--gold-l); font-size: 12px; letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--line);
+    }
+    table.log-table td {
+      padding: 13px 16px; border-bottom: 1px solid rgba(236, 232, 223, 0.07);
+      vertical-align: top; color: var(--dim); line-height: 1.6;
+    }
+    table.log-table tr:last-child td { border-bottom: none; }
+    table.log-table td.ver {
+      white-space: nowrap; font-family: var(--disp); font-weight: 700; color: #fff;
+    }
+    table.log-table tr.milestone td.ver { color: var(--teal); }
+    table.log-table strong { color: var(--paper); }
+
+    /* EDUCATION SECTION */
+    .edu-hero-card {
+      background: linear-gradient(135deg, rgba(199, 154, 81, 0.11), rgba(20, 184, 166, 0.07) 55%, var(--card));
+      border: 1px solid var(--line-g); border-radius: 14px; padding: 28px;
+      margin-bottom: 24px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: center;
+    }
+    .edu-hero-card h3 { font-family: var(--serif); font-size: clamp(20px, 2.3vw, 26px); color: #fff; margin-bottom: 10px; line-height: 1.35; }
+    .edu-hero-card p { font-size: 14.5px; color: var(--dim); line-height: 1.72; }
+    .edu-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .edu-badges span {
+      font-size: 12px; color: var(--paper); border: 1px solid var(--line-g);
+      background: rgba(8, 9, 8, 0.65); padding: 6px 12px; border-radius: 999px;
+    }
+    .curr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .curr-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 18px;
+    }
+    .curr-step {
+      font-family: var(--disp); font-size: 11px; color: var(--gold-l);
+      letter-spacing: 0.14em; font-weight: 700; margin-bottom: 8px;
+    }
+    .curr-card h4 { font-size: 15.5px; color: #fff; margin-bottom: 7px; font-weight: 700; }
+    .curr-card p { font-size: 13px; color: var(--dim); line-height: 1.62; }
+
+    /* LESSONS */
+    .lessons-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .lesson-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px;
+      border-top: 2px solid var(--gold);
+    }
+    .lesson-card:nth-child(2) { border-top-color: var(--teal); }
+    .lesson-card h3 { font-family: var(--serif); font-size: 17px; color: #fff; margin-bottom: 8px; line-height: 1.4; }
+    .lesson-card p { font-size: 13.5px; color: var(--dim); line-height: 1.68; }
+
+    /* DOWNLOAD / CTA */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(199,154,81,0.12), rgba(15,18,16,0.98));
+      border: 1px solid var(--line-g); border-radius: 14px; padding: 32px 28px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
+    }
+    .cta-box h2 { font-family: var(--serif); font-size: clamp(21px, 2.6vw, 28px); color: #fff; margin-bottom: 8px; }
+    .cta-box p { font-size: 14px; color: var(--dim); line-height: 1.7; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+    .attr-note {
+      margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.65;
+    }
+    .attr-note a { color: var(--dim); text-decoration: underline; }
+
+    /* LIGHTBOX */
+    .lb-bg {
+      position: fixed; inset: 0; z-index: 950;
+      background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lb-bg.open { display: flex; }
+    .lb-inner { max-width: 1120px; width: 100%; text-align: center; }
+    .lb-inner img { max-height: 82vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: 8px; border: 1px solid var(--line-g); }
+    .lb-cap { margin-top: 12px; font-size: 13.5px; color: var(--gold-l); }
+    .lb-close {
+      position: fixed; top: 18px; right: 20px; width: 40px; height: 40px;
+      border-radius: 50%; border: 1px solid var(--line-g); background: rgba(15,18,16,0.9);
+      color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 26px 4.5vw;
+      font-size: 12px; color: var(--muted); background: #060706;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: var(--dim); text-decoration: none; }
+    footer a:hover { color: var(--gold-l); }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid, .hw-grid, .edu-hero-card, .cta-box { grid-template-columns: minmax(0, 1fr); }
+      .edu-badges, .cta-btns { justify-content: flex-start; }
+      .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .flow-grid, .curr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-step::after { display: none; }
+      .lessons-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .brand img { height: 28px; }
+      .brand-badge { display: none; }
+      .nav-btn:not(.primary) { display: none; }
+      nav.top-nav { padding: 11px 4vw; }
+      .hero { padding: 84px 4vw 42px; overflow-x: clip; }
+      section.band { padding: 48px 4vw; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi:last-child { grid-column: 1 / -1; }
+      .evo-grid, .flow-grid, .curr-grid { grid-template-columns: minmax(0, 1fr); }
+      .spec-row { grid-template-columns: 92px minmax(0, 1fr); }
+      .cta-box { padding: 22px 18px; }
+      .hero-actions { gap: 8px; }
+      .hero-actions a { font-size: 13px; padding: 10px 14px; }
+      .edu-hero-card { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <a class="brand" href="index.html" aria-label="새미새론AI교육원">
+      <img src="assets/logo/wordmark_dark.png" alt="새미새론AI교육원">
+      <span class="brand-badge">WEARABLE AI</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">ABOUT</a></li>
+      <li><a href="index.html#education">EDUCATION</a></li>
+      <li><a href="showcase.html" class="active">SHOWCASE</a></li>
+      <li><a href="song.html">CM송</a></li>
+      <li><a href="campus.html">CAMPUS</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="showcase.html" class="nav-btn">← 쇼케이스</a>
+      <a href="index.html#future" class="nav-btn primary">교육 문의</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <a href="showcase.html" class="back-link">← SHOWCASE로 돌아가기</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">2026.12.26 · MEMOMIND ONE</div>
+          <h1>카메라 없는 안경으로<br><em>해외 메뉴판</em>을 읽고 싶었습니다</h1>
+          <p class="hero-lead">
+            MemoMind One이 집에 온 이틀째, “안경엔 카메라가 없으니 폰으로 찍은 사진만 분석해서 눈앞에 띄워주면 되지 않을까?” 싶었습니다. 그 생각 하나로 하루 종일 붙잡고 만든 <strong>MemoLens AI v1.0.4</strong> 이야기입니다.
+          </p>
+          <p class="hero-quote">
+            “엘리베이터나 강의실에선 카메라가 없는 게 훨씬 편합니다. 메뉴판처럼 꼭 필요할 때만 폰으로 찍어 안경에 띄우면 되니까요.”
+          </p>
+          <div class="hero-actions">
+            <a href="https://github.com/TedChang-Lim/memolens-ai/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-teal">v1.0.4 내려받기 ↗</a>
+            <a href="https://github.com/TedChang-Lim/memolens-ai" target="_blank" rel="noopener" class="btn-outline">GitHub 코드 보기</a>
+            <a href="#education-angle" class="btn-outline">수업으로 쓰는 법 ↓</a>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <img src="assets/showcase/images/memomind_one_concept.jpg" alt="카메라 없는 스마트 안경 MemoMind One (Nomad) 콘셉트 이미지">
+          <figcaption class="hero-cap">
+            <span><strong>MemoMind One (Nomad)</strong> · 사양에 맞춰 그린 콘셉트 이미지</span>
+            <span>카메라 없음 · 46.6g</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi">
+          <div class="kpi-val teal">46.6g</div>
+          <div class="kpi-lbl">그냥 일반 안경 무게 (도수 제외)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">No Cam</div>
+          <div class="kpi-lbl">앞테에 카메라 구멍이 없습니다</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val gold">1.23초</div>
+          <div class="kpi-lbl">직접 재본 Gemini 2.5 Flash 속도</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">37KB</div>
+          <div class="kpi-lbl">배포 파일 <code>.mmpkg</code> 크기</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val teal">16시간+</div>
+          <div class="kpi-lbl">공식 하루 사용 배터리</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HARDWARE & CAMERA-FREE VALUE -->
+  <section class="band alt" id="hardware">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker teal">01 · 안경 생김새</div>
+        <h2 class="sec-title">MemoMind One, 이렇게 생겼습니다</h2>
+        <p class="sec-sub">
+          매트 블랙 뿔테(Nomad)라 그냥 평범한 안경처럼 보입니다. 모서리에 렌즈 구멍이나 빨간 불빛이 전혀 없어서, 강의실에 들어가도 누구 하나 신경 쓰지 않더라고요.
+        </p>
+      </div>
+
+      <div class="hw-grid">
+        <div class="hw-card">
+          <h3>알아두면 좋은 사양 (Nomad)</h3>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>카메라</dt><dd><strong>아예 없습니다</strong> (찍히는 기분이 안 들어서 좋습니다)</dd></div>
+            <div class="spec-row"><dt>무게</dt><dd>46.6g (도수 렌즈 뺀 표준 모델 기준)</dd></div>
+            <div class="spec-row"><dt>화면</dt><dd>양쪽 눈 초록 단색 Micro-LED 투명 웨이브가이드<br><span style="color:var(--muted); font-size:12.5px;">패널 640×350 · 플러그인 화면 600×350 GRAY_4 · 25° 시야각 · 최대 2,000 nits</span></dd></div>
+            <div class="spec-row"><dt>소리</dt><dd>Harman 오픈이어 스피커 + 마이크 3개</dd></div>
+            <div class="spec-row"><dt>배터리</dt><dd>섞어 쓰면 16시간 이상 / 음악 최대 10시간 / 대기 3일+</dd></div>
+            <div class="spec-row"><dt>테 치수</dt><dd>렌즈 가로 54mm · 세로 41mm · 브릿지 16.1mm · 전체 폭 137.5mm</dd></div>
+          </dl>
+        </div>
+
+        <div class="hw-card highlight">
+          <h3>카메라 없는 게 단점인 줄 알았는데, 아니었습니다</h3>
+          <ul class="advantage-list">
+            <li>
+              <div class="adv-num">1</div>
+              <div class="adv-body">
+                <strong>사람 많은 곳에서도 눈치 볼 일이 없습니다</strong>
+                <span>엘리베이터를 같이 타거나 수업할 때 “저 안경 나를 찍고 있나?” 하는 시선이 없습니다. 기관이나 학교에 쓰고 가기도 훨씬 마음이 놓입니다.</span>
+              </div>
+            </li>
+            <li>
+              <div class="adv-num">2</div>
+              <div class="adv-body">
+                <strong>눈이 필요한 순간엔 폰이 도와주면 됩니다</strong>
+                <span>해외 메뉴판이나 안내판이 궁금할 때만 폰으로 한 장 찍고, 풀이 결과는 폰을 주머니에 넣은 채 안경으로 조용히 보면 됩니다.</span>
+              </div>
+            </li>
+            <li>
+              <div class="adv-num">3</div>
+              <div class="adv-body">
+                <strong>없는 기능은 직접 만들어 넣을 수 있습니다</strong>
+                <span>공식 스튜디오와 SDK가 열려 있어서, 불편한 게 생기면 남이 만들어주길 기다릴 필요 없이 제가 직접 <code>.mmpkg</code>를 만들어 올릴 수 있습니다.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: HOW IT WORKS -->
+  <section class="band" id="architecture">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">02 · 돌아가는 구조</div>
+        <h2 class="sec-title">맥북 켜둘 필요 없이, 폰에서 안경까지 4단계</h2>
+        <p class="sec-sub">
+          처음엔 이것저것 다 넣으려고 맥 프록시까지 띄웠는데, 결국 다 덜어냈습니다. 밖에 나가서도 폰과 안경 둘만 있으면 조용히 돌아가는 <strong>사진 전용 구조</strong>가 제일 깔끔하더군요.
+        </p>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-step">
+          <div class="flow-num">01</div>
+          <h3>폰으로 찰칵</h3>
+          <p>메뉴판이든 안내판이든 평소 쓰던 갤럭시 카메라로 찍습니다. 안경에 카메라가 없어서 남들 눈치 볼 일이 없습니다.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">02</div>
+          <h3>사진만 고르면 끝</h3>
+          <p>앱에서 <code>📷 사진 고르기</code> 한 번 누르면 알아서 읽어줍니다. 번역·알레르기 버튼을 매번 따로 고를 필요가 없습니다.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">03</div>
+          <h3>Gemini가 바로 풀이</h3>
+          <p><code>gemini-2.5-flash</code>로 1.23초 만에 답이 옵니다. 10분 동안 방금 본 사진을 기억하니 이어서 질문해도 알아듣습니다.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">04</div>
+          <h3>안경에 한글 카드로</h3>
+          <p>안경 기본 한글 글꼴이 불안정해서, 폰에서 그림으로 먼저 그린 뒤 LZ4로 압축해 <code>600×350 GRAY_4</code> 화면에 띄웁니다.</p>
+        </div>
+      </div>
+
+      <div class="privacy-note">
+        <span>🔐</span>
+        <div>
+          <b>API 키는 코드에 하나도 안 넣었습니다.</b> 받으실 파일(<code>.mmpkg</code>)이나 GitHub 소스에 제 키는 단 한 글자도 없습니다. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--teal); text-decoration:underline;">Google AI Studio</a>에서 무료 키 하나 발급받아 본인 폰 안(<code>gm.storage</code>)에 넣어두시면 됩니다. 여행 다니며 하루에 몇십 번씩 메뉴판 찍어보는 정도는 무료 한도로 넉넉합니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: EVOLUTION GALLERY -->
+  <section class="band alt" id="evolution">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker teal">03 · 만든 과정 캡처</div>
+        <h2 class="sec-title">하루 사이에 화면이 이렇게 바뀌었습니다</h2>
+        <p class="sec-sub">
+          사진을 눌러 보시면 크게 열립니다. 스튜디오에서 한글이 처음 뜬 순간부터 갤럭시 S23 울트라에 깐 화면, 욕심냈던 기능을 덜어낸 뒤의 모습까지 순서대로 담았습니다.
+        </p>
+      </div>
+
+      <div class="evo-grid">
+        <article class="evo-card" data-lb="assets/showcase/images/memolens_01_studio.jpg" data-cap="1단계 · MemoMind Plugin Studio에서 한글 처음 띄운 날 (v0.1.0, 집 IP·경로·QR 가림)">
+          <div class="evo-img-wrap">
+            <img src="assets/showcase/images/memolens_01_studio.jpg" alt="MemoMind Plugin Studio v0.1.0 실행 화면" loading="lazy">
+          </div>
+          <div class="evo-body">
+            <span class="evo-tag">v0.1.0 · 첫 화면</span>
+            <h3>안경 화면에 한글이 처음 떴습니다</h3>
+            <p>공식 스튜디오 가상 렌즈(<code>600×350 GRAY_4</code>)에 한글 카드가 또렷하게 뜨던 순간입니다. 집 네트워크 주소와 로컬 경로, QR 코드는 가렸습니다.</p>
+          </div>
+        </article>
+
+        <article class="evo-card" data-lb="assets/showcase/images/memolens_02_phone.jpg" data-cap="2단계 · 갤럭시 S23 울트라 개발자 워크벤치에 올라간 모습">
+          <div class="evo-img-wrap">
+            <img src="assets/showcase/images/memolens_02_phone.jpg" alt="갤럭시 S23 울트라 개발자 워크벤치 설치 화면" loading="lazy">
+          </div>
+          <div class="evo-body">
+            <span class="evo-tag">실기 설치</span>
+            <h3>갤럭시 S23 울트라에 직접 올려봤습니다</h3>
+            <p>PC에서 만든 <code>.mmpkg</code>를 폰 <code>개발자 워크벤치</code>로 넘겨 실제 안경과 붙였습니다. 목록에 <code>MemoLens AI · 양쪽 앱 · 유효</code>가 떴을 때 참 반가웠습니다.</p>
+          </div>
+        </article>
+
+        <article class="evo-card" data-lb="assets/showcase/images/memolens_03_hud_v030.jpg" data-cap="3단계 · 커뮤니티 개발자들 화면을 보고 다시 그린 4장 (v0.3.0)">
+          <div class="evo-img-wrap">
+            <img src="assets/showcase/images/memolens_03_hud_v030.jpg" alt="v0.3.0 4종 HUD 리디자인 미리보기" loading="lazy">
+          </div>
+          <div class="evo-body">
+            <span class="evo-tag">v0.3.0 · 화면 다듬기</span>
+            <h3>다른 분들 만든 걸 보고 눈높이를 올렸습니다</h3>
+            <p>디스코드 커뮤니티에 올라온 화면들을 쭉 훑어보고, 배경은 까맣게 비우고 글자만 또렷하게 보이도록 홈·녹음·로딩·결과 화면을 다시 그렸습니다.</p>
+          </div>
+        </article>
+
+        <article class="evo-card" data-lb="assets/showcase/images/memolens_04_photo_only.jpg" data-cap="4단계 · 대화랑 마이크를 과감히 빼고 사진만 남긴 버전 (v1.0.0)">
+          <div class="evo-img-wrap hud-wide">
+            <img src="assets/showcase/images/memolens_04_photo_only.jpg" alt="v1.0.0 사진 전용 단순화 HUD" loading="lazy">
+          </div>
+          <div class="evo-body">
+            <span class="evo-tag">v1.0.0 · 덜어내기</span>
+            <h3>잘 안 되는 건 미련 없이 뺐습니다</h3>
+            <p>음성 대화는 두 번째 녹음부터 앱 제약에 걸려 번거롭더군요. 이럴 바엔 기본 AI 쓰고, 이 앱은 <strong>사진 하나만 기가 막히게 읽자</strong>고 정했습니다.</p>
+          </div>
+        </article>
+
+        <article class="evo-card wide" data-lb="assets/showcase/images/memolens_05_layouts.jpg" data-cap="5단계 · 세로 메뉴판 / 가로 짧은 글 / 가로 긴 글(552px 풀폭) 자동 전환 (v1.0.3~v1.0.4)">
+          <div class="evo-img-wrap hud-wide">
+            <img src="assets/showcase/images/memolens_05_layouts.jpg" alt="v1.0.3 3종 적응형 레이아웃 비교" loading="lazy">
+          </div>
+          <div class="evo-body">
+            <span class="evo-tag">v1.0.3 ~ v1.0.4 · 최종</span>
+            <h3>가로로 넓은 화면을 아끼지 않고 다 썼습니다</h3>
+            <p>글자가 화면 가운데서 뚝뚝 끊기던 걸 <code>ctx.measureText</code>로 실제 픽셀 폭을 재서 고쳤더니, 한 화면에 들어오는 글이 두 배 넘게 늘었습니다. 세로 사진(<code>124×176</code>), 가로 짧은 글(<code>148×100</code>), 가로 긴 글(<code>96×68</code> + 아래 풀폭)이 알아서 바뀌고, <code>v1.0.4</code>에선 호칭과 말투도 각자 편한 대로 고를 수 있게 해뒀습니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TROUBLESHOOTING TIMELINE -->
+  <section class="band" id="timeline">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">04 · 시행착오 기록</div>
+        <h2 class="sec-title">중간에 막혔던 곳들, 이렇게 풀었습니다</h2>
+        <p class="sec-sub">
+          매끈한 완성본만 올리면 별 재미가 없습니다. 하루 동안 실제로 어디서 발목이 잡혔고, 왜 방향을 바꿨는지 메모 그대로 옮겼습니다.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>버전</th>
+              <th>해보려던 것</th>
+              <th>어디서 막혔나</th>
+              <th>어떻게 풀었는지</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ver">v0.1.0</td>
+              <td>OpenCode Go 바로 연결 + 사진·대화 통합</td>
+              <td>브라우저 CORS를 안 열어줘서(<code>OPTIONS HTTP 404</code>) 폰에서 네트워크 오류</td>
+              <td>일단 임시 맥 로컬 프록시를 붙여서 우회</td>
+            </tr>
+            <tr>
+              <td class="ver">v0.1.1</td>
+              <td>Gemini를 예비선으로 붙이기</td>
+              <td><code>gemini-flash-latest</code>가 <strong>20초 넘게 응답 없음</strong>(<code>HTTP:000</code>)</td>
+              <td>모델 4개를 직접 돌려보고 <strong><code>gemini-2.5-flash</code> (1.23초)</strong>로 교체</td>
+            </tr>
+            <tr>
+              <td class="ver">v0.2.x</td>
+              <td>번거로운 프리셋 버튼 빼기 + 안경 마이크 연결</td>
+              <td><code>caps.audio</code> 인식이 늦으면 녹음을 그냥 건너뜀, 말투도 자꾸 반말</td>
+              <td>마이크를 필수 권한으로 바꾸고 존댓말 규칙 고정</td>
+            </tr>
+            <tr>
+              <td class="ver">v0.3.0</td>
+              <td>커뮤니티 화면 보고 전면 손보기</td>
+              <td>사진 질문이랑 잡담이 섞이고, 이어 묻기를 하면 사진이 빠짐</td>
+              <td>순수 블랙 화면으로 정리하고 사진 기억 흐름을 따로 분리</td>
+            </tr>
+            <tr>
+              <td class="ver">v0.3.1</td>
+              <td>GeckoView <code>0x805e0006</code> 오류 잡기</td>
+              <td>보안 태그(CSP)가 녹음 통로를 막고 있었음. 지우니 첫 녹음은 됐는데 두 번째엔 <strong style="white-space:nowrap;"><code>No foreground</code></strong></td>
+              <td>공식 예제랑 나란히 놓고 보니 앱 자체 백그라운드 한계였음</td>
+            </tr>
+            <tr class="milestone">
+              <td class="ver">v1.0.0</td>
+              <td>덜어내기 (사진 전용으로 다시 짜기)</td>
+              <td>마이크·맥 프록시까지 들고 다니려니 정작 해외에서 못 쓸 판</td>
+              <td><strong>대화·마이크·프록시 싹 다 빼고</strong> Gemini 직결 하나만 남김</td>
+            </tr>
+            <tr>
+              <td class="ver">v1.0.1</td>
+              <td>폰 카메라 바로 켜기(<code>capture="environment"</code>)</td>
+              <td>MemoMind 앱이 HTML 촬영 기능을 막아둠</td>
+              <td>안 되는 버튼 지우고 <strong><code>gm.files.pick</code> 사진 고르기</strong>에 집중</td>
+            </tr>
+            <tr>
+              <td class="ver">v1.0.2</td>
+              <td>글자가 너무 일찍 줄바꿈되던 문제</td>
+              <td>글자 폭을 대충 어림잡아서 화면 한가운데서 잘림</td>
+              <td><strong><code>ctx.measureText</code></strong>로 실제 픽셀을 재서 552px 끝까지 사용</td>
+            </tr>
+            <tr>
+              <td class="ver">v1.0.3</td>
+              <td>사진 모양과 글 길이에 따라 자리 바꾸기</td>
+              <td>썸네일 크기를 고정해두니 세로 메뉴판도 긴 글도 답답함</td>
+              <td>세로·가로 짧은 글(≤3p)·가로 긴 글(≥4p) <strong>3가지 모양 자동 전환</strong></td>
+            </tr>
+            <tr class="milestone">
+              <td class="ver">v1.0.4</td>
+              <td>남들도 쓰게 공개 배포하기</td>
+              <td>제가 쓰는 ‘마스터님’ 호칭이 들어가 있으면 남들이 쓰기 어색함</td>
+              <td><strong>호칭·말투를 각자 설정</strong>하게 바꾸고, 키·개인정보 점검 후 GitHub에 올림</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: EDUCATION ANGLE -->
+  <section class="band alt" id="education-angle">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker teal">05 · 수업에 이렇게 가져갑니다</div>
+        <h2 class="sec-title">직접 써봤으니 수업에서도 그대로 얘기합니다</h2>
+        <p class="sec-sub">
+          남이 찍어둔 리뷰 영상 틀어놓고 설명하는 건 금방 밑천이 드러납니다. 제가 직접 끼고 다니며 만들고 막히고 고친 과정을 수강생분들과 같이 따라 해보는 수업으로 풀어가려 합니다.
+        </p>
+      </div>
+
+      <div class="edu-hero-card">
+        <div>
+          <h3>“내 안경에 내가 필요한 기능을 직접 넣을 수 있다”</h3>
+          <p>
+            새미새론AI교육원은 이제 챗봇 질문법만 다루지 않습니다. <strong>스마트 안경과 폰, AI를 엮어서 내 일상의 불편 하나를 직접 고쳐보는 경험</strong>을 수업에 담습니다. 카메라가 없어 학교나 기관에서도 편하게 쓸 수 있으니, 시니어 생활 도우미부터 현장 통역, 강의 보조 도구까지 써볼 데가 꽤 많습니다.
+          </p>
+        </div>
+        <div class="edu-badges">
+          <span>실제 기기로 해보는 수업</span>
+          <span>공공·기업 AI 특강</span>
+          <span>대학·교원 바이브코딩</span>
+          <span>시니어·여행 생활 AI</span>
+          <span>웨어러블 AI 인문학</span>
+        </div>
+      </div>
+
+      <div class="curr-grid">
+        <div class="curr-card">
+          <div class="curr-step">1단계</div>
+          <h4>불편한 점 하나 딱 고르기</h4>
+          <p>카메라 없는 안경이 언제 좋고 언제 아쉬운지 직접 써보며, 해외 메뉴판처럼 내가 풀고 싶은 문제 하나만 좁힙니다.</p>
+        </div>
+        <div class="curr-card">
+          <div class="curr-step">2단계</div>
+          <h4>AI랑 같이 일단 띄워보기</h4>
+          <p>공식 SDK(<code>plugin-open-platform</code>)를 펴놓고 AI 에이전트와 주고받으며 하루 만에 돌아가는 첫 버전을 만듭니다.</p>
+        </div>
+        <div class="curr-card">
+          <div class="curr-step">3단계</div>
+          <h4>막힌 데 잡고, 안 되는 건 빼기</h4>
+          <p>속도 재보고, 오류 잡고, 폰·안경 한계까지 부딪혀 본 뒤 억지로 끌고 가지 말고 잘 되는 기능만 남기는 법을 익힙니다.</p>
+        </div>
+        <div class="curr-card">
+          <div class="curr-step">4단계</div>
+          <h4>개인정보 빼고 세상에 올리기</h4>
+          <p>API 키 분리하고 집 주소·경로 같은 건 싹 지운 뒤, GitHub 릴리스와 커뮤니티 공유로 다른 사람 반응을 들어봅니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: LESSONS & DOWNLOAD -->
+  <section class="band" id="lessons">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">06 · 남긴 메모</div>
+        <h2 class="sec-title">하루 동안 만들면서 몸으로 배운 것들</h2>
+      </div>
+
+      <div class="lessons-grid" style="margin-bottom:36px;">
+        <div class="lesson-card">
+          <h3>욕심내다 꼬일 땐, 잘 되는 것 하나만</h3>
+          <p>마이크 대화에 맥 프록시까지 끝까지 붙여보긴 했는데, 막상 써보니 불편하더라고요. 결국 “폰에서 사진만 고르면 1초 만에 읽어준다” 하나만 남기니까 비로소 손이 가는 물건이 됐습니다.</p>
+        </div>
+        <div class="lesson-card">
+          <h3>‘아마 될 거야’는 꼭 틀리더군요</h3>
+          <p>최신 별칭 모델이 빠를 줄 알았더니 20초 먹통이었고, 글자 폭도 대충 어림잡았더니 화면 반만 썼습니다. 결국 직접 돌려보고 숫자로 재본 것만 믿을 만했습니다.</p>
+        </div>
+        <div class="lesson-card">
+          <h3>남에게 줄 거면, 내 키는 아예 빼고</h3>
+          <p>누가 받더라도 사고 안 나게 제 API 키, 집 네트워크 주소, 컴퓨터 경로는 파일에 아예 안 넣었습니다. 각자 무료 키 받아 본인 폰에만 저장하는 쪽이 제일 속 편합니다.</p>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <h2>한번 써보시거나, 특강 이야기도 편하게 걸어주세요</h2>
+          <p>
+            MemoMind One 쓰고 계시면 GitHub에서 <code>memolens-ai-1.0.4.mmpkg</code> 받아 Google AI Studio 무료 키만 넣어 바로 써보실 수 있습니다. 쓰다가 이상한 점이 있으면 알려주세요, 또 고쳐보겠습니다. 스마트 안경이나 바이브코딩 특강 문의도 언제든 환영합니다.
+          </p>
+        </div>
+        <div class="cta-btns">
+          <a href="https://github.com/TedChang-Lim/memolens-ai/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-teal">v1.0.4 파일 받기 ↗</a>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="btn-outline">Gemini 무료 키 받기</a>
+          <a href="index.html#future" class="btn-gold">수업·특강 문의 ↗</a>
+        </div>
+      </div>
+
+      <p class="attr-note">
+        출처 메모: GitHub 저장소 <a href="https://github.com/TedChang-Lim/memolens-ai" target="_blank" rel="noopener">github.com/TedChang-Lim/memolens-ai</a> ·
+        함께 들어있는 <code>gm-plugin-web-sdk.esm.js</code> / <code>lz4.js</code>는 <a href="https://github.com/memomind-open/plugin-open-platform" target="_blank" rel="noopener">memomind-open/plugin-open-platform</a>에서 가져왔으며 MemoMind Open Platform Terms를 따릅니다. 맨 위 안경 그림은 실제 사양에 맞춰 그린 콘셉트 이미지입니다.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 새미새론AI교육원. ALL RIGHTS RESERVED.</div>
+    <div style="display:flex; gap:14px;">
+      <a href="index.html">메인 홈</a>
+      <a href="showcase.html">SHOWCASE</a>
+      <a href="song.html">CM송 &amp; 악보</a>
+      <a href="campus.html">온라인 캠퍼스</a>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lb-bg" id="lbBg" role="dialog" aria-modal="true" aria-label="이미지 확대 보기">
+    <button type="button" class="lb-close" id="lbClose" aria-label="닫기">×</button>
+    <div class="lb-inner">
+      <img id="lbImg" src="" alt="">
+      <div class="lb-cap" id="lbCap"></div>
+    </div>
+  </div>
+
+  <script>
+    const lbBg = document.getElementById("lbBg");
+    const lbImg = document.getElementById("lbImg");
+    const lbCap = document.getElementById("lbCap");
+    document.querySelectorAll(".evo-card[data-lb]").forEach(card => {
+      card.addEventListener("click", () => {
+        lbImg.src = card.dataset.lb;
+        lbImg.alt = card.dataset.cap || "";
+        lbCap.textContent = card.dataset.cap || "";
+        lbBg.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    });
+    function closeLb() {
+      lbBg.classList.remove("open");
+      lbImg.src = "";
+      document.body.style.overflow = "";
+    }
+    document.getElementById("lbClose").addEventListener("click", closeLb);
+    lbBg.addEventListener("click", e => { if (e.target === lbBg) closeLb(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+  </script>
+</body>
+</html>

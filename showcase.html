@@ -473,10 +473,11 @@
           </div>
           <div class="h-col teal">
             <h2 class="h-title">스마트 안경 · 웨어러블 AI</h2>
-            <p class="h-desc">MemoMind One 스마트 안경 실증과 미래 AI 인문학 강의를 준비합니다.<br>수령·개발 이후 이곳에 차례로 공개합니다.</p>
+            <p class="h-desc">MemoMind One을 받은 이틀째, 하루 만에 만든 <strong>MemoLens AI v1.0.4</strong>와 수업 이야기를 올려두었습니다.</p>
             <div class="h-tags">
-              <span>MemoMind One</span><span>웨어러블 AI</span><span>미래 인문학</span>
+              <span>MemoMind One</span><span>MemoLens AI</span><span>오픈소스</span>
             </div>
+            <a href="devlog-memolens.html" style="align-self:flex-start; margin-top:6px; font-size:12.5px; color:var(--teal); text-decoration:none; font-weight:600;">만든 이야기 보기 →</a>
           </div>
         </div>
       </section>
@@ -559,7 +560,7 @@
     const groupOf = it => (GROUPS.find(g => g.cats && g.cats.includes(it.category)) || { label: it.categoryLabel }).label;
 
     const FEATURED_ORDER = [
-      "twiggy-60s-kpop-50s", "steam-giant", "keyboard-spring", "hybrid-hotteok", "hybrid-jeonbyeong",
+      "dev-memolens-ai", "twiggy-60s-kpop-50s", "steam-giant", "keyboard-spring", "hybrid-hotteok", "hybrid-jeonbyeong",
       "korea-climate-v5", "slide-html-deck", "slide-nb3-pptx", "dev-ted-core",
       "dev-whisper-series", "semiseron-cm-ace", "wonju-love", "ai-riot-2027"
     ];
@@ -715,6 +716,8 @@
       let act = `<a href="${esc(it.courseLink || "index.html#future")}" class="btn-gold">${esc(it.courseLabel || "교육 문의 ↗")}</a>`;
       if (it.id === "semiseron-cm-ace") {
         act = `<a href="song.html" class="btn-gold">가사·악보 보기 ↗</a><a href="index.html#future" class="btn-outline">교육 문의</a>`;
+      } else if (it.id === "dev-memolens-ai") {
+        act += `<a href="https://github.com/TedChang-Lim/memolens-ai/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-outline">GitHub v1.0.4 ↗</a>`;
       } else if (it.type === "interactive" || it.type === "image") {
         act += `<a href="${esc(it.src)}" target="_blank" rel="noopener" class="btn-outline">원본 새 창 ↗</a>`;
       }

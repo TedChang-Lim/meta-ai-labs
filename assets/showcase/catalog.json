@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "note": "동일 시리즈의 수정본 중 가장 마지막 날짜·시간의 최종본만 선별해 수록했습니다.",
   "categories": [
     {
@@ -513,6 +513,59 @@
       "excludedVersions": "단일 최종 28장 정본",
       "courseLink": "assets/showcase/interactive/notebooklm-28/index.html",
       "courseLabel": "28장 강의 덱 전체 화면 열기 ↗"
+    },
+    {
+      "id": "dev-memolens-ai",
+      "featured": true,
+      "category": "dev",
+      "categoryLabel": "바이브코딩 & AI 도구",
+      "title": "MemoLens AI · 스마트 안경 사진 분석기",
+      "subtitle": "카메라 없는 MemoMind One으로 해외 메뉴판을 읽는 오픈소스 플러그인",
+      "type": "gallery",
+      "src": "assets/showcase/images/memomind_one_concept.jpg",
+      "gallery": [
+        {
+          "src": "assets/showcase/images/memomind_one_concept.jpg",
+          "caption": "MemoMind One (Nomad) · 카메라 없는 일반 안경형 46.6g (사양에 맞춰 그린 콘셉트 이미지)"
+        },
+        {
+          "src": "assets/showcase/images/memolens_01_studio.jpg",
+          "caption": "01 · 스튜디오에서 한글 처음 띄운 날 (v0.1.0, 집 IP·경로·QR 가림)"
+        },
+        {
+          "src": "assets/showcase/images/memolens_02_phone.jpg",
+          "caption": "02 · 갤럭시 S23 울트라 개발자 워크벤치에 올라간 모습"
+        },
+        {
+          "src": "assets/showcase/images/memolens_03_hud_v030.jpg",
+          "caption": "03 · 커뮤니티 개발자들 화면 보고 다시 그린 4장 (v0.3.0)"
+        },
+        {
+          "src": "assets/showcase/images/memolens_04_photo_only.jpg",
+          "caption": "04 · 대화랑 마이크는 빼고 사진만 남긴 버전 (v1.0.0)"
+        },
+        {
+          "src": "assets/showcase/images/memolens_05_layouts.jpg",
+          "caption": "05 · 세로·가로·긴 글(552px 풀폭) 3가지 화면 자동 전환 (v1.0.3~v1.0.4)"
+        }
+      ],
+      "thumb": "assets/showcase/thumbs/dev-memolens-ai.jpg",
+      "aspect": "16/10",
+      "duration": "v1.0.4 공개",
+      "finalDate": "2026-12-26",
+      "versionBadge": "최신작 (12/26) · v1.0.4",
+      "costBadge": "Gemini 무료 한도 · 오픈소스",
+      "tools": [
+        "MemoMind One SDK",
+        "Gemini 2.5 Flash",
+        "LZ4 GRAY_4 HUD",
+        "GitHub 오픈소스"
+      ],
+      "description": "카메라 없는 스마트 안경 MemoMind One의 편한 점은 그대로 살리고, 해외 메뉴판이나 안내판이 필요할 때만 폰으로 찍어 1.23초 만에 안경 눈앞 한글 카드로 띄우는 플러그인입니다. 받은 지 이틀째에 하루 종일 붙잡고 v1.0.4까지 만들어 GitHub에 올려두었습니다.",
+      "recipe": "공식 SDK 살펴보기 → 스튜디오에서 한글 첫 화면 → 갤럭시 S23 울트라 실기 테스트(CORS·20초 먹통·GeckoView 보안 차단) → 안 되는 기능 덜어내고 사진 전용 + 3가지 화면 자동 전환 → 개인정보 빼고 GitHub 공개 (github.com/TedChang-Lim/memolens-ai)",
+      "excludedVersions": "중간 버전(v0.1.0~v1.0.3) 과정 사진과 기록은 상세 페이지에 담아두었습니다.",
+      "courseLink": "devlog-memolens.html",
+      "courseLabel": "만든 이야기 보기 ↗"
     },
     {
       "id": "dev-ted-core",
