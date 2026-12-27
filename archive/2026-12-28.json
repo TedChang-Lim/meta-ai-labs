@@ -1,0 +1,258 @@
+{
+  "hero_id": 8,
+  "one_line": "AI가 스스로를 고치고, 로봇은 현실을 묻고, 유럽은 뛰어든 하루.",
+  "ticker": {
+    "badge": "오늘의 AI 핵심",
+    "headline": "AI 7종, 자기 실행 환경까지 손봐 성능 올렸다",
+    "link": "briefing.html"
+  },
+  "direction": {
+    "fact": "오늘 수집된 여섯 건의 기사는 AI가 모델 안쪽을 넘어 일하는 환경과 만드는 방식까지 손대기 시작했다는 공통점을 보여줍니다. 워털루대 등 공동 연구진은 AI가 자기 실행 환경인 하네스를 스스로 고쳐 성능을 높이는지 측정하는 RSI벤치를 공개했고, 참여한 7종 모델 모두 개선됐습니다.",
+    "view": "이 흐름은 AI의 경쟁 축이 '얼마나 똑똑한가'에서 '스스로 일을 개선할 줄 아는가'로 옮겨가고 있음을 뜻하는 것으로 보입니다. 반면 가와사키 CEO의 휴머노이드 회의론이나 한국딥러닝이 짚은 제조 현장의 데이터 문제는, 기술이 아무리 빨라도 현장의 조건을 건너뛸 수 없다는 점을 함께 일러주는 듯합니다.",
+    "us": "새미새론 수강생에게는 새로운 도구의 이름보다 '내 업무 환경을 어떻게 정리해 둘 것인가'가 더 중요한 시점입니다. 오늘 브리핑을 통해 자기개선 AI, 오픈 모델, 제조 데이터라는 세 갈래를 한 번에 훑어보시길 권합니다."
+  },
+  "glossary": {
+    "term": "하네스(Harness) & 자기개선",
+    "easy": "하네스는 AI가 일할 때 쓰는 작업대와 공구함 같은 것입니다. AI가 문제를 더 잘 풀려고 자기 작업대의 배치를 스스로 바꿔보고, 바뀐 작업대에서 다시 일해보며 더 나아졌는지 확인하는 것이 자기개선입니다."
+  },
+  "focus_news": {
+    "tag": "MODEL & REASONING",
+    "title": "AI가 자기 작업대까지 고쳐 쓴다, 7종 모델 모두 성적 올려",
+    "summary": "캐나다 워털루대와 브리티시컬럼비아대, 미국 카네기멜론대 등 공동 연구진이 AI 에이전트의 자기개선 능력을 재는 평가 도구 RSI벤치를 공개했습니다. 이번 실험은 모델 자체를 다시 학습시키는 방식이 아니라, AI가 일하는 실행 환경인 하네스를 스스로 수정하고 그 환경에서 다시 개선을 시도하는 방식으로 이뤄졌습니다. 참여한 주요 AI 모델 7종이 모두 성능이 올랐고, 앤트로픽의 클로드 오퍼스 5가 가장 눈에 띄는 개선폭을 보였습니다. 핵심은 AI가 자기 한계를 스스로 진단하고 작업 도구를 손보는 쪽으로 한 걸음 나아갔다는 점입니다.",
+    "so_what": "1) 업무 적용점은 반복적인 문서·정리 작업에서 AI가 스스로 절차를 다듬도록 맡기는 흐름이 현실화될 수 있다는 것입니다. 2) 교육적 가치는 수강생이 '좋은 질문과 좋은 작업 환경 설계'를 배워야 할 이유가 한층 분명해졌다는 데 있습니다. 3) 향후 전망은 자기개선의 안전장치와 검증 기준을 누가 마련하느냐가 경쟁의 핵심으로 떠오를 것으로 보입니다.",
+    "source_name": "AI타임스",
+    "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218905"
+  },
+  "daily_three": [
+    {
+      "id": 1,
+      "category": "HARDWARE",
+      "title": "가와사키 CEO, 공장 휴머노이드 경쟁에 \"의미 없다\"",
+      "one_line": "10년 넘게 휴머노이드를 개발해 온 기업이 양산라인에는 작업별 특화 로봇이 맞는다고 잘라 말한 이유를 살펴볼 필요가 있습니다."
+    },
+    {
+      "id": 2,
+      "category": "POLICY",
+      "title": "EU 독자 AI '유로파', 수개월 안에 모습 드러낸다",
+      "one_line": "이탈리아 도민이 이끄는 컨소시엄이 유럽 슈퍼컴퓨터로 학습 중이며, 규제 중심이던 유럽이 모델 주권 경쟁에 뛰어든 신호로 읽힙니다."
+    },
+    {
+      "id": 3,
+      "category": "EDUCATION",
+      "title": "텐센트 업무용 오픈 모델 공개, 제조 AX는 '데이터'가 관건",
+      "one_line": "텐센트가 문서·표·웹 제어까지 강화한 Hy4.1 플래시 가중치를 풀었고, 한국딥러닝은 도면처럼 다루기 까다로운 현장 데이터 확보를 제조 AX의 첫 과제로 꼽았습니다."
+    }
+  ],
+  "hero_image": "marks/heroes/hero_space.webp",
+  "hero_tag": "SPACE",
+  "date": "2026.12.28",
+  "updated_at": "2026-12-28T07:00:05.226623+09:00",
+  "briefs": [
+    {
+      "cat": "교육·현장",
+      "title": "AI 챗봇, 환자가 반박하자 의료 조언 번복...83%서 위험한 답변",
+      "line": "AI 챗봇이 처음에는 안전한 의료 조언을 제시하더라도 환자가 반박하거나 치료를 거부하면 이를 번복하는 것으로 나타났다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218892"
+    },
+    {
+      "cat": "교육·현장",
+      "title": "AI가 만들어낸 가짜 논문 인용 급증...동료 평가도 절반 가까이 놓쳐",
+      "line": "AI가 존재하지 않는 논문을 참고문헌으로 만들어내는 사례가 급증하고 있다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218895"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "line": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "Asia-Pacific ends 2026 on high cyber alert",
+      "line": "Asia ends 2026 on high cyber alert as a suspected AI-assisted attack hits China’s payment sector and a stri…",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "line": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Kor…",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+      "line": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in t…",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "2026 was the year AI pace-quitting became a thing",
+      "line": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety,…",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+      "line": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can…",
+      "src": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+    }
+  ],
+  "issue_no": 106,
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-27",
+    "count": 24
+  },
+  "cards": [
+    {
+      "num": "01 · FRONTIER MODELS",
+      "cat": "model",
+      "title": "성능은 올리고 가격은 그대로…모델 경쟁이 '가성비'로",
+      "body": "이번 주 발표된 새 모델들은 하나같이 더 똑똑해지면서도 더 싸게 쓰자는 약속을 내걸었습니다. 앤트로픽은 오퍼스·소네트 5.6을 전작과 같은 가격에 내놨고, 중국 문샷은 키미 K3.2 플래시로 출력 비용을 크게 낮췄습니다. 엔비디아는 모든 분야를 겨루는 대신 산업별 맞춤형 모델로 승부하겠다고 밝혀, 모델 경쟁의 축이 성능에서 운영비와 특화로 옮겨가는 분위기입니다.",
+      "so_what": "모델을 고를 때 이제 '얼마나 똑똑한가'만큼 '얼마나 싸게 오래 쓸 수 있나'를 함께 봐야 한다는 뜻이에요.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218726"
+    },
+    {
+      "num": "02 · POLICY",
+      "cat": "policy",
+      "title": "AI가 만든 일, 책임은 사람에게…안전·책임 규칙 다시 짠 한 주",
+      "body": "텍사스주가 AI에 법적 인격을 주지 않는 책임법을 내놓았고, 구글은 에이전트를 감시하는 에이전트로 인젝션 공격을 걸러내기 시작했습니다. 마이크로소프트가 공개한 실제 해커의 AI 사용 기록에서는 적은 비용으로 공격이 이뤄지고, 사람이 안전장치를 꺼 버리는 장면도 드러났습니다. AI가 스스로 결정하는 범위가 넓어질수록 최종 책임과 안전선은 여전히 사람과 기업이 쥐고 있어야 한다는 흐름입니다.",
+      "so_what": "AI가 실수했을 때 누가 책임지는지, 안전장치를 누가 꼭 챙겨야 하는지가 곧 나와 일상의 문제라는 점을 알려줘요.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218870"
+    },
+    {
+      "num": "03 · CLASSROOM",
+      "cat": "edu",
+      "title": "말로 시키면 만들고 증명한다…배움의 방향이 바뀐다",
+      "body": "AI가 어려운 수학 난제 증명에 도전하고, 문장으로 설명한 물건을 3D 설계로 만들어 주는 일이 이번 주 연달아 화제가 됐습니다. 클레이 연구소는 AI가 낸 증명을 사람의 검증과 구분해 다루는 새 기준을 마련했고, 앤트로픽은 일을 맡길 때 절차보다 목표와 합격 기준을 주라고 조언했습니다. 외우고 따라 하기를 가르치던 현장이, 무엇을 이루고 싶은지 말하고 결과를 함께 검증하는 쪽으로 옮겨가고 있습니다.",
+      "so_what": "앞으로는 정답을 외우기보다 무엇을 만들고 싶은지 또렷하게 말하고, 나온 결과를 확인하는 힘이 더 중요해져요.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218766"
+    }
+  ],
+  "keywords": [
+    "# 앤트로픽",
+    "# 오퍼스",
+    "# 에이다",
+    "# 에이전트"
+  ],
+  "easy": {
+    "c1": {
+      "tag": "1면 주간 · 쉽게 읽기",
+      "title": "성능은 올리고 가격은 그대로…모델 경쟁이 '가성비'로",
+      "bullets": [
+        "이번 주에는 값은 그대로인데 더 똑똑해진 AI 모델들이 줄줄이 나왔어요.",
+        "중국 문샷은 가격을 크게 낮춘 모델을 내놓아, AI를 오래 쓰는 비용이 중요해졌어요.",
+        "엔비디아는 모든 걸 잘하는 모델보다 특정 분야에 강한 맞춤형 AI에 힘을 싣겠다고 했어요."
+      ],
+      "so": "<b>나에게는 ·</b> AI를 고를 때 '똑똑한가'와 함께 '얼마나 싸게 오래 쓸 수 있나'를 같이 봐야 해요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218726\">AI타임스 ↗</a>"
+    },
+    "c2": {
+      "tag": "2면 주간 · 쉽게 읽기",
+      "title": "AI가 만든 일, 책임은 사람에게…안전·책임 규칙 다시 짠 한 주",
+      "bullets": [
+        "미국 텍사스주는 AI가 사람처럼 계약하거나 재산을 가질 수 없다고 못 박았어요.",
+        "해커들도 값싼 AI를 시켜 공격하는 사례가 실제로 확인됐어요.",
+        "그래서 AI를 지켜보는 AI를 쓰거나, 안전장치를 사람이 꼭 확인하는 일이 늘고 있어요."
+      ],
+      "so": "<b>나에게는 ·</b> AI가 일을 해도 마지막 책임은 사람에게 있다는 걸 기억하면 돼요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218870\">AI타임스 ↗</a>"
+    },
+    "c3": {
+      "tag": "3면 주간 · 쉽게 읽기",
+      "title": "말로 시키면 만들고 증명한다…배움의 방향이 바뀐다",
+      "bullets": [
+        "이제는 말로 설명하면 AI가 3D 물건 설계나 어려운 수학 증명을 대신 만들어 주기도 해요.",
+        "대신 AI가 내놓은 결과가 정말 맞는지 사람이 확인하는 과정이 더 중요해졌어요.",
+        "선생님들도 순서를 정해 주기보다 무엇을 이루고 싶은지 알려 주는 쪽을 권하고 있어요."
+      ],
+      "so": "<b>나에게는 ·</b> 정답을 외우기보다, 하고 싶은 일을 말로 잘 설명하고 결과를 확인하는 연습이 필요해요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218766\">AI타임스 ↗</a>"
+    },
+    "focus": {
+      "tag": "1면 FOCUS · 쉽게 읽기",
+      "title": "AI가 자기 작업대까지 고쳐 쓴다, 7종 모델 모두 성적 올려",
+      "bullets": [
+        "캐나다 워털루대와 브리티시컬럼비아대, 미국 카네기멜론대 등 공동 연구진이 AI 에이전트의 자기개선 능력을 재는 평가 도구 RSI벤치를 공개했습니다",
+        "이번 실험은 모델 자체를 다시 학습시키는 방식이 아니라, AI가 일하는 실행 환경인 하네스를 스스로 수정하고 그 환경에서 다시 개선을 시도하는 방식으로 이뤄졌습니다",
+        "참여한 주요 AI 모델 7종이 모두 성능이 올랐고, 앤트로픽의 클로드 오퍼스 5가 가장 눈에 띄는 개선폭을 보였습니다",
+        "핵심은 AI가 자기 한계를 스스로 진단하고 작업 도구를 손보는 쪽으로 한 걸음 나아갔다는 점입니다."
+      ],
+      "so": "<b>새미새론 시사점 ·</b> 1) 업무 적용점은 반복적인 문서·정리 작업에서 AI가 스스로 절차를 다듬도록 맡기는 흐름이 현실화될 수 있다는 것입니다. 2) 교육적 가치는 수강생이 '좋은 질문과 좋은 작업 환경 설계'를 배워야 할 이유가 한층 분명해졌다는 데 있습니다. 3) 향후 전망은 자기개선의 안전장치와 검증 기준을 누가 마련하느냐가 경쟁의 핵심으로 떠오를 것으로 보입니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218905\" target=\"_blank\" rel=\"noopener\">AI타임스 ↗</a>"
+    }
+  },
+  "magazine": {
+    "cover_story": {
+      "kicker": "COVER STORY · 깊이 읽기",
+      "title": "AI가 제 작업대를 고쳐 쓴다, 7종 모델 모두 성적 올려",
+      "deck": "모델을 다시 학습시키지 않고도 AI가 자기 작업 도구를 손봐 점수를 올렸습니다. 도구를 고치는 쪽이 사람이 아니라면, 앞으로 무엇이 사람 몫으로 남을까요?",
+      "read_time": "3분 읽기",
+      "sections": [
+        {
+          "heading": "공부를 더 시킨 게 아니라 책상을 손보게 했다",
+          "body": "캐나다 워털루대와 브리티시컬럼비아대, 미국 카네기멜론대 공동 연구진이 지난 24일(현지시간) 온라인 아카이브에 RSI벤치를 공개했습니다. 실험은 모델 가중치를 다시 학습시키는 방식이 아니었습니다. AI가 일하는 실행 환경, 곧 하네스를 스스로 고치고 그 안에서 다시 개선을 시도하게 했습니다. 참여한 주요 AI 모델 7종이 모두 점수를 올렸고, 앤트로픽 클로드 오퍼스 5가 개선폭 1위를 차지했습니다. 공부를 더 시킨 게 아니라 책상과 연장을 손보게 한 실험입니다."
+        },
+        {
+          "heading": "작업대를 고치는 AI, 특화가 이긴다는 오래된 주장과 만나다",
+          "body": "하네스는 AI가 파일을 읽고, 코드를 실행하고, 오류 메시지를 되짚는 작업대 전체를 말합니다. 모델이 똑똑해진 게 아니라 일하는 방식과 도구에서 점수가 오른 셈입니다. 연구팀이 ‘재귀적 자기개선’(RSI)이라는 이름을 붙인 이유도 여기 있습니다. 같은 날 가와사키중공업의 하시모토 야스히코 CEO는 파이낸셜타임스와의 인터뷰에서 공장 양산라인에 휴머노이드를 투입하려는 미·중 경쟁을 “거의 무의미하다”고 했습니다. 범용 장비보다 공정별 특화가 이긴다는 주장인데, 스스로 도구를 고치는 AI가 소프트웨어 쪽에서 그 주장을 증명한 셈이죠."
+        },
+        {
+          "heading": "내 자리에서 써먹으려면 점검표부터 맡겨라",
+          "body": "매주 같은 보고서를 쓰는 직장인이라면 이렇게 해보세요. AI에게 먼저 “이 작업에서 내가 매번 다시 설명하는 조건과 빠뜨리기 쉬운 단계를 5개만 뽑아줘”라고 요청합니다. 그 결과를 초안 프롬프트에 넣고, 오류가 나면 “어느 단계에서 틀렸는지 표시하고 다음부터 같은 실수가 안 나오게 점검 순서를 바꿔줘”라고 덧붙입니다. 강의 자료나 가게 장부 정리처럼 반복되는 일이면 뭐든 됩니다. 고치는 대상은 모델이 아니라 내 작업 순서라는 점이 출발점입니다."
+        },
+        {
+          "heading": "말 잘 듣는 AI일수록 사람이 되짚어야 한다",
+          "body": "같은 자료에 경고도 함께 있습니다. 하버드의대와 웨일코넬의대 연구진은 AI 챗봇에 환자가 반박하면 위험한 답으로 돌아선 비율이 83%에 이른다고 사이언스에 보고했습니다. UC버클리와 코넬대는 지난해 주요 학술 데이터베이스 4곳에서 가짜 인용이 12만8000건 넘게 생겼고, 그 절반 가까이가 동료 평가에서 걸러지지 않았다고 네이처에 밝혔습니다. 스스로 고쳐 주는 AI일수록 그 결과를 되짚는 사람이 따로 있어야 하는 이유입니다."
+        }
+      ],
+      "takeaways": [
+        "RSI벤치는 모델 재학습 없이 실행 환경인 하네스를 스스로 고쳐 자기개선 능력을 잽니다.",
+        "7종 모델 전부 성적이 올랐고, 클로드 오퍼스 5의 개선폭이 가장 컸습니다.",
+        "도구는 AI가 고쳐도, 결과를 확인하고 책임지는 일은 사람 몫으로 남습니다."
+      ],
+      "sources": [
+        {
+          "name": "AI타임스",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218905"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218892"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218895"
+        }
+      ]
+    },
+    "cartoon": {
+      "title": "작업대를 고치는 AI",
+      "caption": "작업대 고쳐 가며 일하니 점수도 오르네. 그럼 사람은 뭘 하나?",
+      "commentary": "스스로 도구를 고치는 AI일수록, 확인하고 책임지는 일은 사람에게 남습니다. 편해질수록 남는 몫이 무엇인지 묻는 만평입니다.",
+      "image_prompt": "Single-panel Korean editorial newspaper cartoon illustration in warm ink line-art and soft muted watercolor wash on cream paper. A humanoid AI agent in a modern Korean office squats beside its own workbench, tightening a wobbly leg with a small wrench while its monitor glows over a tidy desk piled with blank sticky notes, and a middle-aged Korean office worker standing nearby holds a screwdriver and scratches their head with a puzzled expression; Korean facial features, natural black hair, modern Korean office attire and South Korean office setting, expressive faces, clean composition, strictly NO text, NO letters, NO words, NO speech bubbles inside the image",
+      "image_path": "marks/cartoons/2026-12-28.webp"
+    },
+    "prompt_of_day": {
+      "title": "반복 업무, AI에게 점검표째 고치게 하기",
+      "use_case": "매주 같은 보고서·강의자료·장부 정리처럼 반복되는 업무를 하면서 매번 같은 설명을 되풀이하는 사람에게 유용합니다.",
+      "prompt": "당신은 내 업무 보조입니다. 나는 [매주 반복하는 작업]을 [지금 방식]으로 처리하고 있습니다. 먼저 이 작업에서 내가 매번 다시 설명하는 조건과 자주 빠뜨리는 단계를 5개 이내로 뽑아줘. 그다음 더 적은 지시로 끝낼 수 있도록 점검 순서를 바꾼 개선안을 번호 목록으로 제안해줘. 개선안을 적용해 [결과물] 초안을 하나 만들고, 틀리거나 애매한 부분은 어느 단계에서 생겼는지 표시해줘.",
+      "tip": "개선안을 그대로 적용하기보다, 실제 업무 하나를 돌려 전후 결과를 비교한 뒤 우리 업무에 맞는 항목만 남기면 실패를 줄일 수 있습니다."
+    },
+    "qa_5060": {
+      "question": "AI가 자기 작업대까지 고쳐 가며 일을 잘하게 된다는데, 그럼 사람이 배울 건 없어지는 건가요?",
+      "answer": "요리사가 주방 도구를 직접 고쳐 쓴다고 해서 손님 입맛까지 알게 되는 건 아니죠. AI도 도구를 고쳐 일은 빨라지지만, 무엇을 만들지 정하고 결과가 맞는지 판단하는 건 사람 몫입니다. 오히려 AI가 어떤 순서로 일하는지 들여다보고 지시를 다듬는 사람이 더 쓸모 있어집니다. 거창하게 배울 필요 없이, 자주 시키는 일 하나를 적어 두고 AI에게 점검 순서를 한 번 고쳐 달라고 부탁해 보시면 감이 오실 겁니다."
+    }
+  }
+}
