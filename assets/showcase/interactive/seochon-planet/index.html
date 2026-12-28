@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>서촌 산책 · Seochon Little Planet</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23e8d8bd' stroke='%232d241f' stroke-width='2.5'/><path d='M8 17c3-5 13-5 16 0' fill='none' stroke='%23566070' stroke-width='3' stroke-linecap='round'/><circle cx='16' cy='10' r='2.5' fill='%23d45542'/></svg>" />
+  <style>
+    :root {
+      --ink: #2c231e;
+      --paper: rgba(252, 246, 236, 0.86);
+      --paper-border: rgba(44, 35, 30, 0.22);
+      --accent: #c94e3a;
+      --shadow: 0 8px 28px rgba(44, 35, 30, 0.14);
+    }
+
+    body[data-time="sunset"] {
+      --ink: #38211b;
+      --paper: rgba(255, 240, 224, 0.85);
+      --paper-border: rgba(56, 33, 27, 0.24);
+      --accent: #d45b38;
+    }
+    body[data-time="sunset"] .title-badge {
+      color: #362522;
+      text-shadow: 0 2px 10px rgba(255, 244, 228, 0.55);
+    }
+
+    body[data-time="night"] {
+      --ink: #f4ece0;
+      --paper: rgba(24, 27, 46, 0.78);
+      --paper-border: rgba(244, 236, 224, 0.2);
+      --accent: #f2be68;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Apple SD Gothic Neo", "Nanum Myeongjo", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: #cfe2f0;
+      user-select: none;
+    }
+
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      cursor: grab;
+    }
+    #canvas-wrap.dragging { cursor: grabbing; }
+    #canvas-wrap.follow-mode { cursor: default; }
+    #canvas-wrap.hovering { cursor: pointer; }
+
+    canvas#scene {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Subtle illustrated paper/film grain overlay */
+    #grain {
+      position: fixed;
+      inset: -10%;
+      width: 120%;
+      height: 120%;
+      pointer-events: none;
+      opacity: 0.055;
+      mix-blend-mode: multiply;
+      z-index: 4;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      animation: grainShift 0.6s steps(4) infinite;
+    }
+    body[data-time="night"] #grain {
+      mix-blend-mode: screen;
+      opacity: 0.035;
+    }
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-1%, 1%); }
+      50% { transform: translate(1%, -1%); }
+      75% { transform: translate(1%, 1%); }
+      100% { transform: translate(-1%, -1%); }
+    }
+
+    /* Minimal vignette */
+    #vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: radial-gradient(ellipse at center, transparent 58%, rgba(44, 34, 26, 0.16) 100%);
+      transition: background 0.9s ease;
+    }
+    body[data-time="sunset"] #vignette {
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(84, 36, 22, 0.22) 100%);
+    }
+    body[data-time="night"] #vignette {
+      background: radial-gradient(ellipse at center, transparent 50%, rgba(10, 11, 22, 0.42) 100%);
+    }
+
+    /* Top-left title badge */
+    .title-badge {
+      position: fixed;
+      top: 22px;
+      left: 24px;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .title-main {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 14px rgba(255, 252, 245, 0.45);
+      transition: color 0.6s ease;
+    }
+    body[data-time="night"] .title-main {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+    }
+    .title-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 2px var(--paper);
+      transition: background 0.6s ease;
+    }
+    .title-sub {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.68;
+      padding-left: 18px;
+    }
+
+    /* Top-right compact pill controls */
+    .controls {
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pill-group {
+      display: flex;
+      background: var(--paper);
+      border: 1.5px solid var(--paper-border);
+      border-radius: 999px;
+      padding: 3px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      transition: background 0.6s ease, border-color 0.6s ease;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.78;
+    }
+    .pill-btn:hover { opacity: 1; }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.active {
+      background: var(--ink);
+      color: #fcf6ec;
+      opacity: 1;
+    }
+    body[data-time="night"] .pill-btn.active {
+      background: #f2be68;
+      color: #1c1f33;
+    }
+
+    /* Standalone toggle button */
+    .pill-toggle {
+      background: var(--paper);
+      border: 1.5px solid var(--paper-border);
+      border-radius: 999px;
+      padding: 8px 13px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pill-toggle:hover { transform: translateY(-1px); }
+    .pill-toggle.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff9f2;
+    }
+    body[data-time="night"] .pill-toggle.active {
+      color: #1c1f33;
+    }
+
+    /* Subtle bottom-left spot toast */
+    #spot-toast {
+      position: fixed;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 10;
+      pointer-events: none;
+      background: var(--paper);
+      border: 1.5px solid var(--paper-border);
+      border-radius: 16px;
+      padding: 10px 18px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+      max-width: min(360px, 86vw);
+    }
+    #spot-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #spot-toast .spot-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    #spot-toast .spot-desc {
+      font-size: 11.5px;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    /* Minimal bottom hint bar */
+    .hint-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9;
+      pointer-events: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--paper-border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0.8;
+      white-space: nowrap;
+      transition: all 0.5s ease;
+    }
+
+    /* Loading veil */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #e9dfd0;
+      color: #2c231e;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-globe {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid #2c231e;
+      border-top-color: #c94e3a;
+      animation: spin 1s linear infinite;
+    }
+    .loader-text {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 680px) {
+      .title-badge { top: 14px; left: 16px; }
+      .title-main { font-size: 18px; }
+      .controls { top: 14px; right: 14px; gap: 6px; }
+      .pill-btn { padding: 5px 9px; font-size: 11px; }
+      .pill-toggle { padding: 6px 10px; font-size: 11px; }
+      .hint-bar { font-size: 10.5px; bottom: 14px; padding: 5px 11px; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body data-time="day">
+  <div id="loader">
+    <div class="loader-globe"></div>
+    <div class="loader-text">서촌의 골목을 펼치는 중…</div>
+  </div>
+
+  <div id="canvas-wrap">
+    <canvas id="scene"></canvas>
+  </div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+
+  <header class="title-badge">
+    <div class="title-main">
+      <span class="title-dot"></span>
+      <span>서촌 산책</span>
+    </div>
+    <div class="title-sub">Seochon Little Planet</div>
+  </header>
+
+  <nav class="controls" aria-label="화면 조작">
+    <div class="pill-group" role="group" aria-label="시간대">
+      <button class="pill-btn active" data-time="day" type="button">낮</button>
+      <button class="pill-btn" data-time="sunset" type="button">노을</button>
+      <button class="pill-btn" data-time="night" type="button">밤</button>
+    </div>
+    <button class="pill-toggle" id="btn-follow" type="button" title="마우스 움직임을 따라 360° 산책">따라걷기</button>
+    <button class="pill-toggle" id="btn-view" type="button" title="시점 전환 (골목 시점 / 전체 행성)">전체행성</button>
+  </nav>
+
+  <div id="spot-toast" role="status" aria-live="polite">
+    <div class="spot-name" id="spot-name"></div>
+    <div class="spot-desc" id="spot-desc"></div>
+  </div>
+
+  <div class="hint-bar" id="hint-bar">WASD / 방향키: 8방향 자유 이동 · 드래그: 360° 시점 회전 · 클릭: 이동/반응 · Space: 점프</div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

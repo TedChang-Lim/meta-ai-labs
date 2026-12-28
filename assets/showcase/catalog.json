@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "note": "동일 시리즈의 수정본 중 가장 마지막 날짜·시간의 최종본만 선별해 수록했습니다.",
   "categories": [
     {
@@ -69,6 +69,88 @@
       "excludedVersions": "단일 테스트 클립(test2_korean_mural_apsara_360p) 제외, 통합 40초 최종본 수록",
       "courseLink": "course-ai-video.html",
       "courseLabel": "AI 영상·스토리텔링 과정 보기"
+    },
+    {
+      "id": "hanji-crane-2027",
+      "featured": true,
+      "category": "motion",
+      "categoryLabel": "모션 & 시네마",
+      "title": "2027 닥종이 학 신년카드 (9:16)",
+      "subtitle": "손으로 찢어 겹쳐 붙인 한지 콜라주 · 국악 5음계 BGM과 듀엣 음성 연하장",
+      "type": "video",
+      "src": "assets/showcase/videos/hanji-crane-2027.mp4",
+      "thumb": "assets/showcase/thumbs/hanji-crane-2027.jpg",
+      "aspect": "9/16",
+      "duration": "00:10",
+      "finalDate": "2026-12-28 15:17",
+      "versionBadge": "2027 신작 (12/28)",
+      "costBadge": "Flow Omni 1.2 · 10 크레딧",
+      "downloadable": true,
+      "tools": [
+        "Google Flow (Omni 1.2 Flash)",
+        "Nano Banana 3",
+        "Supertonic 3 TTS",
+        "FFmpeg"
+      ],
+      "description": "물들인 닥종이(한지)를 손으로 찢어 흰 섬유질 단면과 층간 미세 그림자가 살아나도록 여러 겹 붙인 콜라주 화풍의 2027년 오리지널 신년카드입니다. 붉은 해 아래 백학 두 마리가 비상하고, 기승전결 국악 5음계 BGM(가야금 농현·대금·대북·풍경)과 Supertonic 3 남녀 내레이션(피날레 듀엣 합창), 한글 명조·붓글씨 릴레이 자막을 후반 합성했습니다.",
+      "recipe": "Nano Banana 3 찢은 한지 콜라주 키프레임(2K·0크레딧) → Omni 1.2 Flash 360p·10초(10크레딧) → 무료 720p 업스케일 → 4fps 검수 및 0.74초 크로스 디졸브 보정 → Supertonic 3 한국어 내레이션 + 국악 5음계 BGM 합성 + 2× 슈퍼샘플링 타이포·낙관 오버레이",
+      "excludedVersions": "수묵담채 1차 시안(04) 및 추가 학 진입 구간 제외, 전 구간 백학 2마리·겹침 0건 최종본 수록",
+      "courseLink": "course-ai-video.html",
+      "courseLabel": "AI 영상·연하장 제작 과정 보기"
+    },
+    {
+      "id": "sebae-newyear-2027",
+      "featured": true,
+      "category": "motion",
+      "categoryLabel": "모션 & 시네마",
+      "title": "2027 한복 남녀 신년 인사 (9:16)",
+      "subtitle": "8등신 정면 세배 한국화 일러스트 · Supertonic 3 듀엣 음성+국악 BGM",
+      "type": "video",
+      "src": "assets/showcase/videos/sebae-newyear-2027.mp4",
+      "thumb": "assets/showcase/thumbs/sebae-newyear-2027.jpg",
+      "aspect": "9/16",
+      "duration": "00:08",
+      "finalDate": "2026-12-28 13:28",
+      "versionBadge": "2027 신작 (12/28)",
+      "costBadge": "Flow Omni 1.2 · 8 크레딧",
+      "downloadable": true,
+      "tools": [
+        "Google Flow (Omni 1.2 Flash)",
+        "Nano Banana 3",
+        "Supertonic 3 TTS",
+        "FFmpeg"
+      ],
+      "description": "청록·아이보리 전통 한복을 입은 남녀가 정면을 향해 공손히 세배하는 9:16 세로형 공식 신년 인사 영상입니다. 시작·종료 키프레임을 정면 8등신 전신으로 고정해 손 모양 왜곡을 원천 차단했고, 카카오톡·네이버 밴드 전송에 맞게 Flow 기본 배경음을 걷어낸 뒤 Supertonic 3 듀엣 인사와 국악 5음계 가야금 BGM을 입혔습니다.",
+      "recipe": "Nano Banana 3 시작·종료 정면 8등신 키프레임(2K·0크레딧) → Omni 1.2 Flash 프레임 연결 360p·8초(8크레딧) → 무료 720p 업스케일 → 한글 캘리·붉은 낙관·도메인 투명 오버레이 → Supertonic 3 남녀 음성 + 가야금·풍경 BGM 믹싱",
+      "excludedVersions": "Veo 테스트본 및 비대칭 5등신 초안 제외, 정면 8등신·음성+BGM 확정 최종본 수록",
+      "courseLink": "course-ai-video.html",
+      "courseLabel": "AI 영상·연하장 제작 과정 보기"
+    },
+    {
+      "id": "seochon-planet",
+      "featured": true,
+      "category": "3d",
+      "categoryLabel": "3D & VFX",
+      "title": "서촌 산책 · 3D 리틀 플래닛",
+      "subtitle": "마우스·WASD로 골목·다리·계곡을 직접 걷는 3D 인터랙티브 마을 쇼케이스",
+      "type": "interactive",
+      "src": "assets/showcase/interactive/seochon-planet/index.html",
+      "thumb": "assets/showcase/thumbs/seochon-planet.jpg",
+      "aspect": "16/9",
+      "duration": "LIVE 3D",
+      "finalDate": "2026-12-27 21:18",
+      "versionBadge": "인터랙티브 3D · 0원",
+      "costBadge": "Three.js 정적 웹 · 서버 0원",
+      "tools": [
+        "Three.js WebGL",
+        "연필·붓터치 외곽선 셰이더",
+        "AI 바이브코딩"
+      ],
+      "description": "구부러진 서울 서촌 골목 리틀 플래닛 위를 베레모 캐릭터가 360° 8방향으로 자유롭게 걸어 다니는 브라우저 3D 웹 쇼케이스입니다. 100채의 한옥·카페·책방, 내부가 보이는 유리창, 낮·노을·밤 시간대 전환, 수성동 아치 다리 등반과 물살이 튀는 계곡 물놀이 물리까지 순수 정적 파일(2.2MB)로 구현했습니다.",
+      "recipe": "Three.js 정적 번들(index.html + src + vendor, 2.2MB) → 화면 공간 노말·깊이 기반 연필 스케치 외곽선 셰이더 → 짐벌락 없는 구면 8방향 이동 및 지형 높낮이·다리·수심 물리 통합 → 백엔드 없이 정적 호스팅 배포",
+      "excludedVersions": "QA 캡처·테스트 스크립트 제외, 순수 정적 웹 실행 번들만 수록",
+      "courseLink": "index.html#education",
+      "courseLabel": "3D 웹·바이브코딩 과정 문의"
     },
     {
       "id": "twiggy-60s-kpop-50s",

@@ -560,6 +560,7 @@
     const groupOf = it => (GROUPS.find(g => g.cats && g.cats.includes(it.category)) || { label: it.categoryLabel }).label;
 
     const FEATURED_ORDER = [
+      "hanji-crane-2027", "sebae-newyear-2027", "seochon-planet",
       "dev-memolens-ai", "twiggy-60s-kpop-50s", "steam-giant", "keyboard-spring", "hybrid-hotteok", "hybrid-jeonbyeong",
       "korea-climate-v5", "slide-html-deck", "slide-nb3-pptx", "dev-ted-core",
       "dev-whisper-series", "semiseron-cm-ace", "wonju-love", "ai-riot-2027"
@@ -718,6 +719,8 @@
         act = `<a href="song.html" class="btn-gold">가사·악보 보기 ↗</a><a href="index.html#future" class="btn-outline">교육 문의</a>`;
       } else if (it.id === "dev-memolens-ai") {
         act += `<a href="https://github.com/TedChang-Lim/memolens-ai/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-outline">GitHub v1.0.4 ↗</a>`;
+      } else if (it.downloadable) {
+        act += `<a href="${esc(it.src)}" download class="btn-outline">MP4 다운로드 ↓</a>`;
       } else if (it.type === "interactive" || it.type === "image") {
         act += `<a href="${esc(it.src)}" target="_blank" rel="noopener" class="btn-outline">원본 새 창 ↗</a>`;
       }
