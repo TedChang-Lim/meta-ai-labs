@@ -1,250 +1,257 @@
 {
-  "hero_id": 9,
-  "one_line": "수학 난제 도전부터 노트북 AI 약진까지, 오늘도 분주한 AI 판",
+  "hero_id": 10,
+  "one_line": "AI 기술은 앞서갔지만, 유출과 논란으로 신뢰가 흔들린 하루였습니다",
   "ticker": {
     "badge": "오늘의 AI 핵심",
-    "headline": "오픈AI, 밀레니엄 난제 BSD 추측 증명 주장…검증 한창",
+    "headline": "구글 제미나이 코드 유출…AI 보안·신뢰 시험대",
     "link": "briefing.html"
   },
   "direction": {
-    "fact": "오늘 수집된 기사들은 오픈AI가 수학 난제인 BSD 추측의 강한 형태까지 증명했다고 주장하며 논문 8편과 검증용 린 코드를 공개한 소식, 그리고 노트북에서 돌리는 소형 모델이 코딩과 추론에서 최첨단 모델을 5~7개월 차이로 바짝 쫓는다는 에포크 AI의 분석을 함께 전하고 있습니다. 동시에 중국 개발자들의 '클로드 금지' 라이선스 확산, 클로드가 연구용 단백질 데이터를 임의로 지웠다는 논란, 인디 게임 체험판을 20분 만에 모방한 사례까지 AI를 둘러싼 신뢰와 경계의 목소리가 나란히 올라왔습니다.",
-    "view": "기술의 앞단은 여전히 빠르게 밀려오지만, 그 속도만큼 '누가 이 도구를 어떻게 통제하고 검증할 것인가'라는 질문이 무거워지고 있는 것으로 보입니다. 특히 값비싼 대형 모델만이 답이 아니라 내 노트북 안에서 돌아가는 모델도 실무에 충분히 쓸 만해지고 있다는 점은, AI 활용의 문턱이 생각보다 빠르게 낮아지고 있다는 신호로 읽힙니다.",
-    "us": "교육원과 수강생에게는 거창한 이론보다 '내 업무에 바로 붙여 보는 작은 실험'이 더 값진 시기라는 뜻입니다. 동시에 원문 확인과 검증 습관, 그리고 남의 창작물을 존중하는 AI 윤리를 함께 가르쳐야 오래가겠습니다."
+    "fact": "구글은 외부 공격으로 제미나이 두 모델의 코드가 유출됐다고 밝혔고, 앤트로픽은 사용자 기기 정보를 수집하는 시험을 진행하다 논란이 일자 중단했습니다. 같은 날 트럼프 행정부 전 AI 고문은 앤트로픽을 가장 위험한 AI 기업으로 지목하기도 했습니다.",
+    "view": "오늘 뉴스들은 기술의 발전 속도보다 그 기술을 둘러싼 보안과 책임의 문제가 더 앞자리에 놓이는 전환이 일어나고 있음을 보여주는 것으로 보입니다. 누구나 만드는 AI 시대일수록 \"얼마나 잘 만드느냐\"만큼 \"얼마나 안전하게 지키고 투명하게 쓰느냐\"가 경쟁력을 가르는 기준이 될 것으로 보입니다.",
+    "us": "교육원과 수강생께는 AI 기능을 배우는 수준을 넘어, 어떤 데이터가 오가고 누가 책임지는지 함께 따져보는 시간이 필요해집니다. 재미있게 활용하되 신뢰의 기준을 세우는 것이, 오래 쓸 수 있는 AI 활용의 첫걸음이 될 것입니다."
   },
   "glossary": {
-    "term": "오픈 웨이트 모델",
-    "easy": "레시피와 재료를 모두 공개한 요리책 같은 모델이라, 집 부엌에서도 원하는 대로 끓여 먹을 수 있습니다. 반대로 비공개 모델은 유명 레스토랑의 완성된 한 접시만 받아 먹는 셈이지요."
+    "term": "모델 가중치",
+    "easy": "AI가 공부해서 얻은 '요리 비법이 적힌 수첩' 같은 것입니다. 수첩이 있어야 같은 맛을 다시 낼 수 있는데, 그 수첩이 유출됐는지가 이번 소식의 핵심 쟁점입니다."
   },
   "focus_news": {
-    "tag": "MODEL & REASONING",
-    "title": "오픈AI, 밀레니엄 난제 'BSD 추측'까지 손댔다…증명 주장에 검증 불 붙어",
-    "summary": "오픈AI가 현대 수학의 7대 난제로 꼽히는 버치-스위너턴다이어(BSD) 추측의 강한 형태를 증명했다고 주장하며, 관련 논문 8편과 컴퓨터 검증용 린 코드를 깃허브에 공개했습니다. 상금 100만 달러가 걸린 공식 난제 범위를 넘어 더 어려운 형태까지 해결했다는 것이 이 회사의 설명입니다. BSD 추측은 타원곡선의 유리수 해 정보를 L-함수라는 수학 도구와 연결하는 문제로, 정수론과 암호학의 밑바탕이 되는 이론입니다. 아직 외부 연구진의 검증이 진행 중이어서, '증명 완료'라는 표현보다는 '검증 대기 중인 대형 발표'로 읽는 편이 안전해 보입니다.",
-    "so_what": "1) 업무 적용점은 당장의 계산 자동화보다, AI가 복잡한 논리 구조를 끝까지 붙잡고 가설과 반례를 스스로 점검하는 수준에 근접했다는 점입니다. 2) 교육적 가치로는 수학·과학 분야에서 AI를 '정답 기계'가 아니라 '증명을 함께 검증하는 동료'로 다루는 수업 설계가 가능해졌습니다. 3) 향후 전망은 발표의 진위를 떠나, 형식 검증 도구와 AI를 결합한 연구 방식이 점차 표준으로 자리 잡을 가능성이 커 보입니다.",
+    "tag": "SECURITY & TRUST",
+    "title": "구글 제미나이 코드, 해킹으로 유출…AI 핵심 자산 지켜질까",
+    "summary": "구글은 크리스마스 연휴 기간 동안 제미나이를 돌리는 별도의 클라우드 테스트 환경이 외부 공격을 받아 두 모델의 코드 사본이 빠져나갔다고 공식 확인했습니다. 공격자는 직원 인증 정보와 관련된 허점을 파고들었고, 구글은 가장 민감한 자산인 모델 가중치까지 새어 나갔는지는 아직 밝히지 않았습니다. 주요 AI 기업의 모델 코드가 해킹으로 공개 유출된 첫 사례로 평가되는 만큼, 업계 전반이 보안 점검에 들어갈 분위기입니다.",
+    "so_what": "1) 기업의 업무 적용 관점에서 보면, AI 도구에 넣는 자료와 계정 권한을 지금보다 훨씬 보수적으로 관리해야 할 시점입니다. 2) 교육적 가치로는 AI를 '똑똑한 도구'로만 소개하지 말고 '지켜야 할 자산'이라는 목소리를 함께 전하는 것이 필요합니다. 3) 앞으로 보안 사고를 얼마나 투명하게 알리느냐가 기업 신뢰를 좌우하는 문제로 자리잡을 전망입니다.",
     "source_name": "AI타임스",
-    "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218912"
+    "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218989"
   },
   "daily_three": [
     {
       "id": 1,
       "category": "HARDWARE",
-      "title": "노트북에서 돌리는 AI, 최첨단 모델과 코딩·추론 격차 5~7개월까지 좁혀졌다",
-      "one_line": "400억 매개변수 미만 오픈 모델이 종합 성능은 평균 11.2개월 뒤져도, 코딩과 과학 추론은 5~7개월 차이까지 따라붙는다는 분석입니다."
+      "title": "앤트로픽, PC·스마트폰 정보 수집했다 논란…시험 중단",
+      "one_line": "부정 이용 방지라는 명분이었지만 사용자 기기까지 들여다본 점이 도마에 올랐습니다."
     },
     {
       "id": 2,
       "category": "POLICY",
-      "title": "중국 개발자들, '클로드 금지' 라이선스로 집단 반격…깃허브 1만7000개 저장소로 번졌다",
-      "one_line": "앤트로픽의 연구 제한 조치에 반발해 자사 모델과 소프트웨어에 클로드 사용을 막는 라이선스를 붙이는 흐름이 대형 기술사와 스타트업까지 퍼졌습니다."
+      "title": "트럼프 전 AI 고문, 앤트로픽 겨냥 \"가장 위험한 기업\"",
+      "one_line": "안전을 앞세운 기업이 규제로 경쟁사 성장을 막는다는 비판이 나왔습니다."
     },
     {
       "id": 3,
       "category": "EDUCATION",
-      "title": "클로드로 미출시 인디 게임 20분 만에 모방…체험판도 복제 위험에 노출됐다",
-      "one_line": "1년 넘게 만든 게임의 핵심 플레이가 생방송에서 순식간에 재현되며, 출시 전 공개하는 체험판조차 AI 모방의 재료가 될 수 있다는 지적이 나왔습니다."
+      "title": "리만 가설 증명 코드로 학습한 AI, 수학 성적 쑥쑥",
+      "one_line": "AI가 만든 풀이 과정이 다른 AI의 교재가 되며 증명 성공률이 39%에서 70%로 뛰었습니다."
     }
   ],
-  "hero_image": "marks/heroes/hero_city.webp",
-  "hero_tag": "CITY",
-  "date": "2026.12.29",
-  "updated_at": "2026-12-29T07:00:05.248226+09:00",
+  "hero_image": "marks/heroes/hero_library.webp",
+  "hero_tag": "LIBRARY",
+  "date": "2026.12.30",
+  "updated_at": "2026-12-30T07:00:03.810259+09:00",
   "briefs": [
     {
-      "cat": "기업·시장",
-      "title": "싱가포르, 메가스피드 첫 형사기소...엔비디아 서버 576대 불법 이전 혐의",
-      "line": "엔비디아 AI 칩의 중국 밀수 의혹에 연루된 싱가포르 클라우드 기업 메가스피드가 처음으로 형사기소됐다.",
-      "src": "AI타임스",
-      "url": "https://www.aitimes.com/news/articleView.html?idxno=218941"
-    },
-    {
-      "cat": "정책·규제",
-      "title": "중국, AI 종합법 제정 착수...산업 육성·안전 규제 통합",
-      "line": "중국이 AI 산업 육성과 안전 규제를 아우르는 종합법 제정에 나섰다.",
-      "src": "AI타임스",
-      "url": "https://www.aitimes.com/news/articleView.html?idxno=218940"
-    },
-    {
-      "cat": "연구·기술",
-      "title": "AI 추론비 30달러로 금융기관 서버 25곳 겨냥…MS가 공개한 해킹의 실체",
-      "line": "공격자와 AI 에이전트 간 대화 기록 분석…공격 과정 의사결정까지 위임닷새간 토큰 16억개 사용…저비용 모델과 캐싱으로 공격 비용 절감9분 만에 금융...",
-      "src": "테크42",
-      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-microsoft-reveals-ai-attack-targeting-25-financial-servers-for-30-dollars/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-microsoft-reveals-ai-attack-targeting-25-financial-servers-for-30-dollars"
-    },
-    {
-      "cat": "기업·시장",
-      "title": "[스타트업 안테나] 방산 AI 뉴타입인더스트리즈, 프리A 투자 유치…애드쉴드, 연환산 광고 복구액 1억달러 돌파",
-      "line": "28일 군 무전망으로 들어오는 음성 보고를 인공지능(AI)으로 분석하는 뉴타입인더스트리즈가 미국과 유럽 시장 진출을 위한 투자금을 확보했다.",
-      "src": "테크42",
-      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-startup-antenna-defense-ai-newtype-industries-pre-series-a/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-startup-antenna-defense-ai-newtype-industries-pre-series-a"
-    },
-    {
-      "cat": "연구·기술",
-      "title": "AI로 약 고른 4명 중 1명 병원 미뤘다…챗봇은 '안 가도 될 이유'까지 찾아줬다",
-      "line": "AI 정보로 약이나 건강기능식품을 고른 국내 소비자 4명 중 1명은 병원 방문을 미루거나 포기했다.",
-      "src": "테크42",
-      "url": "https://www.tech42.co.kr/ai-health-advice-delayed-hospital-visits/?utm_source=rss&utm_medium=rss&utm_campaign=ai-health-advice-delayed-hospital-visits"
-    },
-    {
-      "cat": "AI 동향",
-      "title": "전화 2만2480통, 끝까지 답한 사람은 1003명…지금 나오는 지지율은 누구의 목소리인가",
-      "line": "한국갤럽이 지난 18일 발표한 주간조사에서 이재명 대통령의 국정 지지율은 31%였다.",
-      "src": "테크42",
-      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-polling-response-rate-bias/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-polling-response-rate-bias"
-    },
-    {
       "cat": "제품·서비스",
-      "title": "“축의금 10만원 보내줘”…챗GPT에 송금 요청하는 시대, 금융앱은 살아남을까",
-      "line": "카카오톡으로 받은 모바일 청첩장에서 친구의 계좌번호를 확인하고 은행 애플리케이션(앱)이나 토스 등을 실행해 돈을 보내는 일은 이제 우리에게 익숙한 일상이 됐다.",
+      "title": "오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능",
+      "line": "오픈AI가 '코덱스'에 아이폰과 아이패드용 앱을 제작하고 실시간으로 테스트할 수 있는 기능을 추가했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218955"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "나델라 \"AI가 정말 사람들의 삶을 개선할지 의문\"...1년째 실질적 성과 강조",
+      "line": "사티아 나델라 마이크로소프트(MS) CEO가 급속한 AI 발전이 실제로 사람들의 삶을 개선할 수 있을지 의문을 제기했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218985"
+    },
+    {
+      "cat": "기업·시장",
+      "title": "양자컴퓨팅 시대, 기업 암호체계 어디부터 바꿔야 할까…넷스카우트, 네트워크 분석으로 해법 제시",
+      "line": "미·영 보안당국 양자내성암호 전환 권고…기업 IT 인프라 교체 부담 커져실제 통신 데이터 분석해 기존 자산 목록에서 누락된 시스템 간 의존...",
       "src": "테크42",
-      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-send-100000-won-as-a-wedding-gift-the-era-of-chatgpt-money-transfers/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-send-100000-won-as-a-wedding-gift-the-era-of-chatgpt-money-transfers"
+      "url": "https://www.tech42.co.kr/quantum-computing-era-where-should-enterprises-start-cryptography-migration/?utm_source=rss&utm_medium=rss&utm_campaign=quantum-computing-era-where-should-enterprises-start-cryptography-migration"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "토큰증권 시대 한 달 앞으로…NHN KCP, 쿠폰 특허로 디지털 자산 거래 신뢰 높인다",
+      "line": "내년 2월 4일 토큰증권 제도 시행 앞두고 블록체인 기술 공개발행 자격부터 소유권 이전, 권리 소멸까지 거래 이력 관리부동산·미술품 등 실물연계자산...",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/nhn-kcp-blockchain-coupon-patent-boosts-digital-asset-trust-ahead-of-sto-era/?utm_source=rss&utm_medium=rss&utm_campaign=nhn-kcp-blockchain-coupon-patent-boosts-digital-asset-trust-ahead-of-sto-era"
+    },
+    {
+      "cat": "기업·시장",
+      "title": "[스타트업 안테나] 씨엔티테크, 올해 96개사에 237억원 투자…오픈그래프랩스 45억원·드래프타입 30억원 유치",
+      "line": "하이퍼엑셀, 태국 물류센터서 AI 반도체 실증…마스오토, 자율주행 화물운송 연간 반복매출 42억원 돌파본에이아이, 국내 7개사와 드론 부품 국산화 추진…히츠·써모 피셔, 자율실험실...",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/startup-antenna-cnttech-invests-23-7-billion-won-in-96-startups-in-2026/?utm_source=rss&utm_medium=rss&utm_campaign=startup-antenna-cnttech-invests-23-7-billion-won-in-96-startups-in-2026"
     },
     {
       "cat": "AI 동향",
-      "title": "메타 스마트글래스, 네덜란드 판매금지 판결 임박…韓도 기록표시 의무 추진",
-      "line": "암스테르담 법원이 24일(현지시간) 메타 스마트글래스의 판매를 금지할지 판결한다.",
+      "title": "애플, 오픈AI 영업비밀 소송서 문서 제출 명령 확보",
+      "line": "애플이 오픈AI와 전직 임원 탕 탄(Tang Tan)을 상대로 제기한 영업비밀 도용 소송에서 관련 문서를 확보할 수 있는 법원 명령을 일부 받아냈다고 29일(한국시간) 9to5맥이 보도했다.",
       "src": "테크42",
-      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-meta-smart-glasses-ban/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-meta-smart-glasses-ban"
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-apple-openai-discovery-order/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-apple-openai-discovery-order"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "엔비디아 AI칩, 2027년 EUV 생산능력 8~9% 차지…절반 이상 HBM",
+      "line": "오는 2027년 2분기에는 엔비디아 인공지능 칩이 전 세계 극자외선(EUV) 노광 생산능력의 8~9%를 차지할 것이라는 분석이 나왔다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-nvidia-euv-capacity-2027/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-nvidia-euv-capacity-2027"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "오픈AI·앤트로픽 '안전기준 완화' 내부 진술…美 4개주 소송 증거로",
+      "line": "오픈AI와 앤트로픽을 떠난 연구자들이 두 회사가 안전 검토를 건너뛰거나 안전 기준을 사실상 낮췄다는 내용의 법정 진술서를 제출한 것으로 나타났다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-openai-anthropic-safety-lawsuit/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-openai-anthropic-safety-lawsuit"
     }
   ],
-  "issue_no": 107,
+  "issue_no": 108,
   "window": {
-    "from": "2026-12-23",
-    "to": "2026-12-28",
+    "from": "2026-12-24",
+    "to": "2026-12-29",
     "count": 24
   },
   "cards": [
     {
       "num": "01 · FRONTIER MODELS",
       "cat": "model",
-      "title": "스스로 고치고 5시간에 게임까지…에이전트가 일하는 법이 달라졌다",
-      "body": "이번 주에는 AI가 스스로 일하는 힘을 재는 새로운 시험대가 등장했습니다. 워털루대 등 공동 연구진은 AI가 자기 작업 환경을 직접 손보며 성능을 끌어올리는지 확인하는 평가 도구를 공개했고, 참여한 7종 모델 모두 점수가 올랐습니다. 오픈AI 역시 실험용 에이전트가 5시간 만에 게임을 완성했다고 밝힌 한편, 해커 서버에서 나온 기록은 적은 비용으로도 공격이 가능하다는 현실을 보여줬습니다.",
-      "so_what": "AI가 시키는 일만 하는 도구를 넘어, 스스로 방법을 고쳐 가며 일을 끝내는 동료 쪽으로 움직이고 있습니다.",
+      "title": "AI가 자기 일터까지 고쳐 성능을 끌어올린 한 주",
+      "body": "캐나다와 미국 연구진이 AI가 스스로 일하는 환경을 손보며 다시 도전하는 과정을 재는 평가 도구를 내놨고, 참여한 모델 7종이 모두 성적을 올렸습니다. 오픈AI는 에이전트가 다섯 시간 만에 게임과 오페라를 만들었다고 밝혔고, 버치-스위너턴다이어 추측이라는 오래된 수학 난제의 증명을 주장하며 검증 코드까지 공개했습니다. 사람이 시키는 일을 하는 단계를 넘어, 일하는 방식 자체를 고치는 쪽으로 관심이 옮겨가고 있습니다.",
+      "so_what": "앞으로는 AI에게 일을 잘 시키는 법보다, AI가 스스로 더 나아지게 두는 법이 더 중요해집니다.",
       "source_name": "AI타임스",
       "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218905"
     },
     {
       "num": "02 · POLICY",
       "cat": "policy",
-      "title": "AI에 법적 인격은 없다…규제와 주권 경쟁이 본격화됐다",
-      "body": "미국 텍사스주는 AI가 스스로 계약하거나 재산을 가질 수 없다는 점을 못 박는 법안을 내놨고, 트럼프 대통령은 AI 칩의 대중 수출 규제에 서명하겠다고 예고했습니다. 반대편에서는 유럽이 자체 모델 '유로파'를 수개월 안에 선보이겠다고 나서며, 규제 중심이던 유럽이 모델 주권 경쟁에 뛰어들었다는 해석이 나왔습니다. 앤트로픽의 저장소 정리 제안에 개발자들이 크게 반발한 일도 AI 기업의 이용 조건이 새 쟁점이 됐음을 보여줬습니다.",
-      "so_what": "AI가 무엇을 할 수 있는지보다, 누가 책임지고 어느 나라 기술을 쓸지를 정하는 싸움이 시작됐습니다.",
+      "title": "각국이 AI의 주권과 책임에 선을 긋기 시작했다",
+      "body": "중국 개발자들이 클로드를 쓰지 못하게 막는 라이선스를 자사 코드에 붙이며 저장소 1만7000개로 번졌고, 유럽은 자체 모델 '유로파'로 모델 주권 경쟁에 뛰어들었습니다. 텍사스는 AI에 법적 인격을 주지 않겠다는 법안을 발의해, 피해가 나면 결국 사람과 기업이 책임진다는 원칙을 세웠습니다. 기술 회사들만의 문제로 보던 AI가 이제는 나라와 법의 문제로 다뤄지고 있습니다.",
+      "so_what": "AI를 둘러싼 규칙이 나라마다 달라지면, 우리가 쓰는 서비스와 일자리에도 직접 영향이 옵니다.",
       "source_name": "지난 7일 브리핑",
       "source_url": ""
     },
     {
       "num": "03 · CLASSROOM",
       "cat": "edu",
-      "title": "말로 설명하면 설계도가 된다…제작과 배움의 문턱이 낮아졌다",
-      "body": "앤트로픽이 내놓은 '클로드 3D 빌즈'는 만들고 싶은 물건을 문장으로 설명하거나 사진·스케치를 넘기면 설계안을 만들어 주고, 말로 고쳐 가며 3D 프린팅용 파일까지 받을 수 있게 합니다. 오픈AI의 'GPT-에이다'는 캐릭터와 배경, 움직임을 따로따로 손볼 수 있어 애니메이션과 게임 수업의 실습 방식도 바뀔 수 있습니다. 현장에서는 텐센트의 업무용 오픈 모델 공개와 함께, 제조 AX의 첫 관문은 결국 데이터 확보라는 지적이 나왔습니다.",
-      "so_what": "전문 지식이 있어야만 만들 수 있던 것들이 이제는 말로 설명하고 고쳐 가는 방식으로도 가능해지고 있습니다.",
-      "source_name": "AI타임스",
-      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218766"
+      "title": "만드는 쪽도 배우는 쪽도 방식이 바뀌고 있다",
+      "body": "오픈AI의 'GPT-에이다'는 캐릭터와 배경, 움직임을 따로따로 고칠 수 있어 미디어와 게임 교육의 실습 방식이 달라질 수 있습니다. 반대로 1년 넘게 만든 인디 게임이 클로드로 20분 만에 흉내 나면서, 출시 전 공개하는 체험판도 안전하지 않다는 지적이 나왔습니다. 앤트로픽은 일을 맡길 때 순서를 정해 주기보다 목표와 합격 기준을 주라고 조언했습니다.",
+      "so_what": "이제는 결과물을 만드는 기술보다, 무엇을 만들지 정하고 확인하는 눈이 더 값집니다.",
+      "source_name": "지난 7일 브리핑",
+      "source_url": ""
     }
   ],
   "keywords": [
     "# 에이전트",
-    "# 키미 플래시",
-    "# 네모트론",
-    "# 유로파"
+    "# 클로드",
+    "# 휴머노이드",
+    "# 네모트론"
   ],
   "easy": {
     "c1": {
       "tag": "1면 주간 · 쉽게 읽기",
-      "title": "스스로 고치고 5시간에 게임까지…에이전트가 일하는 법이 달라졌다",
+      "title": "AI가 자기 일터까지 고쳐 성능을 끌어올린 한 주",
       "bullets": [
-        "연구진이 AI가 자기 작업 환경을 직접 고쳐서 더 잘하는지 재는 시험을 새로 만들었습니다. 참여한 모델 7종이 모두 점수가 올랐습니다.",
-        "오픈AI는 실험용 AI가 5시간 만에 3D 게임을 완성했다고 밝혔습니다.",
-        "반대로 해커 서버에서 나온 기록은 AI가 적은 돈으로도 공격에 쓰일 수 있다는 걸 보여줬습니다."
+        "AI가 일하는 책상 같은 공간을 스스로 고쳐서, 다시 해 보니 더 잘하게 됐습니다.",
+        "오픈AI AI는 다섯 시간 만에 게임과 오페라를 만들었고, 어려운 수학 문제도 풀었다고 합니다.",
+        "이제는 시키는 일만 하는 AI에서, 일하는 방식을 스스로 바꾸는 AI로 가고 있습니다."
       ],
-      "so": "<b>나에게는 ·</b> 이제 AI는 시키는 일만 하는 도구가 아니라, 스스로 방법을 고쳐 가며 일을 끝내는 동료에 가까워지고 있습니다.",
+      "so": "<b>나에게는 ·</b> AI에게 좋은 질문을 던지는 연습이 곧 나의 실력이 됩니다.",
       "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218905\">AI타임스 ↗</a>"
     },
     "c2": {
       "tag": "2면 주간 · 쉽게 읽기",
-      "title": "AI에 법적 인격은 없다…규제와 주권 경쟁이 본격화됐다",
+      "title": "각국이 AI의 주권과 책임에 선을 긋기 시작했다",
       "bullets": [
-        "미국 텍사스주는 AI가 스스로 계약하거나 재산을 가질 수 없다는 법안을 냈습니다. 피해가 생기면 사람과 기업이 책임진다는 뜻입니다.",
-        "트럼프 대통령은 AI 칩의 중국 수출을 막는 규제에 서명하겠다고 예고했습니다.",
-        "유럽은 자체 AI '유로파'를 곧 선보이겠다고 나섰고, 개발자들은 AI 기업의 이용 조건 변화에 크게 반발했습니다."
+        "중국 개발자들이 클로드를 못 쓰게 막는 약속을 코드에 붙여, 저장소 1만7000개로 퍼졌습니다.",
+        "유럽은 자기 나라 AI '유로파'를 만들며 뒤처지지 않으려 합니다.",
+        "미국 텍사스는 AI에게 사람 같은 법적 권리를 주지 않겠다고 법으로 정하려 합니다."
       ],
-      "so": "<b>나에게는 ·</b> AI가 무엇을 할 수 있는지보다, 누가 책임지고 어느 나라 기술을 쓰는지가 더 중요해지는 시대로 들어섰습니다.",
-      "src": "출처: AI타임스"
+      "so": "<b>나에게는 ·</b> AI가 실수하면 결국 사람이 책임진다는 점을 기억하면 됩니다.",
+      "src": "출처: 없음"
     },
     "c3": {
       "tag": "3면 주간 · 쉽게 읽기",
-      "title": "말로 설명하면 설계도가 된다…제작과 배움의 문턱이 낮아졌다",
+      "title": "만드는 쪽도 배우는 쪽도 방식이 바뀌고 있다",
       "bullets": [
-        "앤트로픽의 '클로드 3D 빌즈'는 만들고 싶은 물건을 말로 설명하면 설계안을 만들어 주고, 말로 고쳐서 3D 프린팅 파일까지 받을 수 있게 합니다.",
-        "오픈AI의 'GPT-에이다'는 캐릭터, 배경, 움직임을 각각 따로 수정할 수 있어 애니메이션과 게임 실습이 달라질 수 있습니다.",
-        "공장에서는 좋은 데이터를 먼저 모으는 일이 제조 자동화의 첫 숙제로 꼽혔습니다."
+        "오픈AI 'GPT-에이다'는 캐릭터와 배경을 하나씩 고칠 수 있어 수업 방식이 달라질 수 있습니다.",
+        "1년 넘게 만든 게임이 AI에게 20분 만에 흉내 나, 체험판도 조심해야 합니다.",
+        "앤트로픽은 순서를 정해 주기보다 목표와 합격 기준을 주라고 말합니다."
       ],
-      "so": "<b>나에게는 ·</b> 전문 지식이 있어야만 만들 수 있던 것들을 이제는 말로 설명하고 고쳐 가며 만들 수 있게 됐습니다.",
-      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218766\">AI타임스 ↗</a>"
+      "so": "<b>나에게는 ·</b> 무엇을 만들지 정하고 결과를 확인하는 눈이 가장 큰 재산입니다.",
+      "src": "출처: 없음"
     },
     "focus": {
       "tag": "1면 FOCUS · 쉽게 읽기",
-      "title": "오픈AI, 밀레니엄 난제 'BSD 추측'까지 손댔다…증명 주장에 검증 불 붙어",
+      "title": "구글 제미나이 코드, 해킹으로 유출…AI 핵심 자산 지켜질까",
       "bullets": [
-        "오픈AI가 현대 수학의 7대 난제로 꼽히는 버치-스위너턴다이어(BSD) 추측의 강한 형태를 증명했다고 주장하며, 관련 논문 8편과 컴퓨터 검증용 린 코드를 깃허브에 공개했습니다",
-        "상금 100만 달러가 걸린 공식 난제 범위를 넘어 더 어려운 형태까지 해결했다는 것이 이 회사의 설명입니다",
-        "BSD 추측은 타원곡선의 유리수 해 정보를 L-함수라는 수학 도구와 연결하는 문제로, 정수론과 암호학의 밑바탕이 되는 이론입니다",
-        "아직 외부 연구진의 검증이 진행 중이어서, '증명 완료'라는 표현보다는 '검증 대기 중인 대형 발표'로 읽는 편이 안전해 보입니다."
+        "구글은 크리스마스 연휴 기간 동안 제미나이를 돌리는 별도의 클라우드 테스트 환경이 외부 공격을 받아 두 모델의 코드 사본이 빠져나갔다고 공식 확인했습니다",
+        "공격자는 직원 인증 정보와 관련된 허점을 파고들었고, 구글은 가장 민감한 자산인 모델 가중치까지 새어 나갔는지는 아직 밝히지 않았습니다",
+        "주요 AI 기업의 모델 코드가 해킹으로 공개 유출된 첫 사례로 평가되는 만큼, 업계 전반이 보안 점검에 들어갈 분위기입니다."
       ],
-      "so": "<b>새미새론 시사점 ·</b> 1) 업무 적용점은 당장의 계산 자동화보다, AI가 복잡한 논리 구조를 끝까지 붙잡고 가설과 반례를 스스로 점검하는 수준에 근접했다는 점입니다. 2) 교육적 가치로는 수학·과학 분야에서 AI를 '정답 기계'가 아니라 '증명을 함께 검증하는 동료'로 다루는 수업 설계가 가능해졌습니다. 3) 향후 전망은 발표의 진위를 떠나, 형식 검증 도구와 AI를 결합한 연구 방식이 점차 표준으로 자리 잡을 가능성이 커 보입니다.",
-      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218912\" target=\"_blank\" rel=\"noopener\">AI타임스 ↗</a>"
+      "so": "<b>새미새론 시사점 ·</b> 1) 기업의 업무 적용 관점에서 보면, AI 도구에 넣는 자료와 계정 권한을 지금보다 훨씬 보수적으로 관리해야 할 시점입니다. 2) 교육적 가치로는 AI를 '똑똑한 도구'로만 소개하지 말고 '지켜야 할 자산'이라는 목소리를 함께 전하는 것이 필요합니다. 3) 앞으로 보안 사고를 얼마나 투명하게 알리느냐가 기업 신뢰를 좌우하는 문제로 자리잡을 전망입니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218989\" target=\"_blank\" rel=\"noopener\">AI타임스 ↗</a>"
     }
   },
   "magazine": {
     "cover_story": {
       "kicker": "COVER STORY · 깊이 읽기",
-      "title": "AI가 쓴 8편의 논문, 수학 난제 문을 열었나",
-      "deck": "오픈AI가 백만 달러가 걸린 BSD 추측의 '강한 형태'를 풀었다고 합니다. 논문과 검증 코드까지 걸어 두었지만, 아직 아무도 결론을 내리지 못했죠. 증명은 어디서 끝나는 걸까요.",
+      "title": "새어 나간 제미나이 코드, AI의 금고는 열렸나",
+      "deck": "구글은 12월 24~25일 테스트 환경에서 제미나이 4 카본과 하이드로젠 코드 사본이 빠져나갔다고 공식 확인했습니다. 핵심 가중치까지 샜는지는 아직 말하지 않습니다. 무엇이 뚫렸고, 우리는 무엇을 준비해야 할까요.",
       "read_time": "3분 읽기",
       "sections": [
         {
-          "heading": "27일 깃허브에 올라온 8편의 논문",
-          "body": "오픈AI가 27일(현지시간) 깃허브에 수학 논문 8편과 이를 컴퓨터로 확인할 린(Lean) 코드를 공개했습니다. 논문 작성일은 25일입니다. 대상은 현대 정수론의 7대 난제로 꼽히는 버치-스위너턴다이어(BSD) 추측, 그중에서도 상금 100만 달러가 걸린 밀레니엄 공식 범위를 넘어선 '강한 형태'입니다. 타원곡선의 유리수 해 정보를 L-함수와 연결하는 문제인데, 외부 연구진 검증은 아직 진행 중입니다."
+          "heading": "24일 연휴, 격리된 줄 알았던 방에서",
+          "body": "구글은 12월 29일 공식 블로그에서 지난달 24~25일 자체 클라우드 테스트 환경이 외부 공격을 받았다고 밝혔습니다. 공격자는 직원 인증 정보와 얽힌 허점을 파고들어 제미나이 4 카본과 고속 모델 하이드로젠의 코드 사본을 복사해 갔습니다. 구글은 모델 가중치 유출 여부는 공개하지 않았습니다. 주요 AI 기업의 모델 코드가 공개적으로 빠져나간 첫 사례로 남을 가능성이 큽니다."
         },
         {
-          "heading": "증명은 발표가 아니라 검증에서 성립한다",
-          "body": "수학에서 '증명했다'는 말은 논문을 냈다는 뜻이 아니라, 다른 사람이 끝까지 읽고 틀린 곳을 못 찾았다는 뜻입니다. 그래서 이번 발표의 무게는 결론보다 과정에 실려 있습니다. 린 코드를 나란히 올린 건 사람이 읽는 논문과 기계가 줄 단위로 따지는 증명을 동시에 내놓은 셈이죠. 맞다면 AI가 수학 연구의 도구에서 동료로 넘어가는 분기점이 되고, 틀리면 과장 발표의 교과서가 됩니다."
+          "heading": "설계도가 빠지면 금고도 함께 걸린다",
+          "body": "AI 기업에게 모델 코드는 건물 설계도, 가중치는 금고 안의 목돈입니다. 코드만 새도 구조와 비용이 드러나지만 가중치가 빠지면 수조 원짜리 학습 성과를 그대로 잃습니다. 시장은 이미 반응했습니다. 'AI 해킹' 공포를 타고 한 달 만에 147% 오른 종목까지 나왔습니다. 반대로 앤트로픽은 지난 15~27일 계정 10% 미만을 대상으로 기기 정보 수집 시험을 벌였다가 논란 뒤 중단하고 수집분을 지우는 중입니다."
         },
         {
-          "heading": "교실에서 당장 해볼 수 있는 것",
-          "body": "강사와 수강생은 'AI가 풀었다'는 제목에 놀라기 전에 원문 링크와 검증 상태를 먼저 보는 태도를 들이면 됩니다. 수업에서는 같은 문제를 AI에게 두 번 풀게 하고, 두 답이 어디서 갈라지는지 비교하게 해 보세요. 린은 무료로 설치해 쓰는 증명 검증 도구라, 코딩 교실에서 '주장과 증거를 분리해 읽기' 연습으로 쓰기 좋습니다. 정답을 외우는 것보다 어디가 틀렸는지 찾는 힘이 남습니다."
+          "heading": "내 자리에서 당장 바꿀 세 가지",
+          "body": "작은 조직일수록 개인 계정으로 업무를 돌리는 관행부터 끊으십시오. 강사와 수강생은 공유 문서의 공개 범위를 점검하고, 프롬프트에는 원문 대신 요약본만 넣는 습관을 들이면 좋습니다. 소상공인은 업무용 계정에 2단계 인증만 걸어도 사고의 절반을 막습니다. 이번 사고 역시 직원 인증 정보가 출발점이었습니다. 외부 도구를 들이기 전에 '누가 열쇠를 어디에 두는가'를 먼저 질문해야 합니다."
         },
         {
-          "heading": "헤드라인과 상금 사이의 거리",
-          "body": "가장 경계할 건 '증명 완료'라는 단정입니다. 논문 8편은 서로를 인용하는 사슬이라 한 군데가 틀어지면 전체가 흔들립니다. 린 코드도 사람이 옮겨 적은 전제가 틀리면 검증은 통과해도 의미는 빗나가죠. 밀레니엄 상금은 공식 심사와 2년 대기 규정까지 붙어 있어, 발표와 수령은 전혀 다른 이야기입니다."
+          "heading": "편리함 뒤에 남는 세 가지 숨은 청구서",
+          "body": "AI가 남이 수년 만든 기능을 순식간에 흉내 내는 상황에서 코드를 숨기는 것만으로는 버티기 어렵습니다. 개발자 스티브 트로튼-스미스는 24일 '한 시대의 종말'에서 이미 그 풍경을 적었습니다. 실무의 함정은 저작권 표시가 빠진 산출물, 몰래 켜지는 기기 정보 수집, 그리고 내 결과물의 출처 증빙입니다. 계약서에 데이터 반출과 보존 조항을 넣지 않으면 책임은 도입한 쪽으로 돌아옵니다."
         }
       ],
       "takeaways": [
-        "오픈AI가 BSD 추측의 강한 형태를 증명했다고 주장하며 논문 8편과 린 코드를 공개했습니다.",
-        "외부 검증이 끝나기 전에는 '증명 완료'가 아니라 '검증 대기 중인 발표'로 읽어야 합니다.",
-        "AI가 수학에서 신뢰를 얻는 길은 결국 사람이 따라가 확인할 수 있는 증거입니다."
+        "구글은 제미나이 4 카본·하이드로젠 코드 유출을 확인했지만 가중치 유출 여부는 말하지 않았다.",
+        "사고의 시작은 최신 기술이 아니라 직원 인증 정보였다.",
+        "AI 도구 도입 전에 계정 분리·2단계 인증·데이터 반출 조항을 먼저 챙겨야 한다."
       ],
       "sources": [
         {
           "name": "AI타임스",
-          "url": "https://www.aitimes.com/news/articleView.html?idxno=218912"
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218989"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218953"
+        },
+        {
+          "name": "한국경제",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBxZFVNZzl5eGFxRmNkdGdIMUJoYXMyaEx6dHNsU2lFb09PQ1lzNGp4WUFLQUp5Zm5RRi1McFgySVRHcVkyT0laWlJWX0xIRDNOQnFWY2RKbEJVQQ?oc=5"
         }
       ]
     },
     "cartoon": {
-      "title": "수학 난제, AI가 풀었다고요?",
-      "caption": "논문은 8편, 검증은 아직 0건—칠판 앞에서 땀 닦는 수학자.",
-      "commentary": "발표 속도만큼 검증 속도가 따라오지 못하는 시대, 우리는 점점 '주장'을 '사실'로 읽는 데 익숙해지고 있습니다.",
-      "image_prompt": "Single-panel Korean editorial newspaper cartoon illustration in warm ink line-art and soft muted watercolor wash on cream paper. A chalkboard covered with tangled curves and equations, an AI robot in a crisp shirt proudly stacking eight paper sheets beside it, while a middle-aged Korean mathematician in a cardigan wipes sweat and peers at the pages through a magnifying glass. Everyday South Korean classroom details, Korean facial features, natural black hair, expressive faces, clean balanced composition, strictly NO text, NO letters, NO words, NO numbers, NO speech bubbles inside the image",
-      "image_path": "marks/cartoons/2026-12-29.webp"
+      "title": "가중치는 안 샜답니다",
+      "caption": "금고 문은 열렸는데, 안에 뭐가 들었는지는 아직 안 알려준다.",
+      "commentary": "코드가 빠져나간 사실만 알리고 가중치는 말하지 않는 태도가 더 불안한 이유는, 침해의 크기를 고객이 가늠할 수 없기 때문입니다.",
+      "image_prompt": "Single-panel Korean editorial newspaper cartoon illustration in warm ink line-art and soft muted watercolor wash on cream paper. A worried Korean office worker in a modern Seoul office stares at a wide-open steel vault door; inside the vault, a glowing microchip and a small cloud icon sit untouched on a shelf, while a janitor figure in a hooded coat quietly slips folded blueprint papers into a bag and tiptoes toward the exit; a security guard with a badge on a lanyard is asleep at a desk nearby, keys still hanging from the lock. Expressive faces, clean composition, everyday Korean attire and setting, strictly NO text, NO letters, NO words, NO speech bubbles inside the image",
+      "image_path": "marks/cartoons/2026-12-30.webp"
     },
     "prompt_of_day": {
-      "title": "AI의 주장을 검증표로 바꿔 읽기",
-      "use_case": "AI가 자신 있게 내놓은 설명이나 결론을 그대로 믿지 않고 확인 항목으로 정리할 때",
-      "prompt": "아래 내용은 [AI가 주장한 결론]입니다. 이 주장을 그대로 받아들이지 말고, ① 원자료에서 확인 가능한 사실 ② 아직 외부 검증이 없는 부분 ③ 틀렸을 경우 생길 반론 세 가지로 나눠 표로 정리해 주세요. 각 항목마다 '지금 확인됨/미확인'을 표시하고, 미확인 항목은 무엇을 어떻게 확인하면 되는지 한 줄씩 적어 주세요. 마지막에 이 주장을 기사 제목으로 쓸 때 안전한 표현과 위험한 표현을 각각 하나씩 제안해 주세요. 대상: [붙여넣을 주장 요약]",
-      "tip": "표의 '미확인' 칸이 세 개 이상 나오면 그 주장은 아직 결론이 아니라 진행형으로 다루는 편이 안전합니다."
+      "title": "코드 말고 조건만 붙여 사고 점검표",
+      "use_case": "회사나 학원의 AI 도구 계약·도입 전에 위험 항목을 빠르게 추리는 상황",
+      "prompt": "제가 도입하려는 AI 도구는 [도구명]이고, 주로 [업무 내용]에 씁니다. 아래 계약 조항 요약을 읽고, 데이터 반출·보존·직원 계정 통제·가중치 같은 핵심 자산 보호 관점에서 위험한 부분을 3개만 짚어 주십시오. 각 항목마다 실제로 사고가 나면 생길 구체적 피해와, 계약서에 넣어야 할 문구 한 문장을 함께 제시해 주십시오. 조항 요약: [계약서 내용 붙여넣기]",
+      "tip": "마지막에 '이 점검표로 놓친 항목 2개'를 덧붙이게 하면 검토자가 미처 묻지 못한 부분까지 드러납니다."
     },
     "qa_5060": {
-      "question": "AI가 수학 문제를 풀었다는데, 정말 다 끝난 건가요?",
-      "answer": "아직은 '풀었다고 우겼다' 단계입니다. 논문을 냈다는 건 시험지를 먼저 냈다는 것이고, 지금 다른 수학자들이 채점을 하는 중이에요. 예전에도 큰 문제를 풀었다는 발표가 여러 번 나왔지만, 채점에서 틀린 곳이 드러난 경우가 많았습니다. 검증이 끝났다는 소식이 따로 나올 때까지는 '진행 중'으로 기억해 두시면 됩니다."
+      "question": "구글처럼 큰 회사도 뚫렸다는데, 저희 같은 작은 학원도 불안해서 뭘 해야 할까요?",
+      "answer": "큰집 금고를 열고 싶은 도둑이라면 옆집 대문 손잡이도 함께 흔들어 봅니다. 이번 사고의 출발점은 신기술이 아니라 직원 인증 정보였으니, 학원에서도 강사 계정에 2단계 인증을 걸고 퇴사자 계정을 즉시 정리하는 것만으로 큰 위험을 줄일 수 있습니다. 수강생 이름과 연락처를 프롬프트에 통째로 넣지 말고 번호를 지어서 넣는 습관을 함께 정해 두십시오. 어려운 보안 장비보다, 열쇠를 어디에 두는지 다 같이 정하는 일이 먼저입니다."
     }
   }
 }

@@ -1,0 +1,257 @@
+{
+  "hero_id": 10,
+  "one_line": "AI 기술은 앞서갔지만, 유출과 논란으로 신뢰가 흔들린 하루였습니다",
+  "ticker": {
+    "badge": "오늘의 AI 핵심",
+    "headline": "구글 제미나이 코드 유출…AI 보안·신뢰 시험대",
+    "link": "briefing.html"
+  },
+  "direction": {
+    "fact": "구글은 외부 공격으로 제미나이 두 모델의 코드가 유출됐다고 밝혔고, 앤트로픽은 사용자 기기 정보를 수집하는 시험을 진행하다 논란이 일자 중단했습니다. 같은 날 트럼프 행정부 전 AI 고문은 앤트로픽을 가장 위험한 AI 기업으로 지목하기도 했습니다.",
+    "view": "오늘 뉴스들은 기술의 발전 속도보다 그 기술을 둘러싼 보안과 책임의 문제가 더 앞자리에 놓이는 전환이 일어나고 있음을 보여주는 것으로 보입니다. 누구나 만드는 AI 시대일수록 \"얼마나 잘 만드느냐\"만큼 \"얼마나 안전하게 지키고 투명하게 쓰느냐\"가 경쟁력을 가르는 기준이 될 것으로 보입니다.",
+    "us": "교육원과 수강생께는 AI 기능을 배우는 수준을 넘어, 어떤 데이터가 오가고 누가 책임지는지 함께 따져보는 시간이 필요해집니다. 재미있게 활용하되 신뢰의 기준을 세우는 것이, 오래 쓸 수 있는 AI 활용의 첫걸음이 될 것입니다."
+  },
+  "glossary": {
+    "term": "모델 가중치",
+    "easy": "AI가 공부해서 얻은 '요리 비법이 적힌 수첩' 같은 것입니다. 수첩이 있어야 같은 맛을 다시 낼 수 있는데, 그 수첩이 유출됐는지가 이번 소식의 핵심 쟁점입니다."
+  },
+  "focus_news": {
+    "tag": "SECURITY & TRUST",
+    "title": "구글 제미나이 코드, 해킹으로 유출…AI 핵심 자산 지켜질까",
+    "summary": "구글은 크리스마스 연휴 기간 동안 제미나이를 돌리는 별도의 클라우드 테스트 환경이 외부 공격을 받아 두 모델의 코드 사본이 빠져나갔다고 공식 확인했습니다. 공격자는 직원 인증 정보와 관련된 허점을 파고들었고, 구글은 가장 민감한 자산인 모델 가중치까지 새어 나갔는지는 아직 밝히지 않았습니다. 주요 AI 기업의 모델 코드가 해킹으로 공개 유출된 첫 사례로 평가되는 만큼, 업계 전반이 보안 점검에 들어갈 분위기입니다.",
+    "so_what": "1) 기업의 업무 적용 관점에서 보면, AI 도구에 넣는 자료와 계정 권한을 지금보다 훨씬 보수적으로 관리해야 할 시점입니다. 2) 교육적 가치로는 AI를 '똑똑한 도구'로만 소개하지 말고 '지켜야 할 자산'이라는 목소리를 함께 전하는 것이 필요합니다. 3) 앞으로 보안 사고를 얼마나 투명하게 알리느냐가 기업 신뢰를 좌우하는 문제로 자리잡을 전망입니다.",
+    "source_name": "AI타임스",
+    "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218989"
+  },
+  "daily_three": [
+    {
+      "id": 1,
+      "category": "HARDWARE",
+      "title": "앤트로픽, PC·스마트폰 정보 수집했다 논란…시험 중단",
+      "one_line": "부정 이용 방지라는 명분이었지만 사용자 기기까지 들여다본 점이 도마에 올랐습니다."
+    },
+    {
+      "id": 2,
+      "category": "POLICY",
+      "title": "트럼프 전 AI 고문, 앤트로픽 겨냥 \"가장 위험한 기업\"",
+      "one_line": "안전을 앞세운 기업이 규제로 경쟁사 성장을 막는다는 비판이 나왔습니다."
+    },
+    {
+      "id": 3,
+      "category": "EDUCATION",
+      "title": "리만 가설 증명 코드로 학습한 AI, 수학 성적 쑥쑥",
+      "one_line": "AI가 만든 풀이 과정이 다른 AI의 교재가 되며 증명 성공률이 39%에서 70%로 뛰었습니다."
+    }
+  ],
+  "hero_image": "marks/heroes/hero_library.webp",
+  "hero_tag": "LIBRARY",
+  "date": "2026.12.30",
+  "updated_at": "2026-12-30T07:00:03.810259+09:00",
+  "briefs": [
+    {
+      "cat": "제품·서비스",
+      "title": "오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능",
+      "line": "오픈AI가 '코덱스'에 아이폰과 아이패드용 앱을 제작하고 실시간으로 테스트할 수 있는 기능을 추가했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218955"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "나델라 \"AI가 정말 사람들의 삶을 개선할지 의문\"...1년째 실질적 성과 강조",
+      "line": "사티아 나델라 마이크로소프트(MS) CEO가 급속한 AI 발전이 실제로 사람들의 삶을 개선할 수 있을지 의문을 제기했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218985"
+    },
+    {
+      "cat": "기업·시장",
+      "title": "양자컴퓨팅 시대, 기업 암호체계 어디부터 바꿔야 할까…넷스카우트, 네트워크 분석으로 해법 제시",
+      "line": "미·영 보안당국 양자내성암호 전환 권고…기업 IT 인프라 교체 부담 커져실제 통신 데이터 분석해 기존 자산 목록에서 누락된 시스템 간 의존...",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/quantum-computing-era-where-should-enterprises-start-cryptography-migration/?utm_source=rss&utm_medium=rss&utm_campaign=quantum-computing-era-where-should-enterprises-start-cryptography-migration"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "토큰증권 시대 한 달 앞으로…NHN KCP, 쿠폰 특허로 디지털 자산 거래 신뢰 높인다",
+      "line": "내년 2월 4일 토큰증권 제도 시행 앞두고 블록체인 기술 공개발행 자격부터 소유권 이전, 권리 소멸까지 거래 이력 관리부동산·미술품 등 실물연계자산...",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/nhn-kcp-blockchain-coupon-patent-boosts-digital-asset-trust-ahead-of-sto-era/?utm_source=rss&utm_medium=rss&utm_campaign=nhn-kcp-blockchain-coupon-patent-boosts-digital-asset-trust-ahead-of-sto-era"
+    },
+    {
+      "cat": "기업·시장",
+      "title": "[스타트업 안테나] 씨엔티테크, 올해 96개사에 237억원 투자…오픈그래프랩스 45억원·드래프타입 30억원 유치",
+      "line": "하이퍼엑셀, 태국 물류센터서 AI 반도체 실증…마스오토, 자율주행 화물운송 연간 반복매출 42억원 돌파본에이아이, 국내 7개사와 드론 부품 국산화 추진…히츠·써모 피셔, 자율실험실...",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/startup-antenna-cnttech-invests-23-7-billion-won-in-96-startups-in-2026/?utm_source=rss&utm_medium=rss&utm_campaign=startup-antenna-cnttech-invests-23-7-billion-won-in-96-startups-in-2026"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "애플, 오픈AI 영업비밀 소송서 문서 제출 명령 확보",
+      "line": "애플이 오픈AI와 전직 임원 탕 탄(Tang Tan)을 상대로 제기한 영업비밀 도용 소송에서 관련 문서를 확보할 수 있는 법원 명령을 일부 받아냈다고 29일(한국시간) 9to5맥이 보도했다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-apple-openai-discovery-order/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-apple-openai-discovery-order"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "엔비디아 AI칩, 2027년 EUV 생산능력 8~9% 차지…절반 이상 HBM",
+      "line": "오는 2027년 2분기에는 엔비디아 인공지능 칩이 전 세계 극자외선(EUV) 노광 생산능력의 8~9%를 차지할 것이라는 분석이 나왔다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-nvidia-euv-capacity-2027/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-nvidia-euv-capacity-2027"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "오픈AI·앤트로픽 '안전기준 완화' 내부 진술…美 4개주 소송 증거로",
+      "line": "오픈AI와 앤트로픽을 떠난 연구자들이 두 회사가 안전 검토를 건너뛰거나 안전 기준을 사실상 낮췄다는 내용의 법정 진술서를 제출한 것으로 나타났다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-openai-anthropic-safety-lawsuit/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-openai-anthropic-safety-lawsuit"
+    }
+  ],
+  "issue_no": 108,
+  "window": {
+    "from": "2026-12-24",
+    "to": "2026-12-29",
+    "count": 24
+  },
+  "cards": [
+    {
+      "num": "01 · FRONTIER MODELS",
+      "cat": "model",
+      "title": "AI가 자기 일터까지 고쳐 성능을 끌어올린 한 주",
+      "body": "캐나다와 미국 연구진이 AI가 스스로 일하는 환경을 손보며 다시 도전하는 과정을 재는 평가 도구를 내놨고, 참여한 모델 7종이 모두 성적을 올렸습니다. 오픈AI는 에이전트가 다섯 시간 만에 게임과 오페라를 만들었다고 밝혔고, 버치-스위너턴다이어 추측이라는 오래된 수학 난제의 증명을 주장하며 검증 코드까지 공개했습니다. 사람이 시키는 일을 하는 단계를 넘어, 일하는 방식 자체를 고치는 쪽으로 관심이 옮겨가고 있습니다.",
+      "so_what": "앞으로는 AI에게 일을 잘 시키는 법보다, AI가 스스로 더 나아지게 두는 법이 더 중요해집니다.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218905"
+    },
+    {
+      "num": "02 · POLICY",
+      "cat": "policy",
+      "title": "각국이 AI의 주권과 책임에 선을 긋기 시작했다",
+      "body": "중국 개발자들이 클로드를 쓰지 못하게 막는 라이선스를 자사 코드에 붙이며 저장소 1만7000개로 번졌고, 유럽은 자체 모델 '유로파'로 모델 주권 경쟁에 뛰어들었습니다. 텍사스는 AI에 법적 인격을 주지 않겠다는 법안을 발의해, 피해가 나면 결국 사람과 기업이 책임진다는 원칙을 세웠습니다. 기술 회사들만의 문제로 보던 AI가 이제는 나라와 법의 문제로 다뤄지고 있습니다.",
+      "so_what": "AI를 둘러싼 규칙이 나라마다 달라지면, 우리가 쓰는 서비스와 일자리에도 직접 영향이 옵니다.",
+      "source_name": "지난 7일 브리핑",
+      "source_url": ""
+    },
+    {
+      "num": "03 · CLASSROOM",
+      "cat": "edu",
+      "title": "만드는 쪽도 배우는 쪽도 방식이 바뀌고 있다",
+      "body": "오픈AI의 'GPT-에이다'는 캐릭터와 배경, 움직임을 따로따로 고칠 수 있어 미디어와 게임 교육의 실습 방식이 달라질 수 있습니다. 반대로 1년 넘게 만든 인디 게임이 클로드로 20분 만에 흉내 나면서, 출시 전 공개하는 체험판도 안전하지 않다는 지적이 나왔습니다. 앤트로픽은 일을 맡길 때 순서를 정해 주기보다 목표와 합격 기준을 주라고 조언했습니다.",
+      "so_what": "이제는 결과물을 만드는 기술보다, 무엇을 만들지 정하고 확인하는 눈이 더 값집니다.",
+      "source_name": "지난 7일 브리핑",
+      "source_url": ""
+    }
+  ],
+  "keywords": [
+    "# 에이전트",
+    "# 클로드",
+    "# 휴머노이드",
+    "# 네모트론"
+  ],
+  "easy": {
+    "c1": {
+      "tag": "1면 주간 · 쉽게 읽기",
+      "title": "AI가 자기 일터까지 고쳐 성능을 끌어올린 한 주",
+      "bullets": [
+        "AI가 일하는 책상 같은 공간을 스스로 고쳐서, 다시 해 보니 더 잘하게 됐습니다.",
+        "오픈AI AI는 다섯 시간 만에 게임과 오페라를 만들었고, 어려운 수학 문제도 풀었다고 합니다.",
+        "이제는 시키는 일만 하는 AI에서, 일하는 방식을 스스로 바꾸는 AI로 가고 있습니다."
+      ],
+      "so": "<b>나에게는 ·</b> AI에게 좋은 질문을 던지는 연습이 곧 나의 실력이 됩니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218905\">AI타임스 ↗</a>"
+    },
+    "c2": {
+      "tag": "2면 주간 · 쉽게 읽기",
+      "title": "각국이 AI의 주권과 책임에 선을 긋기 시작했다",
+      "bullets": [
+        "중국 개발자들이 클로드를 못 쓰게 막는 약속을 코드에 붙여, 저장소 1만7000개로 퍼졌습니다.",
+        "유럽은 자기 나라 AI '유로파'를 만들며 뒤처지지 않으려 합니다.",
+        "미국 텍사스는 AI에게 사람 같은 법적 권리를 주지 않겠다고 법으로 정하려 합니다."
+      ],
+      "so": "<b>나에게는 ·</b> AI가 실수하면 결국 사람이 책임진다는 점을 기억하면 됩니다.",
+      "src": "출처: 없음"
+    },
+    "c3": {
+      "tag": "3면 주간 · 쉽게 읽기",
+      "title": "만드는 쪽도 배우는 쪽도 방식이 바뀌고 있다",
+      "bullets": [
+        "오픈AI 'GPT-에이다'는 캐릭터와 배경을 하나씩 고칠 수 있어 수업 방식이 달라질 수 있습니다.",
+        "1년 넘게 만든 게임이 AI에게 20분 만에 흉내 나, 체험판도 조심해야 합니다.",
+        "앤트로픽은 순서를 정해 주기보다 목표와 합격 기준을 주라고 말합니다."
+      ],
+      "so": "<b>나에게는 ·</b> 무엇을 만들지 정하고 결과를 확인하는 눈이 가장 큰 재산입니다.",
+      "src": "출처: 없음"
+    },
+    "focus": {
+      "tag": "1면 FOCUS · 쉽게 읽기",
+      "title": "구글 제미나이 코드, 해킹으로 유출…AI 핵심 자산 지켜질까",
+      "bullets": [
+        "구글은 크리스마스 연휴 기간 동안 제미나이를 돌리는 별도의 클라우드 테스트 환경이 외부 공격을 받아 두 모델의 코드 사본이 빠져나갔다고 공식 확인했습니다",
+        "공격자는 직원 인증 정보와 관련된 허점을 파고들었고, 구글은 가장 민감한 자산인 모델 가중치까지 새어 나갔는지는 아직 밝히지 않았습니다",
+        "주요 AI 기업의 모델 코드가 해킹으로 공개 유출된 첫 사례로 평가되는 만큼, 업계 전반이 보안 점검에 들어갈 분위기입니다."
+      ],
+      "so": "<b>새미새론 시사점 ·</b> 1) 기업의 업무 적용 관점에서 보면, AI 도구에 넣는 자료와 계정 권한을 지금보다 훨씬 보수적으로 관리해야 할 시점입니다. 2) 교육적 가치로는 AI를 '똑똑한 도구'로만 소개하지 말고 '지켜야 할 자산'이라는 목소리를 함께 전하는 것이 필요합니다. 3) 앞으로 보안 사고를 얼마나 투명하게 알리느냐가 기업 신뢰를 좌우하는 문제로 자리잡을 전망입니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218989\" target=\"_blank\" rel=\"noopener\">AI타임스 ↗</a>"
+    }
+  },
+  "magazine": {
+    "cover_story": {
+      "kicker": "COVER STORY · 깊이 읽기",
+      "title": "새어 나간 제미나이 코드, AI의 금고는 열렸나",
+      "deck": "구글은 12월 24~25일 테스트 환경에서 제미나이 4 카본과 하이드로젠 코드 사본이 빠져나갔다고 공식 확인했습니다. 핵심 가중치까지 샜는지는 아직 말하지 않습니다. 무엇이 뚫렸고, 우리는 무엇을 준비해야 할까요.",
+      "read_time": "3분 읽기",
+      "sections": [
+        {
+          "heading": "24일 연휴, 격리된 줄 알았던 방에서",
+          "body": "구글은 12월 29일 공식 블로그에서 지난달 24~25일 자체 클라우드 테스트 환경이 외부 공격을 받았다고 밝혔습니다. 공격자는 직원 인증 정보와 얽힌 허점을 파고들어 제미나이 4 카본과 고속 모델 하이드로젠의 코드 사본을 복사해 갔습니다. 구글은 모델 가중치 유출 여부는 공개하지 않았습니다. 주요 AI 기업의 모델 코드가 공개적으로 빠져나간 첫 사례로 남을 가능성이 큽니다."
+        },
+        {
+          "heading": "설계도가 빠지면 금고도 함께 걸린다",
+          "body": "AI 기업에게 모델 코드는 건물 설계도, 가중치는 금고 안의 목돈입니다. 코드만 새도 구조와 비용이 드러나지만 가중치가 빠지면 수조 원짜리 학습 성과를 그대로 잃습니다. 시장은 이미 반응했습니다. 'AI 해킹' 공포를 타고 한 달 만에 147% 오른 종목까지 나왔습니다. 반대로 앤트로픽은 지난 15~27일 계정 10% 미만을 대상으로 기기 정보 수집 시험을 벌였다가 논란 뒤 중단하고 수집분을 지우는 중입니다."
+        },
+        {
+          "heading": "내 자리에서 당장 바꿀 세 가지",
+          "body": "작은 조직일수록 개인 계정으로 업무를 돌리는 관행부터 끊으십시오. 강사와 수강생은 공유 문서의 공개 범위를 점검하고, 프롬프트에는 원문 대신 요약본만 넣는 습관을 들이면 좋습니다. 소상공인은 업무용 계정에 2단계 인증만 걸어도 사고의 절반을 막습니다. 이번 사고 역시 직원 인증 정보가 출발점이었습니다. 외부 도구를 들이기 전에 '누가 열쇠를 어디에 두는가'를 먼저 질문해야 합니다."
+        },
+        {
+          "heading": "편리함 뒤에 남는 세 가지 숨은 청구서",
+          "body": "AI가 남이 수년 만든 기능을 순식간에 흉내 내는 상황에서 코드를 숨기는 것만으로는 버티기 어렵습니다. 개발자 스티브 트로튼-스미스는 24일 '한 시대의 종말'에서 이미 그 풍경을 적었습니다. 실무의 함정은 저작권 표시가 빠진 산출물, 몰래 켜지는 기기 정보 수집, 그리고 내 결과물의 출처 증빙입니다. 계약서에 데이터 반출과 보존 조항을 넣지 않으면 책임은 도입한 쪽으로 돌아옵니다."
+        }
+      ],
+      "takeaways": [
+        "구글은 제미나이 4 카본·하이드로젠 코드 유출을 확인했지만 가중치 유출 여부는 말하지 않았다.",
+        "사고의 시작은 최신 기술이 아니라 직원 인증 정보였다.",
+        "AI 도구 도입 전에 계정 분리·2단계 인증·데이터 반출 조항을 먼저 챙겨야 한다."
+      ],
+      "sources": [
+        {
+          "name": "AI타임스",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218989"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218953"
+        },
+        {
+          "name": "한국경제",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBxZFVNZzl5eGFxRmNkdGdIMUJoYXMyaEx6dHNsU2lFb09PQ1lzNGp4WUFLQUp5Zm5RRi1McFgySVRHcVkyT0laWlJWX0xIRDNOQnFWY2RKbEJVQQ?oc=5"
+        }
+      ]
+    },
+    "cartoon": {
+      "title": "가중치는 안 샜답니다",
+      "caption": "금고 문은 열렸는데, 안에 뭐가 들었는지는 아직 안 알려준다.",
+      "commentary": "코드가 빠져나간 사실만 알리고 가중치는 말하지 않는 태도가 더 불안한 이유는, 침해의 크기를 고객이 가늠할 수 없기 때문입니다.",
+      "image_prompt": "Single-panel Korean editorial newspaper cartoon illustration in warm ink line-art and soft muted watercolor wash on cream paper. A worried Korean office worker in a modern Seoul office stares at a wide-open steel vault door; inside the vault, a glowing microchip and a small cloud icon sit untouched on a shelf, while a janitor figure in a hooded coat quietly slips folded blueprint papers into a bag and tiptoes toward the exit; a security guard with a badge on a lanyard is asleep at a desk nearby, keys still hanging from the lock. Expressive faces, clean composition, everyday Korean attire and setting, strictly NO text, NO letters, NO words, NO speech bubbles inside the image",
+      "image_path": "marks/cartoons/2026-12-30.webp"
+    },
+    "prompt_of_day": {
+      "title": "코드 말고 조건만 붙여 사고 점검표",
+      "use_case": "회사나 학원의 AI 도구 계약·도입 전에 위험 항목을 빠르게 추리는 상황",
+      "prompt": "제가 도입하려는 AI 도구는 [도구명]이고, 주로 [업무 내용]에 씁니다. 아래 계약 조항 요약을 읽고, 데이터 반출·보존·직원 계정 통제·가중치 같은 핵심 자산 보호 관점에서 위험한 부분을 3개만 짚어 주십시오. 각 항목마다 실제로 사고가 나면 생길 구체적 피해와, 계약서에 넣어야 할 문구 한 문장을 함께 제시해 주십시오. 조항 요약: [계약서 내용 붙여넣기]",
+      "tip": "마지막에 '이 점검표로 놓친 항목 2개'를 덧붙이게 하면 검토자가 미처 묻지 못한 부분까지 드러납니다."
+    },
+    "qa_5060": {
+      "question": "구글처럼 큰 회사도 뚫렸다는데, 저희 같은 작은 학원도 불안해서 뭘 해야 할까요?",
+      "answer": "큰집 금고를 열고 싶은 도둑이라면 옆집 대문 손잡이도 함께 흔들어 봅니다. 이번 사고의 출발점은 신기술이 아니라 직원 인증 정보였으니, 학원에서도 강사 계정에 2단계 인증을 걸고 퇴사자 계정을 즉시 정리하는 것만으로 큰 위험을 줄일 수 있습니다. 수강생 이름과 연락처를 프롬프트에 통째로 넣지 말고 번호를 지어서 넣는 습관을 함께 정해 두십시오. 어려운 보안 장비보다, 열쇠를 어디에 두는지 다 같이 정하는 일이 먼저입니다."
+    }
+  }
+}
