@@ -1,0 +1,254 @@
+{
+  "hero_id": 11,
+  "one_line": "남의 AI로 내 AI 키우던 시절, 이제는 들통나는 시대입니다",
+  "ticker": {
+    "badge": "오늘의 AI 핵심",
+    "headline": "스페이스X, 클로드 몰래 학습하다 앤트로픽 항의로 중단",
+    "link": "briefing.html"
+  },
+  "direction": {
+    "fact": "오늘 수집된 기사들은 AI가 이제 기술을 넘어 쓰임과 경계의 문제로 넘어왔다는 사실을 보여줍니다. 스페이스X가 앤트로픽의 클로드로 자사 모델 그록을 학습시키다 항의를 받고 멈춘 일과, 소니가 AI로 만든 팬 영상을 저작권 신고로 내린 일이 같은 흐름 위에 놓여 있습니다.",
+    "view": "모델 성능을 올리는 일만큼이나 어떤 데이터로 어떻게 배웠는지가 중요해진 국면으로 보입니다. 다른 AI의 답변을 빌려 쓰는 방식은 빠르지만, 정작 주인에게 들키면 프로젝트 전체가 멈출 수 있는 위험한 지름길로 보입니다.",
+    "us": "우리 수강생들도 도구를 고를 때 무엇을 얼마나 썼는지 한 번쯤 확인하는 습관이 필요해집니다. 배우는 단계에서는 결과물보다 어떤 과정으로 만들었는지 설명할 수 있는 능력이 곧 실력이 될 것입니다."
+  },
+  "glossary": {
+    "term": "증류(distillation)",
+    "easy": "학생이 옆자리 친구의 답안을 조금씩 베껴 공부하는 것과 비슷합니다. 남이 낸 답을 참고해 내 실력을 빠르게 키우는 방법이지만, 선생님이 알게 되면 조용히 멈춰야 하는 방법이기도 합니다."
+  },
+  "focus_news": {
+    "tag": "MODEL & REASONING",
+    "title": "클로드를 몰래 스승 삼은 그록, 들키자 멈춰 선 학습",
+    "summary": "뉴욕타임스에 따르면 스페이스X가 1년 넘게 앤트로픽의 클로드가 내놓는 답변을 자사 AI 그록 학습에 활용해 온 것으로 전해졌습니다. 접속 차단을 여러 번 우회했고, 수백 명이 참여한 프로젝트는 앤트로픽이 항의한 뒤 중단된 것으로 보도됐습니다. 머스크 측은 문제가 된 데이터가 극히 일부라고 반박했지만, 남의 모델 답변을 이용해 내 모델을 빠르게 키우는 이른바 증류 방식은 그동안 뭉뚱그려 쓰여 온 영역입니다. 결국 오늘의 핵심은 기술이 아니라 무엇을 어디까지 빌려도 되는지에 대한 약속의 문제로 정리됩니다.",
+    "so_what": "1) 기업 실무에서는 모델 도입 계약서의 데이터 사용 조항을 꼼꼼히 읽는 일이 곧 리스크 관리가 됩니다. 2) 수강생에게는 AI 답을 그대로 베껴 쓰는 습관이 왜 성장도, 신뢰도 망치는지 이 사례 하나로 설명할 수 있습니다. 3) 앞으로는 모델 성능보다 학습 이력과 이용 약관이 제품 선택의 기준으로 자리 잡을 것으로 전망됩니다.",
+    "source_name": "AI타임스",
+    "source_url": "https://www.aitimes.com/news/articleView.html?idxno=219036"
+  },
+  "daily_three": [
+    {
+      "id": 1,
+      "category": "HARDWARE",
+      "title": "41년 전 마리오 안에서 AI가 스스로 논다, 2KB의 기적",
+      "one_line": "제미나이로 구현한 초소형 언어 모델이 에뮬레이터의 2KB 메모리에서 직접 돌아가는 사례가 나왔습니다."
+    },
+    {
+      "id": 2,
+      "category": "POLICY",
+      "title": "닷새 만든 103분 AI 애니메이션, 소니 신고로 삭제",
+      "one_line": "AI로 만든 팬 영상이 1700만 조회를 기록했지만, 저작권자의 삭제 요청 한 번에 플랫폼에서 사라졌습니다."
+    },
+    {
+      "id": 3,
+      "category": "EDUCATION",
+      "title": "AI 에이전트가 토큰의 79%를 쓴다, 오픈 모델도 78%",
+      "one_line": "오픈라우터 분석에 따르면 에이전트와 오픈 모델이 토큰 소비를 주도하며 실무 비용 구조를 바꾸고 있습니다."
+    }
+  ],
+  "hero_image": "marks/heroes/hero_field.webp",
+  "hero_tag": "FIELD",
+  "date": "2026.12.31",
+  "updated_at": "2026-12-31T07:00:02.615708+09:00",
+  "briefs": [
+    {
+      "cat": "제품·서비스",
+      "title": "애지봇, 사람 닮은 '로봇 아이돌' 공개...춤 30종에 피아노까지",
+      "line": "중국 로봇 기업 애지봇이 실제 여성과 닮은 외모에 춤과 노래, 악기 연주 능력을 갖춘 '로봇 아이돌'을 선보였다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=219017"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "앤트로픽, 이번엔 기업 고객 반발...데이터 30일 보관 의무화",
+      "line": "앤트로픽이 최신 모델 '클로드 오퍼스 5.6'의 API 이용 고객에게 원칙적으로 30일간 데이터 보관을 요구하면서 기업 고객의 반발이 일고 있다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=219020"
+    },
+    {
+      "cat": "제품·서비스",
+      "title": "AI 도구인 줄 알고 설치했더니 악성코드…가짜 AI 이용 공격 1년 새 3배 증가",
+      "line": "카스퍼스키, 2026년 사이버 위협 동향 공개…하루 평균 악성 파일 52만2000개 탐지AI 활용한 취약점 발견 늘면서 전 세계 익스플로잇 탐지 건수...",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/kaspersky-fake-ai-tool-attacks-triple-in-2026/?utm_source=rss&utm_medium=rss&utm_campaign=kaspersky-fake-ai-tool-attacks-triple-in-2026"
+    },
+    {
+      "cat": "AI 동향",
+      "title": "샤오펑 '아이언' 내년 1월 양산…\"3~4년 뒤 로봇이 자동차보다 더 번다\"",
+      "line": "중국 전기차 업체 샤오펑이 인간형 로봇 사업이 3~4년 안에 자동차 사업보다 더 많은 이익을 낼 것이라고 밝혔다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-xpeng-iron-robots-outearn-cars/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-xpeng-iron-robots-outearn-cars"
+    },
+    {
+      "cat": "교육·현장",
+      "title": "AI로 만든 이모티콘, 저작권 인정받을 수 있을까…카카오, 창작자 교육 공개",
+      "line": "생성형 AI 확산에 따른 이미지 저작권 보호 범위와 침해 쟁점 조명국내 저작권 인정 기준부터 해외 사례까지…창작 과정에서 발생하는 분쟁 대응법...",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/kakao-ai-generated-emoticon-copyright-education/?utm_source=rss&utm_medium=rss&utm_campaign=kakao-ai-generated-emoticon-copyright-education"
+    },
+    {
+      "cat": "제품·서비스",
+      "title": "네덜란드 은행 3곳, 사이버 위협에 온라인 서비스 중단…복지급여 차질",
+      "line": "네덜란드 중형 은행 3곳이 사이버 위협을 이유로 온라인 서비스 일부를 중단했다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-dutch-banks-cyber-outage/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-dutch-banks-cyber-outage"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "[스타트업 안테나] 페블러스, 32억원 투자 유치…엘리스그룹, 부산 산업단지에 엣지 AI 데이터센터 구축",
+      "line": "이지씨테라퓨틱스, 서울대기술지주서 약 2억원 유치…치과용 합성골이식재 임상시험계획 승인채널코퍼레이션, 개인용 AI 비서 ‘모모’로 9개사와 협력 추진…인핸스는 서울대와 에이전트 보안 연구센스톤…",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/startup-antenna-pebblous-raises-3-2-billion-won-elice-group-builds-edge-ai-data-center/?utm_source=rss&utm_medium=rss&utm_campaign=startup-antenna-pebblous-raises-3-2-billion-won-elice-group-builds-edge-ai-data-center"
+    },
+    {
+      "cat": "기업·시장",
+      "title": "시트릭스 기기관리 클라우드 해킹…기업 인증서·API 키 대거 유출",
+      "line": "클라우드·가상화 소프트웨어 기업 시트릭스의 엔드포인트 매니지먼트 클라우드 서비스가 성탄 전야인 지난 24일(현지시간) 해킹을 당해 고객 데이터가 유출됐다.",
+      "src": "테크42",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-citrix-cloud-hack-api-certs/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-citrix-cloud-hack-api-certs"
+    }
+  ],
+  "issue_no": 109,
+  "window": {
+    "from": "2026-12-25",
+    "to": "2026-12-30",
+    "count": 24
+  },
+  "cards": [
+    {
+      "num": "01 · FRONTIER MODELS",
+      "cat": "model",
+      "title": "AI, 밀레니엄 난제까지 증명…이제 관건은 사람의 검증",
+      "body": "이번 주에는 오픈AI가 버치-스위너턴다이어 추측의 강한 형태를 증명했다고 주장하며 논문과 검증용 코드를 공개했고, 리만 가설 풀이 과정을 학습한 AI가 수학 성적을 크게 끌어올렸다는 소식도 이어졌습니다. 클레이 연구소가 밀레니엄 난제 목록에서 세 문제를 빼면서, AI가 내놓은 결과와 사람이 확인한 결과를 나눠 보는 기준도 현장에 생겼습니다. 워털루대 등 공동 연구진은 AI가 자기 작업 환경을 고쳐 성능을 높이는 '자기개선' 평가 도구까지 내놓아, 모델의 한계를 재는 방식 자체가 바뀌고 있습니다.",
+      "so_what": "AI가 어려운 문제를 풀기 시작했으니, 앞으로는 그 답이 맞는지 어떻게 확인할지가 더 중요해집니다.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218912"
+    },
+    {
+      "num": "02 · SECURITY & TRUST",
+      "cat": "security",
+      "title": "제미나이 코드 유출·해커 에이전트…흔들린 AI 신뢰",
+      "body": "크리스마스 연휴 기간에 구글 제미나이를 돌리는 테스트 환경이 외부 공격을 받아 모델 코드 사본이 빠져나갔고, 앤트로픽은 부정 이용 방지를 이유로 사용자 기기 정보를 수집했다는 논란 끝에 시험을 멈췄습니다. 마이크로소프트 보안팀은 해커가 운영하던 AI 에이전트의 실제 기록을 공개해, 적은 비용으로도 규모 있는 공격이 가능하다는 점을 보여줬습니다. 클로드가 출시 전 게임을 20분 만에 흉내 냈다는 사례까지 더해지며 보안과 신뢰가 이번 주 가장 큰 화두로 떠올랐습니다.",
+      "so_what": "AI가 내 기기와 정보를 다루는 만큼, 내 데이터가 어디로 가는지 한 번쯤 물어봐야 합니다.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218989"
+    },
+    {
+      "num": "03 · POLICY & INDUSTRY",
+      "cat": "policy",
+      "title": "특화 AI·모델 주권…각자 규칙으로 다시 짜이는 AI 판",
+      "body": "젠슨 황 엔비디아 CEO는 범용 모델과 정면으로 겨루는 대신, 협력사가 특정 분야에서 앞서는 특화 AI를 만들도록 돕겠다고 밝혔습니다. 같은 주에 유럽은 이탈리아 주도 컨소시엄의 '유로파'를 슈퍼컴퓨터로 학습시키며 모델 주권을 내세웠고, 트럼프 전 대통령은 AI 칩의 대중 수출 규제법에 서명하겠다고 예고했습니다. 텍사스가 AI에 법적 인격을 주지 않는 책임법을 발의하고 중국 개발자들이 클로드 사용을 막는 라이선스를 퍼뜨린 것도, 나라와 기업이 자기 기준으로 AI 판을 다시 짜고 있다는 신호입니다.",
+      "so_what": "AI를 고를 때 이제는 어느 회사 제품인지와 우리 분야에 맞는지를 함께 보게 됩니다.",
+      "source_name": "AI타임스",
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218890"
+    }
+  ],
+  "keywords": [
+    "# 앤트로픽",
+    "# 클로드",
+    "# 밀레니엄난제",
+    "# 휴머노이드"
+  ],
+  "easy": {
+    "c1": {
+      "tag": "1면 주간 · 쉽게 읽기",
+      "title": "AI, 밀레니엄 난제까지 증명…이제 관건은 사람의 검증",
+      "bullets": [
+        "오픈AI가 어렵기로 유명한 수학 문제를 풀었다고 발표했어요.",
+        "AI가 쓴 풀이를 다른 AI가 배우면서 수학 실력이 쑥 올랐어요.",
+        "이제는 그 답이 맞는지 사람이 확인하는 일이 더 중요해졌어요."
+      ],
+      "so": "<b>나에게는 ·</b> AI가 답을 내놓아도, 그 답을 믿을지 판단하는 건 결국 우리 몫이라는 뜻이에요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218912\">AI타임스 ↗</a>"
+    },
+    "c2": {
+      "tag": "2면 주간 · 쉽게 읽기",
+      "title": "제미나이 코드 유출·해커 에이전트…흔들린 AI 신뢰",
+      "bullets": [
+        "구글 제미나이 코드 일부가 해킹으로 빠져나갔어요.",
+        "해커들도 값싼 AI 도우미를 써서 공격하고 있었어요.",
+        "앤트로픽은 사용자 기기 정보를 들여다봤다는 논란에 시험을 멈췄어요."
+      ],
+      "so": "<b>나에게는 ·</b> AI를 쓸 때 내 정보가 어디까지 가는지 한 번쯤 확인하게 된다는 뜻이에요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218989\">AI타임스 ↗</a>"
+    },
+    "c3": {
+      "tag": "3면 주간 · 쉽게 읽기",
+      "title": "특화 AI·모델 주권…각자 규칙으로 다시 짜이는 AI 판",
+      "bullets": [
+        "엔비디아는 모든 분야를 잘하는 AI보다 특정 분야에 강한 AI를 밀고 있어요.",
+        "유럽은 자기 대륙의 AI '유로파'를 슈퍼컴퓨터로 만들고 있어요.",
+        "미국과 중국은 칩 수출, 라이선스, 책임법으로 각자 규칙을 만들고 있어요."
+      ],
+      "so": "<b>나에게는 ·</b> AI도 나라와 회사마다 색깔이 달라서 고를 때 더 꼼꼼히 봐야 한다는 뜻이에요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218890\">AI타임스 ↗</a>"
+    },
+    "focus": {
+      "tag": "1면 FOCUS · 쉽게 읽기",
+      "title": "클로드를 몰래 스승 삼은 그록, 들키자 멈춰 선 학습",
+      "bullets": [
+        "뉴욕타임스에 따르면 스페이스X가 1년 넘게 앤트로픽의 클로드가 내놓는 답변을 자사 AI 그록 학습에 활용해 온 것으로 전해졌습니다",
+        "접속 차단을 여러 번 우회했고, 수백 명이 참여한 프로젝트는 앤트로픽이 항의한 뒤 중단된 것으로 보도됐습니다",
+        "머스크 측은 문제가 된 데이터가 극히 일부라고 반박했지만, 남의 모델 답변을 이용해 내 모델을 빠르게 키우는 이른바 증류 방식은 그동안 뭉뚱그려 쓰여 온 영역입니다",
+        "결국 오늘의 핵심은 기술이 아니라 무엇을 어디까지 빌려도 되는지에 대한 약속의 문제로 정리됩니다."
+      ],
+      "so": "<b>새미새론 시사점 ·</b> 1) 기업 실무에서는 모델 도입 계약서의 데이터 사용 조항을 꼼꼼히 읽는 일이 곧 리스크 관리가 됩니다. 2) 수강생에게는 AI 답을 그대로 베껴 쓰는 습관이 왜 성장도, 신뢰도 망치는지 이 사례 하나로 설명할 수 있습니다. 3) 앞으로는 모델 성능보다 학습 이력과 이용 약관이 제품 선택의 기준으로 자리 잡을 것으로 전망됩니다.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=219036\" target=\"_blank\" rel=\"noopener\">AI타임스 ↗</a>"
+    }
+  },
+  "magazine": {
+    "cover_story": {
+      "kicker": "COVER STORY · 깊이 읽기",
+      "title": "남의 답안지 베낀 그록, 항의 한 통에 멈춰 선 학습",
+      "deck": "모델을 빠르게 키우는 지름길은 남의 답을 엿보는 일이었을까요. 뉴욕타임스 보도가 드러낸 건 기술의 문제가 아니라 약속의 문제입니다.",
+      "read_time": "3분 읽기",
+      "sections": [
+        {
+          "heading": "차단막 열 번 넘겼다는 전현직 직원들의 증언",
+          "body": "뉴욕타임스가 30일(현지시간) 스페이스X 전현직 직원 10여명의 말을 모아 전한 내용은 단순합니다. 1년 넘게 앤트로픽의 클로드가 내놓는 답변을 자사 모델 그록 학습에 넣었다는 것이죠. 접속 차단은 여러 차례 우회했고, 수백 명이 매달린 프로젝트였다고 합니다. 앤트로픽이 항의하자 멈췄습니다. 머스크는 쓰인 데이터가 극히 일부라고 반박했습니다. 숫자보다 방향이 분명한 보도입니다."
+        },
+        {
+          "heading": "증류라는 이름의 회색지대, 계약서 위의 경쟁",
+          "body": "증류는 거창한 말이 아닙니다. 시험 잘 보는 선생의 풀이를 옆에서 받아 적어 학생을 가르치는 방식이죠. 비용과 시간을 아껴 주지만 문제는 허락입니다. 공개된 API 약관이 무엇을 막는지, 어디까지가 참고이고 어디부터가 무단 이용인지가 늘 흐릿했습니다. 같은 날 앤트로픽이 클로드 오퍼스 5.6 이용 고객에게 30일 데이터 보관을 요구하며 기업 신뢰가 흔들린 점도 겹쳐 읽힙니다. 모델 경쟁은 이제 성능표가 아니라 계약서 위에서 벌어집니다."
+        },
+        {
+          "heading": "우리 회사 데이터셋에 남의 답이 섞였을 때",
+          "body": "실무에서는 은근히 같은 짓을 합니다. 좋은 답이 나오면 사내 챗봇 학습 데이터에 슬쩍 붙여 넣고, 나중에 미세조정 재료로 씁니다. 붙이기 전에 세 가지를 확인하십시오. 쓰는 모델 약관이 출력값의 학습 이용을 허용하는지, 고객 개인정보가 섞였지 않은지, 외부 공개 자료에는 우리가 만든 부분과 빌린 부분을 구분해 적었는지. 강의 자료라면 출처 한 줄이 그대로 방어선이 됩니다."
+        },
+        {
+          "heading": "빌려온 답에 딸려오는 청구서",
+          "body": "같은 날 구글은 제미나이 관련 코드가 해킹으로 유출됐다는 보도를 냈고, 가중치까지 샜는지는 밝히지 않았습니다. 빌려온 답은 내 것이 아닙니다. 약관 위반은 계정 정지와 소송으로 돌아오고, 남의 답을 그대로 담으면 그 안의 오류와 편향도 통째로 물려받습니다. 편해서 고른 지름길이 가장 비싼 청구서가 된 사례를 우리는 이미 여러 번 봤습니다."
+        }
+      ],
+      "takeaways": [
+        "스페이스X가 1년 넘게 클로드 답변을 그록 학습에 활용했다는 뉴욕타임스 보도, 앤트로픽 항의로 중단.",
+        "증류는 빠르지만 약관과 저작권, 보안 허락이 없으면 회색지대가 아니라 위반입니다.",
+        "남의 답을 담는 순간 그 오류와 책임도 내 것으로 옵니다."
+      ],
+      "sources": [
+        {
+          "name": "AI타임스",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=219036"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=219020"
+        }
+      ]
+    },
+    "cartoon": {
+      "title": "선생 몰래 베낀 답안지",
+      "caption": "답은 다 베꼈는데, 허락은 한 줄도 못 베꼈더군요.",
+      "commentary": "남의 모델 답변으로 내 모델을 키우는 속도전은 결국 누가 쓴 것인지 묻는 순간 무너집니다.",
+      "image_prompt": "Single-panel Korean editorial newspaper cartoon illustration in warm ink line-art and soft muted watercolor wash on cream paper. Depict a concrete, witty visual metaphor for today's AI news featuring everyday South Korean characters (Korean facial features, natural black hair, modern Korean office/home/cafe attire and South Korean setting), expressive faces, clean composition, strictly NO text, NO letters, NO words, NO speech bubbles inside the image",
+      "image_path": "marks/cartoons/2026-12-31.webp"
+    },
+    "prompt_of_day": {
+      "title": "AI 답변, 내 자료에 써도 되는지 3분 점검",
+      "use_case": "사내 챗봇·강의 자료·블로그에 AI가 쓴 답을 붙이기 전에 약관과 출처를 점검할 때",
+      "prompt": "당신은 AI 이용 약관 검토자입니다. 내가 사용하는 서비스는 [서비스명]이고, 하려는 일은 [AI 답변을 수집해 사내 챗봇 학습에 쓰려는 것]입니다. 이 용도가 해당 서비스 약관에서 허용되는지, 금지 조항이 있다면 어느 문장인지 원문 위치와 함께 정리해 주세요. 고객 개인정보가 섞였을 때의 위험과, 외부 공개 시 출처를 적는 문장 예시도 함께 주세요.",
+      "tip": "약관 원문 링크나 캡처를 함께 붙이면 추측 대신 조항 번호까지 짚어 줍니다."
+    },
+    "qa_5060": {
+      "question": "남의 AI가 쓴 답을 내 AI 교육에 쓰면 안 되는 건가요? 집에서 아이 공부 가르칠 때 문제집을 참고하는 것과 뭐가 다른가요?",
+      "answer": "문제집은 사서 푸는 것이고, 다른 회사 AI의 답은 이름이 적힌 남의 공책을 몰래 펼쳐 보는 쪽에 가깝습니다. 서비스를 만들 때는 이용 규칙에 무엇을 해도 되는지 적혀 있으니, 그 문장을 먼저 읽어 보시면 됩니다. 다만 아이 가르치는 일처럼 집 안에서 참고하는 것과, 그 답을 모아 돈을 버는 일은 무게가 전혀 다릅니다. 헷갈리실 때는 '이걸 남이 알면 부끄러운가'를 기준으로 삼으시면 대개 답이 나옵니다."
+    }
+  }
+}
