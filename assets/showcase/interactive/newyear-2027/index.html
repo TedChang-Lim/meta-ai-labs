@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 정미년 신년 연하장 컬렉션 (4선) | 새미새론AI교육원</title>
+  <meta name="description" content="새미새론AI교육원 공식 2027 정미년 신년 연하장 4편 모음과 실패→개선 제작 히스토리.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080908;
+      --surface: #0e110f;
+      --card: #131614;
+      --card-hover: #171b18;
+      --paper: #ece8df;
+      --dim: #bebaaF;
+      --muted: #8c9088;
+      --gold: #c79a51;
+      --gold-l: #e5b974;
+      --teal: #14b8a6;
+      --red: #c95247;
+      --line: rgba(236, 232, 223, 0.11);
+      --line-g: rgba(199, 154, 81, 0.36);
+      --serif: "Noto Serif KR", "Batang", serif;
+      --sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      --disp: "Outfit", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 20px 36px;
+    }
+
+    /* Header */
+    .head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-family: var(--disp);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: var(--gold-l);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .head h1 {
+      font-family: var(--serif);
+      font-size: clamp(21px, 3vw, 30px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+    .head h1 span { color: var(--gold-l); }
+    .head-sub {
+      font-size: 13px;
+      color: var(--dim);
+      margin-top: 5px;
+      word-break: keep-all;
+    }
+    .head-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-g);
+      color: var(--gold-l);
+      background: rgba(199, 154, 81, 0.1);
+      white-space: nowrap;
+    }
+    .chip.muted {
+      border-color: var(--line);
+      color: var(--dim);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .open-full {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #080908;
+      background: var(--gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .open-full:hover { background: var(--gold-l); }
+    body.in-iframe .open-full { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* Official 4 Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .card:hover {
+      border-color: var(--line-g);
+      background: var(--card-hover);
+    }
+
+    .media-box {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, #161816 0%, #050605 78%);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .media-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+      display: block;
+    }
+    .card-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 1px;
+    }
+    .eyebrow-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold-l);
+      background: rgba(199, 154, 81, 0.12);
+      border: 1px solid rgba(199, 154, 81, 0.34);
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .pill-ratio {
+      font-family: var(--disp);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--paper);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      padding: 14px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    .card-dur {
+      font-family: var(--disp);
+      font-size: 11px;
+      color: var(--gold-l);
+      flex-shrink: 0;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--dim);
+      line-height: 1.55;
+      word-break: keep-all;
+      flex: 1;
+    }
+    .card-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .card-specs span {
+      font-size: 10.5px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s;
+      border: 1px solid transparent;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #080908;
+      flex: 1;
+    }
+    .btn-gold:hover { background: var(--gold-l); }
+    .btn-outline {
+      background: transparent;
+      color: var(--paper);
+      border-color: var(--line-g);
+      flex: 1;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold-l);
+      color: var(--gold-l);
+      background: rgba(199, 154, 81, 0.08);
+    }
+
+    /* Production History (Collapsible) */
+    .history-block {
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .history-block summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+      transition: background 0.18s;
+    }
+    .history-block summary::-webkit-details-marker { display: none; }
+    .history-block summary:hover { background: rgba(199, 154, 81, 0.05); }
+    .sum-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sum-eyebrow {
+      font-family: var(--disp);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--gold-l);
+      text-transform: uppercase;
+    }
+    .sum-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .sum-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sum-arrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-l);
+      border: 1px solid var(--line-g);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .history-block[open] .sum-arrow::before { content: "접기 ▲"; }
+    .history-block:not([open]) .sum-arrow::before { content: "펼쳐보기 ▼"; }
+
+    .history-body {
+      padding: 6px 18px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .history-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--dim);
+      background: rgba(201, 82, 71, 0.08);
+      border: 1px solid rgba(201, 82, 71, 0.28);
+      border-radius: 8px;
+      padding: 10px 13px;
+      word-break: keep-all;
+    }
+    .case {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .case-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .case-head h3 {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: #fff;
+    }
+    .case-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(20, 184, 166, 0.14);
+      color: var(--teal);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+    }
+    .ba-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ba-box {
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .ba-box.fail {
+      background: rgba(201, 82, 71, 0.07);
+      border: 1px solid rgba(201, 82, 71, 0.24);
+      color: #e9cfc9;
+    }
+    .ba-box.fix {
+      background: rgba(20, 184, 166, 0.07);
+      border: 1px solid rgba(20, 184, 166, 0.24);
+      color: #cdebe6;
+    }
+    .ba-box strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .ba-box.fail strong { color: #f08e84; }
+    .ba-box.fix strong { color: #58e0ce; }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ev-item {
+      background: #090b0a;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .ev-item img, .ev-item video {
+      width: 100%;
+      display: block;
+      background: #000;
+      max-height: 240px;
+      object-fit: contain;
+    }
+    .ev-cap {
+      padding: 7px 10px;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    /* Footer note */
+    .foot-note {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .foot-note strong { color: var(--dim); }
+
+    /* Lightbox */
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .lb.open { display: flex; }
+    .lb-inner {
+      position: relative;
+      max-width: 960px;
+      max-height: 92vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .lb-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .lb-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--line-g);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .lb-video {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 10px;
+      background: #000;
+      border: 1px solid var(--line-g);
+    }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 16px 14px 28px; }
+      .cards-grid, .ba-grid, .evidence-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <div class="kicker">SEMISERON AI LAB · 2027 COLLECTION</div>
+        <h1>2027 정미년 <span>신년 연하장</span> 컬렉션 (4선)</h1>
+        <p class="head-sub">공식 발송용으로 확정한 연하장 4편만 한자리에 모았습니다. 바로 재생하거나 MP4로 내려받아 전송하실 수 있습니다.</p>
+      </div>
+      <div class="head-meta">
+        <span class="chip">확정 4편</span>
+        <span class="chip muted">제작 히스토리 내장</span>
+        <a class="open-full" href="index.html" target="_blank" rel="noopener">새 창에서 크게 ↗</a>
+      </div>
+    </header>
+
+    <!-- Official 4 Greeting Cards -->
+    <section class="cards-grid" aria-label="공식 2027 신년 연하장 4편">
+      <!-- 1. 세배 -->
+      <article class="card">
+        <div class="media-box">
+          <video controls playsinline preload="metadata" poster="history/poster-sebae-9x16.jpg">
+            <source src="../../videos/sebae-newyear-2027.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="card-body">
+          <div class="card-eyebrow">
+            <div class="eyebrow-left">
+              <span class="pill-num">01 · 공식 확정</span>
+              <span class="pill-ratio">9:16</span>
+            </div>
+            <span class="card-dur">00:08</span>
+          </div>
+          <div class="card-title-row">
+            <h2 class="card-title">한복 남녀 정면 세배 (음성+BGM)</h2>
+          </div>
+          <p class="card-desc">청록·아이보리 한복을 입은 남녀가 정면 8등신 자세로 공손히 세배합니다. Supertonic 3 남녀 듀엣 인사말과 국악 5음계 가야금 BGM을 입혔습니다.</p>
+          <div class="card-specs">
+            <span>Omni 1.2 · 8크레딧</span>
+            <span>Nano Banana 3 (0원)</span>
+            <span>Supertonic 3 TTS</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-gold" data-play="../../videos/sebae-newyear-2027.mp4" data-title="01. 한복 남녀 정면 세배 (음성+BGM · 9:16)" data-poster="history/poster-sebae-9x16.jpg">▶ 크게 재생</button>
+            <a class="btn btn-outline" href="../../videos/sebae-newyear-2027.mp4" download="새미새론AI교육원_2027_신년인사_음성BGM_9x16.mp4">↓ MP4 받기</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 닥종이 학 -->
+      <article class="card">
+        <div class="media-box">
+          <video controls playsinline preload="metadata" poster="history/poster-hanji-9x16.jpg">
+            <source src="../../videos/hanji-crane-2027.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="card-body">
+          <div class="card-eyebrow">
+            <div class="eyebrow-left">
+              <span class="pill-num">02 · 공식 확정</span>
+              <span class="pill-ratio">9:16</span>
+            </div>
+            <span class="card-dur">00:10</span>
+          </div>
+          <div class="card-title-row">
+            <h2 class="card-title">닥종이 학 한지 콜라주</h2>
+          </div>
+          <p class="card-desc">손으로 찢어 겹쳐 붙인 한지 섬유질 질감 아래 백학 두 마리가 비상합니다. 국악 5음계 BGM, 듀엣 내레이션, 명조·붓글씨 릴레이 자막을 합성했습니다.</p>
+          <div class="card-specs">
+            <span>Omni 1.2 · 10크레딧</span>
+            <span>찢은 한지 텍스처</span>
+            <span>0.74초 디졸브 보정</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-gold" data-play="../../videos/hanji-crane-2027.mp4" data-title="02. 닥종이 학 한지 콜라주 (9:16)" data-poster="history/poster-hanji-9x16.jpg">▶ 크게 재생</button>
+            <a class="btn btn-outline" href="../../videos/hanji-crane-2027.mp4" download="새미새론AI교육원_2027_닥종이학_신년카드_9x16.mp4">↓ MP4 받기</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 만사형통 대왕 붓글씨 -->
+      <article class="card">
+        <div class="media-box">
+          <video controls playsinline preload="metadata" poster="../../thumbs/brush-2027-mansa.jpg">
+            <source src="../../videos/brush-2027-mansa.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="card-body">
+          <div class="card-eyebrow">
+            <div class="eyebrow-left">
+              <span class="pill-num">03 · 공식 확정</span>
+              <span class="pill-ratio">9:16</span>
+            </div>
+            <span class="card-dur">00:16</span>
+          </div>
+          <div class="card-title-row">
+            <h2 class="card-title">2027 만사형통 대왕 붓글씨</h2>
+          </div>
+          <p class="card-desc">8컷 중간 키프레임을 체이닝해 역동적인 붓놀림을 살렸습니다. 2027 만사형통 서체와 우하단 정품 붉은 낙관(새미새론AI교육원)까지 또렷하게 마무리했습니다.</p>
+          <div class="card-specs">
+            <span>8컷 체이닝 · 18크레딧</span>
+            <span>2K 엔딩 디졸브</span>
+            <span>FFmpeg 정품 낙관</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-gold" data-play="../../videos/brush-2027-mansa.mp4" data-title="03. 2027 만사형통 대왕 붓글씨 (9:16)" data-poster="../../thumbs/brush-2027-mansa.jpg">▶ 크게 재생</button>
+            <a class="btn btn-outline" href="../../videos/brush-2027-mansa.mp4" download="새미새론AI교육원_2027_만사형통_붓글씨_최종_9x16.mp4">↓ MP4 받기</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 붉은 양 -->
+      <article class="card">
+        <div class="media-box">
+          <video controls playsinline preload="metadata" poster="../../thumbs/red-sheep-2027.jpg">
+            <source src="../../videos/red-sheep-2027.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="card-body">
+          <div class="card-eyebrow">
+            <div class="eyebrow-left">
+              <span class="pill-num">04 · 공식 확정</span>
+              <span class="pill-ratio">16:9</span>
+            </div>
+            <span class="card-dur">00:14</span>
+          </div>
+          <div class="card-title-row">
+            <h2 class="card-title">2027 정미년 붉은 양 신년카드</h2>
+          </div>
+          <p class="card-desc">크레파스·오일파스텔 동화책 화풍의 붉은 양이 무거운 걱정을 삼켰다 복실복실 행복으로 바꿔주는 6컷 체이닝 영상입니다. 18fps 종이 질감 리듬으로 마무리했습니다.</p>
+          <div class="card-specs">
+            <span>6컷 체이닝 · 15크레딧</span>
+            <span>10fps 정지 구간 트림</span>
+            <span>18fps 동화책 리듬</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-gold" data-play="../../videos/red-sheep-2027.mp4" data-title="04. 2027 정미년 붉은 양 신년카드 (16:9)" data-poster="../../thumbs/red-sheep-2027.jpg">▶ 크게 재생</button>
+            <a class="btn btn-outline" href="../../videos/red-sheep-2027.mp4" download="새미새론AI교육원_2027_붉은양_신년카드_16x9.mp4">↓ MP4 받기</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Collapsible Production History & Failure→Fix -->
+    <details class="history-block">
+      <summary>
+        <div class="sum-left">
+          <span class="sum-eyebrow">BEHIND THE SCENES · INTERNAL LOG</span>
+          <span class="sum-title">제작 히스토리 &amp; 실패→개선기</span>
+          <span class="sum-sub">1프레임 정적 실패, 낙관 오타, 공중 정지 구간을 어떻게 고쳤는지 기록했습니다 (발송용 아님).</span>
+        </div>
+        <span class="sum-arrow" aria-hidden="true"></span>
+      </summary>
+      <div class="history-body">
+        <div class="history-note">
+          <strong>분류 원칙:</strong> 이 영역의 초기 테스트 영상·스토리보드·오류 측정 시트는 <strong>외부 발송용 연하장이 아닙니다.</strong> Google Flow(Omni 1.2 Flash)에서 퀄리티를 끌어올린 실제 시행착오 기록으로만 수록했습니다.
+        </div>
+
+        <!-- Case A: Brush -->
+        <section class="case">
+          <div class="case-head">
+            <h3>사례 1 · 만사형통 대왕 붓글씨 (1프레임 실패 → 8컷 체이닝)</h3>
+            <span class="case-tag">해결 완료 · 0크레딧 추가</span>
+          </div>
+          <div class="ba-grid">
+            <div class="ba-box fail">
+              <strong>실패 원인 (초기 10초 테스트본)</strong>
+              시작 1프레임만 넣고 프롬프트로만 움직임을 시켰더니 제자리에서 좌우로만 흔들렸고, 인물이 ‘2’·‘만’ 글씨를 가렸으며 AI 낙관에 <b>‘세미세른’ 오타</b>가 발생했습니다.
+            </div>
+            <div class="ba-box fix">
+              <strong>개선 방법 (최종 확정본)</strong>
+              무료 Nano Banana 3(0크레딧)로 동작 변화가 뚜렷한 <b>8컷 키프레임</b>을 먼저 뽑아 3초×6구간으로 체이닝(18크레딧)했습니다. 끝부분 오류가 난 6구간은 2K 원본 엔딩 디졸브로 교체하고, <b>FFmpeg 정품 낙관 PNG</b>를 얹었습니다.
+            </div>
+          </div>
+          <div class="evidence-grid">
+            <div class="ev-item">
+              <img src="history/brush-fail-sheet.jpg" alt="초기 1프레임 테스트 시트">
+              <div class="ev-cap">초기 1프레임 테스트 시트 (글씨 가림 · 좌우 흔들림 · 낙관 오타)</div>
+            </div>
+            <div class="ev-item">
+              <video controls playsinline preload="none" poster="history/brush-fail-sheet.jpg">
+                <source src="history/brush-fail-v1.mp4" type="video/mp4">
+              </video>
+              <div class="ev-cap">참고용 실패 원본 클립 (발송 금지 · 10초 비교용, 1.4MB)</div>
+            </div>
+          </div>
+          <div class="ev-item">
+            <img src="history/brush-8cut-storyboard.jpg" alt="만사형통 8컷 키프레임 스토리보드" style="max-height:300px;">
+            <div class="ev-cap">개선 핵심: 무료 Nano Banana 3로 사전 제작한 8컷 역동 시퀀스 스토리보드 (0크레딧)</div>
+          </div>
+        </section>
+
+        <!-- Case B: Red Sheep -->
+        <section class="case">
+          <div class="case-head">
+            <h3>사례 2 · 붉은 양 신년카드 (공중 1.4초 정지 → 모션 실측 트림)</h3>
+            <span class="case-tag">해결 완료 · 10fps 측정</span>
+          </div>
+          <div class="ba-grid">
+            <div class="ba-box fail">
+              <strong>문제 지점 (1차 합본)</strong>
+              10초 부근 도약→착지 구간(<code>s4→s5</code>)에서 양이 공중에 너무 오래 떠서 멈춘 듯 부유했고, 첫 렌더에서는 붉은 낙관이 우하단 지붕·나뭇가지와 겹쳤습니다.
+            </div>
+            <div class="ba-box fix">
+              <strong>개선 방법 (최종 확정본)</strong>
+              <code>10fps</code> 프레임 차이값 측정으로 <code>s4</code> 1.6~2.9초 정지 구간을 찾아내 <code>0.08~1.48s</code>로 정밀 트림했습니다. 착지 리듬을 살리고 낙관은 깨끗한 우상단 하늘(<code>x=W-w-44, y=38</code>)로 옮겼습니다.
+            </div>
+          </div>
+          <div class="evidence-grid">
+            <div class="ev-item">
+              <img src="history/red-sheep-6cut-storyboard.jpg" alt="붉은 양 6컷 스토리보드">
+              <div class="ev-cap">붉은 양 6컷 크레파스 스토리보드 (0크레딧 · 5구간 체이닝 설계)</div>
+            </div>
+            <div class="ev-item">
+              <img src="history/red-sheep-jump-fix.jpg" alt="붉은 양 도약 착지 보정 확인">
+              <div class="ev-cap">정지 구간 트림 후 도약→착지 12프레임 연속 검증 시트</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Case C: Sebae & Hanji -->
+        <section class="case">
+          <div class="case-head">
+            <h3>사례 3 · 세배 &amp; 닥종이 학 (자세·비율 및 구도 정리)</h3>
+            <span class="case-tag">최종 1본씩만 수록</span>
+          </div>
+          <div class="ba-grid">
+            <div class="ba-box fail">
+              <strong>제외된 중간 시안</strong>
+              세배는 초기 5등신·비대칭 시안과 음성 합성 전 무음 중간본을 제외했고, 닥종이 학은 수묵담채 1차 시안 및 추가 학 진입 구간을 제외했습니다.
+            </div>
+            <div class="ba-box fix">
+              <strong>확정본 기준</strong>
+              세배는 정면 8등신 공수 고정(손 왜곡 차단) + Supertonic 3 듀엣 음성·가야금 BGM 합성본, 닥종이 학은 전 구간 백학 2마리·겹침 0건 최종본만 컬렉션에 수록했습니다.
+            </div>
+          </div>
+        </section>
+      </div>
+    </details>
+
+    <footer class="foot-note">
+      <div><strong>분리 안내:</strong> 수묵 파도·약과 스케이트·랜턴 함대·와이어프레임 택시·스노우글로브·LED 아나모픽 등 짧은 기법 데모 7편은 신년 연하장이 아니므로 별도 쇼케이스로 분리 관리합니다.</div>
+      <div>© 2026 새미새론AI교육원 · semiseron.kr</div>
+    </footer>
+  </div>
+
+  <!-- Native Aspect Lightbox -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="영상 크게 보기">
+    <div class="lb-inner">
+      <div class="lb-bar">
+        <span id="lbTitle"></span>
+        <button type="button" class="lb-close" id="lbClose" aria-label="닫기">×</button>
+      </div>
+      <video class="lb-video" id="lbVideo" controls playsinline></video>
+    </div>
+  </div>
+
+  <script>
+    if (window.self !== window.top) {
+      document.body.classList.add("in-iframe");
+    }
+
+    const lb = document.getElementById("lb");
+    const lbVideo = document.getElementById("lbVideo");
+    const lbTitle = document.getElementById("lbTitle");
+
+    function pauseOthers(except) {
+      document.querySelectorAll("video").forEach(v => {
+        if (v !== except) {
+          try { v.pause(); } catch (e) {}
+        }
+      });
+    }
+
+    document.querySelectorAll("video").forEach(v => {
+      v.addEventListener("play", () => pauseOthers(v));
+    });
+
+    document.querySelectorAll("[data-play]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        pauseOthers(lbVideo);
+        lbTitle.textContent = btn.dataset.title || "";
+        lbVideo.poster = btn.dataset.poster || "";
+        lbVideo.src = btn.dataset.play;
+        lb.classList.add("open");
+        lbVideo.play().catch(() => {});
+      });
+    });
+
+    function closeLb() {
+      try { lbVideo.pause(); } catch (e) {}
+      lbVideo.removeAttribute("src");
+      lbVideo.load();
+      lb.classList.remove("open");
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLb);
+    lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+  </script>
+</body>
+</html>
