@@ -1,73 +1,94 @@
 {
-  "hero_id": 1,
-  "one_line": "그록 5 베타 등장, AI 3강 경쟁 다시 뜨겁습니다",
+  "hero_id": 2,
+  "one_line": "AI가 협상하고, 나라가 판을 짠다",
   "ticker": {
     "badge": "오늘의 AI 핵심",
-    "headline": "그록 5 베타 출시…지능 25점 올리고 비용은 89% 줄였다",
+    "headline": "민관 9조원 이상 뭉쳐 내년 합작사로 최상위 AI 개발",
     "link": "briefing.html"
   },
   "direction": {
-    "fact": "스페이스XSI가 종합 지능 점수가 이전 모델보다 25점 오르고 작업 비용은 최대 89% 줄인 그록 5를 베타로 내놓았고, 같은 날 우리 정부는 프론티어 AI 착수와 피지컬 AI 세계 1강 도전을 선언했습니다. 반면 마이크로소프트의 베테랑 개발자는 AI 시대의 앱 개발을 '잔디 깎기'에 빗대며 코딩 기술의 값이 빠르게 떨어지고 있다고 토로했습니다.",
-    "view": "성능은 오르고 비용은 내려가는 흐름과 정부의 속도전이 같은 방향을 가리키는 것으로 보입니다. 다만 기술을 만드는 속도보다 그것을 받아들이는 사회와 개인의 준비가 뒤처질 수 있다는 경고도 함께 커지고 있는 것으로 보입니다.",
-    "us": "수강생에게는 새 도구의 이름을 외우는 일보다 내 업무에서 무엇을 맡길지 판단하는 힘이 더 중요해졌습니다. 저희 교육원도 모델 소개에 그치지 않고 판단력과 기초 소양을 함께 다듬는 커리큘럼으로 답하겠습니다."
+    "fact": "이번에 모인 기사들에서는 AI를 더 큰 규모로 키우려는 움직임과, 그 과정에서 불거진 코드 유출과 보안 사고가 나란히 눈에 띕니다. 민관이 9조원 이상을 투입해 내년 합작기업을 준비한다는 소식과, 구글·토스·네이버클라우드 보안 사고 및 제미나이 코드 유출 소식이 같은 흐름에서 전해졌습니다.",
+    "view": "성능을 끌어올리는 속도만큼이나 이를 지켜내는 질서도 함께 자리 잡아야 한다는 신호로 보입니다. 협상 대리부터 보안 방어까지 AI가 업무 안쪽으로 들어온 만큼, 신뢰를 어떻게 관리할지가 다음 화두가 될 것으로 보입니다.",
+    "us": "그래서 우리 교육원에서는 모델을 잘 다루는 법과 함께 권한 설정과 정보 보호 습관을 한 수업에 묶어 전해볼 만합니다. 수강생이 편하게 쓰는 법뿐 아니라 믿고 맡길 경계까지 익히면, 현장에서 훨씬 마음 편하게 일할 수 있을 것 같습니다."
   },
   "glossary": {
-    "term": "모델 가중치",
-    "easy": "AI가 공부하면서 몸에 익힌 감각을 숫자로 적어 둔 값이라고 생각하시면 됩니다. 붓글씨를 배워 손에 밴 힘의 세기처럼, 겉으로 보이지 않지만 글씨 모양을 결정하는 부분입니다."
+    "term": "에이전틱 AI(AI 에이전트)",
+    "easy": "사람이 한 걸음씩 지시하지 않아도 스스로 순서를 정해 일을 끝까지 마치는 AI를 말합니다. 오래된 단골 비서에게 '차 값 좀 알아봐 주세요' 하면 딜러 여러 곳에 직접 연락해 협상까지 마쳐 오는 모습과 비슷하지요."
   },
   "focus_news": {
     "tag": "MODEL & REASONING",
-    "title": "그록 5 베타, 더 똑똑해지고 더 싸졌다",
-    "summary": "스페이스XSI가 코딩과 엔지니어링, 지식 업무에 특화한 차세대 모델 그록 5를 베타로 공개했습니다. 종합 지능 점수가 이전 모델보다 25점 올랐고 작업 비용은 최대 89%까지 줄어, 최상위 모델 경쟁의 선두권으로 다시 들어섰다는 평가입니다. 애초 계획보다 모델 규모와 출시 시점을 앞당긴 배경에는 성능이 예상보다 잘 나왔다는 판단이 있었습니다. 똑똑함과 저렴함을 동시에 내세운 점이 이번 발표의 핵심입니다.",
-    "so_what": "1) 값싼 고성능 모델이 등장하면 사내 반복 업무를 자동화하는 문턱이 눈에 띄게 낮아집니다. 2) 수강생에게는 도구 사용법보다 결과를 검증하는 태도를 기르는 교육이 더 절실해졌습니다. 3) 모델 간 가격 경쟁이 본격화되면서 올해는 '고르는 눈'이 곧 실력이 되는 한 해가 될 전망입니다.",
-    "source_name": "AI타임스",
-    "source_url": "https://www.aitimes.com/news/articleView.html?idxno=219081"
+    "title": "민관 9조원 이상 합쳐, 내년 합작사로 세계 최상위 AI에 도전한다",
+    "summary": "정부와 민간이 9조원 이상을 함께 들여 세계 최상위 수준의 인공지능을 만들고, 내년에 합작 기업을 띄우겠다는 계획입니다. 한 곳이 홀로 감당하기 어려운 큰 규모의 투자와 인력을 나눠 메우겠다는 구상으로 읽힙니다. 거대한 모델을 경쟁하는 사이, 같은 주에 전해진 보안 사고들도 기술만큼 기반을 단단히 할 필요를 다시 일깨워 줍니다.",
+    "so_what": "업무에서는 거대 모델을 직접 구축하기보다 이미 열린 서비스를 우리 일에 맞게 붙이는 쪽이 현실적인 적용점입니다. 교육에서는 이런 큰 투자가 어떤 일자리와 역량으로 이어지는지 수강생과 함께 짚어보는 살아 있는 사례로 쓸 수 있습니다. 내년 합작 기업이 모습을 드러내면 국내 AI 흐름의 기준점도 조금 더 또렷해질 것으로 기대됩니다.",
+    "source_name": "연합뉴스",
+    "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA1b1lRSU9Ia1FYUmxiWnN5amxEa29KOG9BSjFLMWFoellNUE9wWEhxTWw2ZDh3QUhyOG1rWHA3bHJKUjlMTERKRkdVb1RrN0lSV3RIN015NE5HN0nSAWBBVV95cUxPcUhKU0pyWVJMU2lwdG1BMk9YaEs5VUxfcW0tWlRwWVE2WXBNVEh4QVJoeXlXU0NvVi1XbGZGZnBXMHlmRE1wNmg5T24xdmNCaXNTMG9LWUM2Vjl3TGV6NFU?oc=5"
   },
   "daily_three": [
     {
       "id": 1,
       "category": "HARDWARE",
-      "title": "정부, GPU 기반 위에 피지컬 AI 세계 1강 노린다",
-      "one_line": "대규모 GPU 확보와 AI데이터센터 특별법을 발판으로 로봇·제조 현장형 AI까지 밀어붙이겠다는 신년 구상입니다."
+      "title": "구글이 한 해에 내놓은 60건, Gemini 4와 Pixel 11까지",
+      "one_line": "모델과 기기가 한 묶음으로 진화하니 수업도 'AI가 들어간 기기'까지 함께 다뤄볼 만합니다."
     },
     {
       "id": 2,
       "category": "POLICY",
-      "title": "가중치 없이 학습 기술만 빠져나가면 4개월이면 따라온다",
-      "one_line": "모델 숫자 보호와 반도체 규제만으로는 기술 격차를 지키기 어렵다는 분석이 나왔습니다."
+      "title": "제미나이 코드 유출로 다시 불붙은 해킹과 방어전",
+      "one_line": "구글·토스·네이버클라우드 사고까지, AI 시대에는 접근 권한 관리가 가장 기본인 안전벨트입니다."
     },
     {
       "id": 3,
       "category": "EDUCATION",
-      "title": "KAIST 총장이 꺼낸 화두는 '모두의 AI'",
-      "one_line": "AI를 다루는 기술보다 기초과학과 깊이 있는 사고, 스스로 판단하는 힘을 기르는 교육이 우선이라는 메시지입니다."
+      "title": "AI 협상가가 딜러 5곳과 붙어 리스 비용 1000달러를 깎았다",
+      "one_line": "지치지 않고 비교·협상하는 에이전트를 실무 보조 도구로 직접 만들어 보는 수업이 딱입니다."
     }
   ],
-  "hero_image": "marks/heroes/hero_budget.webp",
-  "hero_tag": "BUDGET",
-  "date": "2027.01.01",
-  "updated_at": "2027-01-01T07:00:01.660643+09:00",
+  "hero_image": "marks/heroes/hero_model.webp",
+  "hero_tag": "MODEL",
+  "date": "2027.01.02",
+  "updated_at": "2027-01-02T07:00:05.468781+09:00",
   "briefs": [
     {
+      "cat": "연구·기술",
+      "title": "AI로 모니터 펌웨어 개조...제조사가 제공하지 않은 기능까지 구현",
+      "line": "AI 코딩 에이전트를 활용해 부품 교체 없이 기존 모니터의 성능을 개선하고, 신형 제품에만 제공되던 기능까지 구현한 사례가 등장했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=219104"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "xAI 공동 창업자, 4명으로 60일 만에 '딥시크 대항마' 개발",
+      "line": "일론 머스크 CEO와 xAI를 공동 창업한 이고르 바부쉬킨의 AI 스타트업이 연구진 4명으로 60여일 만에 2조6600억개의 매개변수를 갖춘 초대형 오픈 모델을 개발했다.",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=219102"
+    },
+    {
       "cat": "정책·규제",
-      "title": "세계 곳곳서 연말 연쇄 해킹...프랑스 총리 \"AI로 사이버 공격 산업화\"",
-      "line": "프랑스와 싱가포르, 호주 등 세계 각국에서 연말 사이버 공격이 잇따르면서 정부 기관과 은행, 공항, 병원, 유통업체 등이 피해를 입고 있다.",
+      "title": "미국서 사이버 공격 비상사태 선포한 주 5곳으로 늘어",
+      "line": "AI를 활용한 사이버 공격이 잇따르면서 미국에서 비상사태를 선포한 주가 5곳으로 늘어났다.",
       "src": "AI타임스",
-      "url": "https://www.aitimes.com/news/articleView.html?idxno=219076"
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=219098"
     },
     {
-      "cat": "AI 동향",
-      "title": "중국 생성 AI 이용자 7억1100만명...전체 인구 절반 넘어",
-      "line": "중국의 생성 AI 이용자가 7억1100만명에 달해 전체 인구의 절반을 넘어선 것으로 나타났다.",
+      "cat": "기업·시장",
+      "title": "[신년사] 허양호 베스핀글로벌 대표 \"AI 성과 증명의 해...실행형 AX 파트너로\"",
+      "line": "베스핀글로벌(대표 허양호)이 2027년 AI 투자를 기업의 실질적인 성과로 연결하는 데 집중한다.",
       "src": "AI타임스",
-      "url": "https://www.aitimes.com/news/articleView.html?idxno=219075"
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=219097"
     },
     {
-      "cat": "AI 동향",
-      "title": "고정 OT 미달분, 급여에서 공제할 수 있을까",
-      "line": "요약 담당자가 고정 OT를 운영하면서 자주 막히는 지점은 실근로가 약정 시간을 넘겼을 때와 못 미쳤을 때 처리가 다르다는 것이에요.",
-      "src": "테크42",
-      "url": "https://www.tech42.co.kr/%ea%b3%a0%ec%a0%95-ot-%eb%af%b8%eb%8b%ac%eb%b6%84-%ea%b8%89%ec%97%ac%ec%97%90%ec%84%9c-%ea%b3%b5%ec%a0%9c%ed%95%a0-%ec%88%98-%ec%9e%88%ec%9d%84%ea%b9%8c/?utm_source=rss&utm_medium=rss&utm_campaign=%25ea%25b3%25a0%25ec%25a0%2595-ot-%25eb%25af%25b8%25eb%258b%25ac%25eb%25b6%2584-%25ea%25b8%2589%25ec%2597%25ac%25ec%2597%2590%25ec%2584%259c-%25ea%25b3%25b5%25ec%25a0%259c%25ed%2595%25a0-%25ec%2588%2598-%25ec%259e%2588%25ec%259d%2584%25ea%25b9%258c"
+      "cat": "제품·서비스",
+      "title": "[신년사] 엑스엘에이트 \"AI 통번역, 정확도 넘어 사용성...아시아 공략\"",
+      "line": "엑스엘에이트(XL8, 대표 정영훈·이상은)는 신년사를 통해 실시간 통번역 서비스 ‘이벤트캣(EventCAT)’을 분야별로 개편하고, 아시아 사업을 확대한다고 1일 밝혔다.올해 개편의 기준은 ‘…",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=219096"
+    },
+    {
+      "cat": "연구·기술",
+      "title": "[신년사] 이정수 플리토 대표 \"데이터로 AI 진화 이끌고, 솔루션으로 세계 연결\"",
+      "line": "플리토(대표 이정수)가 2027년 고부가가치 AI 데이터 시장 공략과 AI 통번역 솔루션 ‘보글(Vogl)’의 글로벌 사업 확대에 나선다고 1일 밝혔다.이정수 플리토 대표는 신년사를 통해 AI…",
+      "src": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=219095"
     },
     {
       "cat": "기업·시장",
@@ -82,177 +103,159 @@
       "line": "미국 연방법원이 구글과 메타, 틱톡이 캘리포니아주의 ‘16세 미만 소셜미디어 중독 방지법’ 시행을 중단해달라며 제기한 가처분 신청을 30일(현지시간) 기각했다.",
       "src": "테크42",
       "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-california-social-media-ban-ruling/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-california-social-media-ban-ruling"
-    },
-    {
-      "cat": "정책·규제",
-      "title": "스냅챗, 아동안전 소송 합의…10대 하루 90분 제한·야간 차단",
-      "line": "스냅이 30일(현지시간) 미국 주정부들이 제기한 아동 안전 소송에 합의하고, 스냅챗에 10대 하루 이용 시간 90분 제한과 야간 접속 차단, 추천 피드 통제 기능을 도입하기로 했다.",
-      "src": "테크42",
-      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-snapchat-teen-safety-settlement/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-snapchat-teen-safety-settlement"
-    },
-    {
-      "cat": "제품·서비스",
-      "title": "클로드, 이용자 몰래 PC 정보 수집했다…내 기기는 괜찮을까",
-      "line": "앤트로픽이 클로드 데스크톱을 쓰는 개인 요금제 계정 10% 미만의 기기 정보를 사전 고지 없이 수집했다가 중단했다.",
-      "src": "테크42",
-      "url": "https://www.tech42.co.kr/anthropic-claude-desktop-umber-finch-privacy/?utm_source=rss&utm_medium=rss&utm_campaign=anthropic-claude-desktop-umber-finch-privacy"
-    },
-    {
-      "cat": "AI 동향",
-      "title": "[기고] 모두의 창업, 아이디어로 9만 명을 뚫고 올라왔지만 3라운드부터는 판이 바뀐다",
-      "line": "'모두의 창업' 현장에 있다 보면 도전자들에게서 자주 듣는 말이다.",
-      "src": "테크42",
-      "url": "https://www.tech42.co.kr/opinion-modus-startup-how-an-idea-stood-out-among-90000-applicants/?utm_source=rss&utm_medium=rss&utm_campaign=opinion-modus-startup-how-an-idea-stood-out-among-90000-applicants"
     }
   ],
-  "issue_no": 110,
+  "issue_no": 111,
   "window": {
-    "from": "2026-12-26",
-    "to": "2026-12-31",
+    "from": "2026-12-27",
+    "to": "2027-01-01",
     "count": 24
   },
   "cards": [
     {
       "num": "01 · FRONTIER MODELS",
       "cat": "model",
-      "title": "AI가 스스로 일하는 환경을 고쳐 성능을 올린 한 주",
-      "body": "워털루대 등 공동 연구진은 AI가 자기 실행 환경을 직접 손보며 성능을 높이는지 재는 평가 도구 RSI벤치를 공개했습니다. 실험에 참여한 주요 7종 모델이 모두 점수가 올랐고, 엔비디아는 범용 모델 대신 분야별 특화 AI로 승부하겠다고 밝혔습니다. 실력을 키우는 일이 학습량뿐 아니라 일하는 구조를 다듬는 쪽으로 넓어지고 있습니다.",
-      "so_what": "이제 AI의 체급은 모델 크기만이 아니라 스스로 일을 개선하는 방식에서도 갈립니다.",
+      "title": "더 똑똑해진 모델들, 서로 배우고 난제까지 넘봤다",
+      "body": "그록 5 베타가 성능을 끌어올리면서 비용은 크게 낮췄고, 같은 주 앤트로픽의 클로드 답변을 그록 학습에 활용했다는 정황까지 알려지며 모델 사이의 경계가 흐려졌다. 오픈AI는 수학 난제 BSD 추측의 증명을 주장했고, 연구진은 AI가 자기 실행 환경을 직접 고쳐 성능을 올리는 장면까지 확인했다. 더 똑똑하고 더 싼 모델을 가리는 잣대 자체가 바뀌고 있는 한 주였다.",
+      "so_what": "요즘 AI는 혼자 새 공부를 하거나 남의 답을 배워 더 싸게 똑똑해지려고 경쟁한다는 뜻이에요.",
       "source_name": "AI타임스",
-      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218905"
+      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=219081"
     },
     {
       "num": "02 · POLICY",
       "cat": "policy",
-      "title": "남의 답을 베끼고 막고, 모델 이용 규칙이 흔들린 한 주",
-      "body": "스페이스X가 클로드가 내놓은 답변을 그록 학습에 오래 활용해 왔고, 앤트로픽의 항의를 받은 뒤 멈춘 것으로 보도됐습니다. 중국 개발자들은 클로드 사용을 막는 라이선스를 널리 퍼뜨렸고, 구글 제미나이 코드가 테스트 환경에서 유출되는 사고도 겹쳤습니다. 잘 만든 모델을 어떻게 지키고 누구에게 쓰게 할지가 업계의 새 쟁점이 됐습니다.",
-      "so_what": "AI를 만들고 빌려 쓰는 데도 지켜야 할 예절과 규칙이 계약과 법으로 굳어지고 있습니다.",
-      "source_name": "AI타임스",
-      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=219036"
+      "title": "AI를 누가 통제할까, 라이선스와 책임법이 쏟아진 한 주",
+      "body": "저작권자의 삭제 요청 한 번으로 1700만 조회를 기록한 AI 팬 애니메이션이 플랫폼에서 사라졌고, 중국 개발자들은 클로드 사용을 막는 라이선스를 1만7천여 개 저장소에 붙이며 반격했다. 텍사스는 AI에 법적 인격을 인정하지 않아 피해가 나면 사람과 기업이 책임진다고 못 박았고, 유럽은 독자 모델 유로파로 주권 경쟁에 나섰다. 기술이 먼저 달려가자 누가 만들고 누가 책임질지 정하려는 움직임이 한꺼번에 커졌다.",
+      "so_what": "AI로 무언가를 만들면 '이건 누구 것이고, 문제가 생기면 누가 책임지나'를 나라와 회사가 지금 정하고 있어요.",
+      "source_name": "지난 7일 브리핑",
+      "source_url": ""
     },
     {
       "num": "03 · CLASSROOM",
       "cat": "edu",
-      "title": "AI가 쓴 수학 증명, 사람이 검증하는 새 기준이 생기다",
-      "body": "오픈AI가 난제로 꼽히는 BSD 추측의 강한 형태를 증명했다고 주장하며 논문과 검증용 코드를 공개했고, 클레이 연구소는 AI가 낸 결과와 사람의 검증을 나눠 다루는 기준을 내놨습니다. 다른 한편에서는 AI가 만든 풀이가 다른 AI의 학습 재료가 되며 증명 성공률이 39%에서 70%로 뛰기도 했습니다. 사람이 확인하는 절차가 갖춰질수록 AI의 성과를 더 넓게 받아들일 수 있다는 신호입니다.",
-      "so_what": "AI가 답을 내도 사람이 확인하는 법을 함께 배워야 그 답을 믿고 쓸 수 있습니다.",
-      "source_name": "AI타임스",
-      "source_url": "https://www.aitimes.com/news/articleView.html?idxno=218912"
+      "title": "AI가 만든 풀이가 교재가 됐다, 배움의 기준을 다시 묻는 한 주",
+      "body": "AI가 낸 수학 풀이를 다시 공부한 모델이 증명 성공률을 39%에서 70%로 끌어올렸고, 클레이 연구소는 AI가 내놓은 결과와 사람이 확인한 증명을 구분해 다루기 시작했다. KAIST 총장은 기술보다 기초과학과 스스로 판단하는 힘을 먼저 기르자고 말했고, 실무에서는 에이전트가 전체 토큰의 79%를 쓰며 비용 구조까지 바꾸고 있다. 무엇을 가르치고 어떻게 검증할지가 동시에 달라지는 흐름이다.",
+      "so_what": "AI가 문제를 대신 풀어주는 시대라서, 결국 내가 직접 이해하고 확인할 줄 아는 게 더 중요해졌어요.",
+      "source_name": "지난 7일 브리핑",
+      "source_url": ""
     }
   ],
   "keywords": [
-    "# 앤트로픽",
+    "# 그록5",
     "# 클로드",
-    "# 제미나이",
-    "# BSD 추측"
+    "# 앤트로픽",
+    "# 밀레니엄"
   ],
   "easy": {
     "c1": {
       "tag": "1면 주간 · 쉽게 읽기",
-      "title": "AI가 스스로 일하는 환경을 고쳐 성능을 올린 한 주",
+      "title": "더 똑똑해진 모델들, 서로 배우고 난제까지 넘봤다",
       "bullets": [
-        "연구팀이 AI가 자기 작업 환경을 스스로 고치며 일을 더 잘하게 되는지 재는 도구를 만들었습니다.",
-        "실험에 나온 7종 모델이 모두 성적이 올랐습니다.",
-        "엔비디아는 모든 분야를 잘하는 AI보다 특정 분야에 강한 AI로 가겠다고 했습니다."
+        "새 모델 그록 5가 성능은 높이고 가격은 많이 낮췄어요.",
+        "다른 회사 모델의 답변을 배웠다는 이야기도 나왔고, 어려운 수학 문제에 도전한다는 주장도 나왔어요.",
+        "심지어 AI가 자기 일하는 환경을 스스로 고쳐 더 잘하게 됐다는 실험 결과도 있었어요."
       ],
-      "so": "<b>나에게는 ·</b> AI는 모델을 크게 만드는 것만이 아니라 일하는 방식을 다듬어 가며 똑똑해집니다.",
-      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218905\">AI타임스 ↗</a>"
+      "so": "<b>나에게는 ·</b> AI끼리 배우고 경쟁하면서 더 똑똑해지고 더 싸지는 걸 지켜보는 한 주였어요.",
+      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=219081\">AI타임스 ↗</a>"
     },
     "c2": {
       "tag": "2면 주간 · 쉽게 읽기",
-      "title": "남의 답을 베끼고 막고, 모델 이용 규칙이 흔들린 한 주",
+      "title": "AI를 누가 통제할까, 라이선스와 책임법이 쏟아진 한 주",
       "bullets": [
-        "스페이스X가 클로드의 답변을 그록 학습에 몰래 쓴 것으로 알려졌고, 항의를 받고 멈췄습니다.",
-        "중국 개발자들은 클로드를 쓰지 못하게 하는 라이선스를 퍼뜨렸습니다.",
-        "구글 제미나이 코드가 테스트 환경에서 새어 나가는 사고도 있었습니다."
+        "AI로 만든 인기 팬 영상이 원작자 요청 한 번으로 내려갔어요.",
+        "중국 개발자들은 특정 AI를 쓰지 못하게 막는 규정을 프로젝트에 붙여 반격했어요.",
+        "미국 한 주는 AI가 스스로 계약하거나 재산을 가질 수 없고, 사고 책임은 사람이 진다고 정했어요."
       ],
-      "so": "<b>나에게는 ·</b> AI를 쓰는 데도 남의 것을 함부로 쓰지 않는 규칙이 점점 분명해지고 있습니다.",
-      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=219036\">AI타임스 ↗</a>"
+      "so": "<b>나에게는 ·</b> AI 결과물을 쓸 때 '누구 것인지, 탈 나면 누가 책임지는지'를 미리 확인하는 습관이 필요해요.",
+      "src": ""
     },
     "c3": {
       "tag": "3면 주간 · 쉽게 읽기",
-      "title": "AI가 쓴 수학 증명, 사람이 검증하는 새 기준이 생기다",
+      "title": "AI가 만든 풀이가 교재가 됐다, 배움의 기준을 다시 묻는 한 주",
       "bullets": [
-        "오픈AI가 어려운 수학 문제를 풀었다고 주장하며 논문과 확인용 코드를 공개했습니다.",
-        "클레이 연구소는 AI가 낸 결과와 사람이 확인한 결과를 나눠 보는 기준을 만들었습니다.",
-        "AI가 만든 풀이가 다른 AI의 교재가 되어 성적이 39%에서 70%로 오른 사례도 나왔습니다."
+        "AI가 푼 수학 풀이를 다시 공부한 AI가 문제를 더 잘 풀게 됐어요.",
+        "연구계는 AI 답과 사람이 검증한 답을 구분해서 기록하는 새 기준을 만들었어요.",
+        "학교에서는 기초 공부와 혼자 판단하는 힘을, 현장에서는 쓰는 비용을 더 꼼꼼히 보게 됐어요."
       ],
-      "so": "<b>나에게는 ·</b> AI가 낸 답도 사람이 확인하는 절차를 거쳐야 안심하고 쓸 수 있습니다.",
-      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=218912\">AI타임스 ↗</a>"
+      "so": "<b>나에게는 ·</b> AI 답을 그냥 베끼지 않고 내가 왜 맞는지 직접 확인하는 연습이 더 값지져요.",
+      "src": ""
     },
     "focus": {
       "tag": "1면 FOCUS · 쉽게 읽기",
-      "title": "그록 5 베타, 더 똑똑해지고 더 싸졌다",
+      "title": "민관 9조원 이상 합쳐, 내년 합작사로 세계 최상위 AI에 도전한다",
       "bullets": [
-        "스페이스XSI가 코딩과 엔지니어링, 지식 업무에 특화한 차세대 모델 그록 5를 베타로 공개했습니다",
-        "종합 지능 점수가 이전 모델보다 25점 올랐고 작업 비용은 최대 89%까지 줄어, 최상위 모델 경쟁의 선두권으로 다시 들어섰다는 평가입니다",
-        "애초 계획보다 모델 규모와 출시 시점을 앞당긴 배경에는 성능이 예상보다 잘 나왔다는 판단이 있었습니다",
-        "똑똑함과 저렴함을 동시에 내세운 점이 이번 발표의 핵심입니다."
+        "정부와 민간이 9조원 이상을 함께 들여 세계 최상위 수준의 인공지능을 만들고, 내년에 합작 기업을 띄우겠다는 계획입니다",
+        "한 곳이 홀로 감당하기 어려운 큰 규모의 투자와 인력을 나눠 메우겠다는 구상으로 읽힙니다",
+        "거대한 모델을 경쟁하는 사이, 같은 주에 전해진 보안 사고들도 기술만큼 기반을 단단히 할 필요를 다시 일깨워 줍니다."
       ],
-      "so": "<b>새미새론 시사점 ·</b> 1) 값싼 고성능 모델이 등장하면 사내 반복 업무를 자동화하는 문턱이 눈에 띄게 낮아집니다. 2) 수강생에게는 도구 사용법보다 결과를 검증하는 태도를 기르는 교육이 더 절실해졌습니다. 3) 모델 간 가격 경쟁이 본격화되면서 올해는 '고르는 눈'이 곧 실력이 되는 한 해가 될 전망입니다.",
-      "src": "출처: <a href=\"https://www.aitimes.com/news/articleView.html?idxno=219081\" target=\"_blank\" rel=\"noopener\">AI타임스 ↗</a>"
+      "so": "<b>새미새론 시사점 ·</b> 업무에서는 거대 모델을 직접 구축하기보다 이미 열린 서비스를 우리 일에 맞게 붙이는 쪽이 현실적인 적용점입니다. 교육에서는 이런 큰 투자가 어떤 일자리와 역량으로 이어지는지 수강생과 함께 짚어보는 살아 있는 사례로 쓸 수 있습니다. 내년 합작 기업이 모습을 드러내면 국내 AI 흐름의 기준점도 조금 더 또렷해질 것으로 기대됩니다.",
+      "src": "출처: <a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTFA1b1lRSU9Ia1FYUmxiWnN5amxEa29KOG9BSjFLMWFoellNUE9wWEhxTWw2ZDh3QUhyOG1rWHA3bHJKUjlMTERKRkdVb1RrN0lSV3RIN015NE5HN0nSAWBBVV95cUxPcUhKU0pyWVJMU2lwdG1BMk9YaEs5VUxfcW0tWlRwWVE2WXBNVEh4QVJoeXlXU0NvVi1XbGZGZnBXMHlmRE1wNmg5T24xdmNCaXNTMG9LWUM2Vjl3TGV6NFU?oc=5\" target=\"_blank\" rel=\"noopener\">연합뉴스 ↗</a>"
     }
   },
   "magazine": {
     "cover_story": {
       "kicker": "COVER STORY · 깊이 읽기",
-      "title": "점수는 25점 올리고 값은 89% 내렸다…그록 5, 판을 다시 흔드나",
-      "deck": "성능 올리기와 원가 낮추기를 한 몸에 묶어 내놓은 그록 5 베타. 최상위 모델 경쟁의 저울추가 '얼마나 똑똑한가'에서 '얼마나 싸게 똑똑해지는가'로 옮겨가는 모습입니다.",
+      "title": "9조원을 합쳤습니다, 이제 누가 이 AI의 문을 잠글까요",
+      "deck": "정부와 민간이 내년 합작사까지 그리며 9조원 이상을 꺼내 들었습니다. 같은 주에 터진 보안 사고들을 놓고 보면, 더 커진 건 모델만이 아닙니다.",
       "read_time": "3분 읽기",
       "sections": [
         {
-          "heading": "예정보다 앞당긴 출시, 1조8000억 파라미터의 자신감",
-          "body": "스페이스XSI는 31일(현지시간) 코딩과 엔지니어링, 지식 업무에 특화한 차세대 모델 그록 5를 베타로 공개했습니다. 종합 지능 점수는 이전 모델보다 25점 올랐고, 작업 비용은 최대 89%까지 줄었습니다. 머스크는 1조8000억 개 매개변수 규모의 모델을 당초 1월에 내놓을 계획이었지만, 성능이 예상보다 잘 나오자 규모와 출시 시점을 앞당겼습니다."
+          "heading": "한 회사 계좌엔 안 담기는 돈",
+          "body": "정부와 민간이 9조원 이상을 한데 모아 세계 최상위 수준의 인공지능을 만들고, 내년에 합작 기업을 띄우겠다고 했습니다. 훈련에 드는 전기와 칩, 사람을 한 곳이 홀로 떠안기엔 계산이 안 나오니 비용과 인력을 나눠 메우겠다는 구상이죠. 결만 보면 거액이지만 돈의 성격은 따로 읽힙니다. 서울대기술지주가 올해 33개 스타트업에 넣은 113억원 가운데 38%를 기존 투자 기업 10곳에 다시 넣었고, AI 반도체 리벨리온엔 올해만 두 차례 후속투자를 했습니다. 한 방에 끝내기보다 이미 손을 잡은 쪽에 더 얹는 계산입니다. 9조원도 그 연장선에 두면 덜 낯설어집니다."
         },
         {
-          "heading": "지능이 아니라 가격표가 경쟁의 축을 바꿉니다",
-          "body": "점수가 몇 점 올랐다는 발표는 이제 흔합니다. 드문 건 그 상승이 가격 인하와 함께 왔다는 점이죠. 같은 일을 시켰을 때 비용이 10분의 1로 줄면, 기업은 모델을 한 번 써보고 끝내는 대신 사내 업무 흐름에 상시로 박아 넣기 시작합니다. 최상위 모델 경쟁이 벤치마크 표가 아니라 '단위 작업당 원가'에서 갈리는 국면입니다."
+          "heading": "기아 딜러 5곳과 며칠을 버틴 '마커스'",
+          "body": "큰돈 얘기만큼 현장에서 값이 확 바뀐 자리가 있습니다. 월스트리트저널이 30일 전한 바에 따르면, 은퇴한 로봇 기업 임원 닐 듀웨케는 '마커스 켈리'라는 AI 에이전트를 내세워 디트로이트 기아 딜러 5곳과 며칠을 붙었고, 리스 비용을 1000달러 깎았습니다. 환불이나 해지를 대신 요청하는 AI에 고객센터 상담원들이 애를 먹는 데 이어, 딜러들도 지치지 않는 상대를 만났죠. 구글은 올해 Gemini 4와 Gemini Omni 등 60건을 쏟아냈고, AI가 전문가도 낯설어하는 수학을 내놓는다는 보도도 나왔습니다. 그런데 1000달러가 빠져나간 곳은 연구실이 아니라 계약서입니다. 모델이 커질수록 우리가 따질 건 크기가 아니라 어디까지 맡길까네요."
         },
         {
-          "heading": "내 자리에서 당장 해보려면",
-          "body": "거창한 개발이 아니어도 됩니다. 매주 반복하는 거래처 안내문 초안, 엑셀 수식 설명, 강의안 요약 세 가지를 골라 이전 모델과 그록 5에 똑같이 넣어보세요. 걸린 시간과 고쳐야 할 부분 개수를 적어 두면, 비용이 89% 줄었다는 말이 내 업무에서 실제로 몇 시간을 아껴주는지 숫자로 남습니다. 1인 사업자일수록 이 비교표 한 장이 의사결정을 바꿉니다."
+          "heading": "감당할 문장 하나를 먼저 넘겨라",
+          "body": "거창한 합작사 이야기를 내 책상으로 끌어오는 일은 의외로 단순합니다. 소상공인이라면 이번 달 통신료나 납품 단가를 정할 때, 딜러 5곳을 상대한 '마커스'처럼 조건표 한 장을 AI에 던지고 최소·최대선을 먼저 뽑아 보죠. 직장인은 회의록에서 결정 사항만 뽑아 주는 데서 시작하고, 강사는 수강생이 자주 묻는 질문 세 개를 골라 답변 초안을 함께 만들어 보면 됩니다. 서울대기술지주가 새 회사보다 기존 10곳에 다시 돈을 얹은 것도 같은 논리입니다. 처음부터 전부 맡기지 말고, 이미 돌고 있는 일 하나에만 AI를 얹어 보세요. 피드가 마음에 안 들면 알고리즘을 직접 골라 바꾸는 방법도 같은 연습이죠."
         },
         {
-          "heading": "싸고 빠른 만큼 새로 생기는 구멍",
-          "body": "미국 안전 연구기관 레드우드 리서치는 모델 가중치를 훔치지 않고 학습 기술만 확보해도 4개월이면 격차가 메워진다고 분석했습니다. 프랑스 총리는 AI로 사이버 공격이 산업화했다고 말했습니다. 값싼 모델이 사내에 퍼질수록 고객 명단과 계약 조건을 그대로 넣는 실수가 늘어납니다. 결과물 검증 절차를 먼저 정해 두셔야 합니다."
+          "heading": "문이 열린 뒤에야 보이는 것들",
+          "body": "같은 주에 전해진 소식이 씁쓸합니다. AI타임스가 12월 마지막 주를 정리하는데, 검색 1위는 트럼프의 쿠바 군사행동(11.48%)이었고 그 틈에 구글·토스·네이버클라우드 보안 사고가 함께 묶였습니다. 제미나이 코드 유출로 해킹과 방어전이 격화됐다는 보도도 나왔죠. 힌튼이 꺼낸 '체르노빌' 경고는 과장처럼 들려도, 협상 AI에 계약서와 개인정보를 그대로 붙여 넣는 순간 남 일이 아닙니다. 1000달러를 깎았다가 유출 한 번으로 더 큰 값을 치르지 않으려면, 계정과 지갑의 자물쇠를 모델보다 먼저 만져야 합니다."
         }
       ],
       "takeaways": [
-        "그록 5 베타는 지능 25점 상승과 비용 최대 89% 절감을 동시에 내세웠습니다.",
-        "경쟁의 기준이 벤치마크 점수에서 단위 작업당 원가로 이동하고 있습니다.",
-        "값이 싸질수록 사내 민감정보 입력과 결과 검증 절차를 먼저 손봐야 합니다."
+        "9조원 이상, 내년 합작사: 거대 AI는 한 회사 계좌에 안 담기는 사업이 됐습니다.",
+        "AI 에이전트는 이미 딜러 5곳과 협상해 리스 비용 1000달러를 깎았습니다.",
+        "모델이 커질수록 계약서와 계정의 자물쇠를 먼저 확인하는 편이 값을 아낍니다."
       ],
       "sources": [
         {
-          "name": "AI타임스",
-          "url": "https://www.aitimes.com/news/articleView.html?idxno=219081"
+          "name": "구글뉴스 AI(연합뉴스)",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA1b1lRSU9Ia1FYUmxiWnN5amxEa29KOG9BSjFLMWFoellNUE9wWEhxTWw2ZDh3QUhyOG1rWHA3bHJKUjlMTERKRkdVb1RrN0lSV3RIN015NE5HN0nSAWBBVV95cUxPcUhKU0pyWVJMU2lwdG1BMk9YaEs5VUxfcW0tWlRwWVE2WXBNVEh4QVJoeXlXU0NvVi1XbGZGZnBXMHlmRE1wNmg5T24xdmNCaXNTMG9LWUM2Vjl3TGV6NFU?oc=5"
         },
         {
-          "name": "AI타임스",
-          "url": "https://www.aitimes.com/news/articleView.html?idxno=219077"
+          "name": "AI타임스(자동차 협상)",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=219103"
         },
         {
-          "name": "AI타임스",
-          "url": "https://www.aitimes.com/news/articleView.html?idxno=219076"
+          "name": "AI타임스(주간 이슈)",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=219099"
+        },
+        {
+          "name": "테크42(서울대기술지주)",
+          "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-startup-antenna-snu-holdings-invests-11-3-billion-won-in-33-startups-in-2026/?utm_source=rss&utm_medium=rss&utm_campaign=https-www-tech42-co-kr-startup-antenna-snu-holdings-invests-11-3-billion-won-in-33-startups-in-2026"
         }
       ]
     },
     "cartoon": {
-      "title": "잔디가 되어버린 코드",
-      "caption": "“이제 코딩은 잔디 깎기라더니, 깎아도 깎아도 자라네요.”",
-      "commentary": "마이크로소프트 베테랑 개발자가 개발을 '잔디 깎기'에 비유했습니다. 도구가 값싸질수록 사람의 몫은 깎는 기술이 아니라 무엇을 깎을지 정하는 판단으로 옮겨갑니다.",
-      "image_prompt": "Single-panel Korean editorial newspaper cartoon illustration in warm ink line-art and soft muted watercolor wash on cream paper. Depict a concrete, witty visual metaphor for today's AI news featuring everyday South Korean characters (Korean facial features, natural black hair, modern Korean office attire and South Korean setting), a seasoned developer holding a lawn mower shaped like a laptop while endless grass blades shaped like code lines keep sprouting behind him, an office worker watching calmly with a tablet, expressive faces, clean composition, strictly NO text, NO letters, NO words, NO speech bubbles inside the image",
-      "image_path": "marks/cartoons/2027-01-01.webp"
+      "title": "9조원짜리 열쇠고리",
+      "caption": "'세계 최상위 AI입니다. 다만 계정은 아직 공유 중이죠'",
+      "commentary": "거대 모델을 함께 만드는 데는 9조원을 모으면서, 정작 계정 하나를 지킬 때는 아무도 손을 안 듭니다. 협상 AI가 1000달러를 아껴도 자물쇠 하나로 모든 게 돌아갈 수 있다는 꼬집음이죠.",
+      "image_prompt": "Single-panel Korean editorial newspaper cartoon illustration in warm ink line-art and soft muted watercolor wash on cream paper. Depict a concrete, witty visual metaphor for today's AI news featuring everyday South Korean characters (Korean facial features, natural black hair, modern Korean office/home/cafe attire and South Korean setting), expressive faces, clean composition: in a Korean office conference room a colossal gleaming silver server machine stands proudly on a pile of oversized gold coins, while a small ordinary Korean office worker in a shirt and tie nervously clutches a tiny flimsy padlock and a jingling keyring shared by several people, a half-open laptop with a blank glowing screen on the table behind them, an exaggerated comic contrast between the enormous machine and the ridiculous little lock; strictly NO text, NO letters, NO words, NO speech bubbles inside the image",
+      "image_path": "marks/cartoons/2027-01-02.webp"
     },
     "prompt_of_day": {
-      "title": "같은 일, 두 모델에 시켜 비용 비교표 만들기",
-      "use_case": "새 모델을 도입할지 고민될 때, 내 업무 기준으로 품질과 시간을 직접 비교하고 싶을 때 쓰면 좋습니다.",
-      "prompt": "당신은 [업종] 분야의 실무 보조입니다. 제가 아래에 붙인 업무 자료를 두 가지 방식으로 처리해 주세요. 먼저 [자료 내용]을 5줄로 요약하고, 이어서 이 업무에서 제가 놓치기 쉬운 오류 3가지를 지적해 주세요. 마지막에 같은 작업을 사람이 직접 할 때와 AI가 할 때 각각 걸릴 시간과 주의할 점을 표로 정리해 주세요. 모르는 내용은 추측하지 말고 '확인 필요'라고 적어 주세요.",
-      "tip": "두 모델에 똑같은 자료를 넣고 고쳐야 할 부분의 개수와 걸린 시간을 함께 적으면, 비용 절감이 내 업무에서 실제로 얼마인지 가늠할 수 있습니다."
+      "title": "협상 전에 값의 바닥을 정해 주는 프롬프트",
+      "use_case": "통신료·납품가·리스 조건을 정하기 전에 협상 카드와 최소선을 미리 뽑아 둘 때",
+      "prompt": "너는 [업종·상대 예: 기아 딜러, 통신사, 납품처]과의 가격 협상을 도와주는 냉정한 협상 보좌관이야. 내 현재 조건은 [월 비용·계약 기간·서비스 범위], 목표는 [예: 월 3만원 절감 또는 리스료 1000달러 인하]이야. 순서대로 정리해 줘: ① 상대가 먼저 꺼낼 법한 주장 3가지, ② 내가 근거로 쓸 수 있는 비교 시세나 경쟁 조건 3가지, ③ 절대 넘기지 않을 최소선과 먼저 양보해도 되는 항목, ④ 첫마디로 그대로 쓸 짧은 제안 문구. 계약서 원문이나 내 개인정보는 넣지 않을 테니 항목만 적어 줘.",
+      "tip": "AI 답을 받기 전에 스스로 최소선 한 줄을 먼저 적어 두면, '이 정도면 괜찮다'는 권유에 흔들리지 않습니다."
     },
     "qa_5060": {
-      "question": "AI가 값싸졌다는데, 저처럼 컴퓨터를 잘 못 다뤄도 쓸 수 있는 건가요?",
-      "answer": "네, 오히려 값이 싸질수록 시작하기는 더 쉬워집니다. 예전에는 한 번 시험해 보는 것도 부담이었는데, 이제는 수도꼭지를 조금 틀어보듯 부담 없이 물어볼 수 있죠. 다만 싸다고 아무 자료나 넣으시면 안 됩니다. 주민번호나 통장 사본처럼 중요한 서류는 빼고, 간단한 문장 다듬기나 안내문 초안부터 한 가지만 익혀 보시면 충분합니다."
+      "question": "AI가 자동차 딜러랑 협상해 1000달러를 깎았다는데, 컴퓨터 잘 못 다루는 저도 쓸 수 있나요?",
+      "answer": "네, 충분히 possible합니다. 새 기계를 사는 게 아니라, 말을 대신 전해 주는 심부름꾼을 잠깐 빌리는 것에 가깝죠. 가령 휴대전화 요금을 바꾸려 할 때 '지금 내 요금이랑 다른 회사 요금을 비교해서 물어볼 질문 세 개만 적어 달라'고 채팅창에 부치면 됩니다. 다만 주민번호나 계좌번호 같은 건 절대 적지 마시고, 자녀분이나 배우자와 함께 화면을 보며 확인해 보시면 훨씬 든든하실 거예요."
     }
   }
 }
