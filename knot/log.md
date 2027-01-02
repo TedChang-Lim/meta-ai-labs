@@ -791,3 +791,9 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - 실측: PyPI 최신 7.5.0, pepy 누적 2,470,660(01-02), GitHub ★136·fork 50·기여 18. hwpvenv python-hwpx 7.3.1→7.5.0 올림(0원), 왕복 시험 PASS, `hwpx-check` 15건 — 2026-12 산출물 PASS(일부 `bin-data-unused` note), 2026-09-08 조사보고서는 `repaired` 5건(`tabPrIDRef=0` dangling 1 + `cell-narrower-than-margins` 표 4개)
 - 틀렸던 것·바로잡음: 없음. 다만 `hwpx-check`의 `not checked: hancom-render`를 PASS로 읽지 않도록 — 이 검사는 한컴에서 실제로 열어 그려 본 것이 아니라 이전 측정 규칙과 대조한 것.
 - 다음 할 일: 논문 Ⅱ장 수치 갱신(6.8.0→7.5.0, CI 포함 각주) 반영 여부 지시 대기, hwpx-venv(6.11.0)·hwp_env(2.10.1) 통일 여부 결정, kordoc·이음오피스 산출물에 hwpx-check를 교차 게이트로 붙일지 검토
+
+## [2027-01-02] note — python-hwpx 맥 6곳 전부 7.5.0 통일 (해나)
+
+- 마스터님 지시("과거에 있는 건 지워야지 … 7.5.0으로 다 맞추면 되는 거지")로 남은 5곳 올림: hwpx-venv 6.11.0→7.5.0, ~/.venvs/hwpx 7.3.1→7.5.0, ~/.hermes/hwp_env 2.10.1→7.5.0, ~/.hermes/hermes-agent/venv 6.0.3→7.5.0, Homebrew python3.10 2.9.1→7.5.0. hwpvenv는 앞서 올림.
+- 확인: 6곳 `import hwpx` 모두 7.5.0, `python_hwpx-*.dist-info` 구버전 0건(7.5.0만 6개).
+- [[python-hwpx-1m-and-our-hwpx-stack-20270102]] 표·본문에 통일 결과 반영.
