@@ -13,6 +13,8 @@
 - [[ai-video-style-swipe-5pack-20261220]] — 스레드 5대 AI 영상 스타일 스와이프 파일(무협 원샷·자개×고흐·민화 FPV·건축 8단계·볼펜 낙서) 누구나 따라하기 가이드 (2026-12-20)
 - [[threads-ai-video-voice-insights-20261223]] — 스레드 AI 영상·보이스 인사이트: Kling 4.5·Flow·VoiceStudio·KOMCA 라이선스 함정·Humanoit (2026-12-23)
 - [[muse-video-2-and-anime-techniques-20261224]] — Muse Video 2 API 단가·5단계 프롬프트·JSON 연기·애니메이션 17대 기법 (2026-12-25)
+- [[threads-insights-and-tools-20270102]] — **2027 연초 실측 검증 & 신년 연하장 4선 통합**: `tinyasr`(36MB 한국어 CER 5.42%), `Popost` 선별 설치·`$0` 카드뉴스, `52만 개의 빛` 7단계 프롬프트, `Unsloth` M3 Max 판정, `EO0T2V_fQ` 적란운 구도 (2027-01-02)
+- [[python-hwpx-1m-and-our-hwpx-stack-20270102]] — **python-hwpx 월 100만 다운로드(7.5.0, Apache-2.0) vs 우리 HWPX 스택**: hwpvenv 7.3.1→7.5.0 올림, `hwpx-check` 15건 실측(PASS·`bin-data-unused` note·구문서 `repaired` 5건), 논문 수치·차별점 판단 (2027-01-02)
 
 ## entity
 - [[3dmap-kr-public-data-guide]] — 공공데이터 3D 지도(3dmap.kr) 기능·펜션/관광지 홈페이지 '오시는 길' 연동·GLB/PDF 활용 가이드 (2026-12-21)
@@ -53,6 +55,7 @@
 - [[3d-previs-ai-video-pipeline]] — 3D 프리비즈(Blender/C++/Three.js) AI 영상 파이프라인·4대 AI 벤치마크·Happy Wan/Kling 4.5/Seedance 2.6 가격 비교 및 API 전략 (2026-12-21)
 - [[production-methods-map]] — 서재 제작방법 지도: 7단계 관통 공정·시트 3종·우리 도구 대응·실측 함정 (2026-12-20)
 - [[ted-core-session-continuity]] — 작업실 지시가 에이전트 세션을 이어받는다(2.4.0). 엔진별 인자·상태 파일·실패 처리 (2026-12-11)
+- [[ted-core-external-bridge-v270]] — **TED CORE v2.7.0 외부 AI 브리지 회의실 + 지호·코코 `muse-ember-1.1` 교체**: `Gemini.app` Pro·ChatGPT 무료·Claude 무료 안전 브리지, 역할고정 라운드, 3단 저장 분리 (2027-01-02)
 - [[korean-ai-tells]] — 한국어 AI 티 85패턴: 번역투·관용구·리듬 규칙과 적용 원칙 (2026-12-04)
 - [[morningsam-c-plan]] — 모닝샘 C안: 9월에 멈춘 카드·키워드를 최근 7일 흐름으로 교체, 49 PASS (2026-11-05)
 - [[agent-standard-war-multisocket]] — 에이전트 표준 전쟁과 멀티 소켓 비유 (2026-06-23)
@@ -96,7 +99,8 @@
 - [[kacec-domain]] — kacec.kr: 한국 AI 융합 교육원 공식 도메인 (2026-06-21)
 
 ## note
-- [[memomind-one-purchase-2026-12-11]] — MemoMind One 주문·수령·개발 연결 완료 (2026-12-26 갱신)
+- [[memomind-one-purchase-2026-12-11]] — MemoMind One 주문·수령·개발 연결·MemoLens AI 완료 (2026-12-26 갱신)
+- [[memolens-ai-github-release-2026-12-26]] — **MemoLens AI v1.0.4 · GitHub 1호 저장소(`TedChang-Lim/memolens-ai`) · `semiseron.kr` 쇼케이스 배포 · 다음 공개 체크리스트** (2026-12-26)
 - [[lecture-ideas-202612-3d-web-nb3]] — 신규 강의 소재·아이디어 뱅크: 3dmap.kr·CAD→Blender→NB3·웹 피치덱·패럴랙스·Tim Fairley 건설 8대 사례 (2026-12-21)
 - [[velorn-verification-2026-09-28]] — Velorn 실측: 도구 130개여도 실행이 GUI 클릭이면 자동화의 벽. 도구 수가 능력 아님 (2026-09-28)
 - [[semiseron-partners-and-mail-2026-09-27]] — 9월 27일 변경 전부: 협약 페이지 신설·홈페이지 연결·semiseron.kr 메일 라우팅 켜짐 (해나, 2026-09-27)
@@ -126,3 +130,4 @@
 - [[ad-principles-20s]] — 20초 영상 광고 원리 사전 (3B·후킹·전개·보상)
 
 - [[lecture-library-pipeline]] 강의자료실 자료 누적 체계 (정본·사본·올리기)
+- [[reference-first-3d-animation-playbook-20270102]] — **실물 사진 고증 기반 3D·애니메이션 제작 원칙 (수원화성 장안문 v1→v2→v3·제주 스쿠터·순수 코드 수채화·Blender 5.2/FFmpeg 함정 체크리스트)** (2027-01-02)

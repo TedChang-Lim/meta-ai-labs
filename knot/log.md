@@ -784,3 +784,10 @@ Muse Spark 1.3을 "크레딧 없어 못 쓴다"고 잘못 보고했다. 마스�
 - 내일(1-02) 포항공대 A60·광명시 A70 D-1, 1-03 조선이공대 A65 D-2, 1-04 부산보건대 S85 D-3(15:00)·제주대 B55 D-3(10:00), 1-11 대한상공회의소 A60 D-10(18:00) · KCI 논문 최종 D-29(1-30)
 - 모닝샘 제110호 정상 발행(1-01 07:04, archive/2027-01-01.json), 입찰 대시보드 최신 갱신 12-31 09:05(S 10·A 33)
 - 메일 발송 완료([Hermes] Daily Checklist 2027-01-01), 텔레그램은 cron 자동 전달
+
+## [2027-01-02] query — python-hwpx 월 100만·7.5.0 비교와 hwpx-check 실측 (해나)
+
+- 스레드 글(koh.kyhn, python-hwpx 월 1,015,585회·누적 2,451,678회, CI 포함)을 우리 HWPX 스택(kordoc 4.26.42·이음오피스 0.14.5·rhwp 0.9.3·hwpilot + 논문)과 비교 → [[python-hwpx-1m-and-our-hwpx-stack-20270102]]
+- 실측: PyPI 최신 7.5.0, pepy 누적 2,470,660(01-02), GitHub ★136·fork 50·기여 18. hwpvenv python-hwpx 7.3.1→7.5.0 올림(0원), 왕복 시험 PASS, `hwpx-check` 15건 — 2026-12 산출물 PASS(일부 `bin-data-unused` note), 2026-09-08 조사보고서는 `repaired` 5건(`tabPrIDRef=0` dangling 1 + `cell-narrower-than-margins` 표 4개)
+- 틀렸던 것·바로잡음: 없음. 다만 `hwpx-check`의 `not checked: hancom-render`를 PASS로 읽지 않도록 — 이 검사는 한컴에서 실제로 열어 그려 본 것이 아니라 이전 측정 규칙과 대조한 것.
+- 다음 할 일: 논문 Ⅱ장 수치 갱신(6.8.0→7.5.0, CI 포함 각주) 반영 여부 지시 대기, hwpx-venv(6.11.0)·hwp_env(2.10.1) 통일 여부 결정, kordoc·이음오피스 산출물에 hwpx-check를 교차 게이트로 붙일지 검토
